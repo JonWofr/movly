@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pindah v5 — Create a garage sale</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#15181D}a:hover{color:#C2410C}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F5F3; font-family: Inter, system-ui, sans-serif; color: #15181D; font-size: 16px; line-height: 1.5">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E5E1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px">
+<a href="Main-v5.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15181D">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#15181D"></rect><path d="M9 21V12l7-4 7 4v9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path><path d="M14 17h9m-3-3 3 3-3 3" fill="none" stroke="#FF8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Pindah</span>
+</a>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<span style="font-size: 14px; color: #5B616B; padding: 0 8px">Draft saved 16:52</span>
+<a href="Main-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Exit</a>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 4vw, 44px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Create your garage sale</h1>
+<p style="margin: 0; font-size: 17px; color: #4A5058">About ten minutes. You can keep adding items after you publish. There's no minimum: a handful of things is fine.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 8px; padding: 16px 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E4E5E1">
+<span style="flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: #E3F1EF; color: #0F5F59; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7 M5 10v10h14V10"></path></svg></span>
+<span style="flex: 1 1 320px; display: flex; flex-direction: column; font-size: 14px; color: #3A4048"><strong style="font-size: 15px; color: #15181D">You already have 2 live garage sales.</strong>This creates a separate sale with its own items, dates and meetup location, for example for a second place.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Copy settings from an existing sale</button>
+<a href="Dashboard-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 14px; font-weight: 600">Add items to an existing sale instead</a>
+</div>
+</div>
+</div>
+
+<ol aria-label="Steps" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
+<li><a href="#{{st.id}}" style="{{st.style}}"><span style="{{st.numStyle}}">{{st.n}}</span>{{st.label}}</a></li>
+</sc-for>
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<form style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section id="move" style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -0.02em; font-weight: 700">1. Your move</h2>
+<p style="margin: 0; font-size: 15px; color: #5B616B">Your dates drive the countdown buyers see on every item.</p>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="padding: 0 0 10px; font-size: 14px; font-weight: 600; color: #3A4048">Where are you going?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<label style="flex: 1 1 220px; display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 14px; border: 2px solid #15181D; background: #FFFFFF; cursor: pointer">
+<input type="radio" name="move" checked="" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #15181D">
+<span style="display: flex; flex-direction: column"><span style="font-weight: 600">Leaving Bali</span><span style="font-size: 14px; color: #5B616B">Moving abroad or to another island</span></span>
+</label>
+<label style="flex: 1 1 220px; display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 14px; border: 1px solid #D5D7D2; background: #FFFFFF; cursor: pointer">
+<input type="radio" name="move" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #15181D">
+<span style="display: flex; flex-direction: column"><span style="font-weight: 600">Moving within Bali</span><span style="font-size: 14px; color: #5B616B">Downsizing or changing area</span></span>
+</label>
+</div>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #3A4048">Sale ends
+<input type="datetime-local" value="2026-11-19T20:00" style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 400; color: #15181D; background: #FFFFFF">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #3A4048">Last day for pickups
+<input type="date" value="2026-11-20" style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 400; color: #15181D; background: #FFFFFF">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #3A4048">Move-out date
+<input type="date" value="2026-11-21" style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 400; color: #15181D; background: #FFFFFF">
+</label>
+</div>
+<p style="margin: 0; display: flex; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #F4F5F3; font-size: 14px; color: #3A4048">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span>Your sale is live for 2 days. Leaving a day between the sale end and your last collection day gives buyers time to arrange transport.</span></p>
+</section>
+
+<section id="place" style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -0.02em; font-weight: 700">2. Your place</h2>
+<p style="margin: 0; font-size: 15px; color: #5B616B">Buyers moving into a similar place search by this.</p>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0 0 10px; font-size: 14px; font-weight: 600; color: #3A4048">Type of place</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{placeTypes}}" as="p" hint-placeholder-count="6">
+<label style="{{p.style}}"><input type="radio" name="ptype" checked="{{p.on}}" style="width: 18px; height: 18px; margin: 0; accent-color: #15181D">{{p.name}}</label>
+</sc-for>
+</div>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="pickup-loc" style="font-size: 14px; font-weight: 600; color: #3A4048">Meetup location</label>
+<div style="display: flex; gap: 8px">
+<input id="pickup-loc" type="text" value="Jimbaran, Bali" style="flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; color: #15181D; background: #FFFFFF">
+<button type="button" style="flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Drop a pin</button>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #3A4048">Bedrooms
+<select style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 400; color: #15181D; background: #FFFFFF">
+<option>Studio / 1 room</option><option>2</option><option selected="">3</option><option>4+</option>
+</select>
+</label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #3A4048">Sale title
+<input type="text" value="Everything from our Jimbaran villa" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 400; color: #15181D; background: #FFFFFF">
+</label>
+<p style="margin: 0; display: flex; gap: 10px; font-size: 14px; color: #4A5058">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+<span>Your pin lets buyers search by distance, for example "Jimbaran + 10 km". They only see the area and how far away it is. Your exact address goes to buyers you agree to meet.</span></p>
+</section>
+
+<section id="items" style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -0.02em; font-weight: 700">3. Your items</h2>
+<p style="margin: 0; font-size: 15px; color: #5B616B">Add everything at once. A short, honest description saves you a lot of questions in chat.</p>
+</div>
+<span style="font-size: 15px; font-weight: 600">16 items · Rp 33.900.000 listed</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 24px; padding: 28px; border-radius: 16px; border: 2px dashed #C9CCC6; background: #FAFAF8; text-align: center">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3A4048" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<span style="display: flex; flex-direction: column; align-items: flex-start; text-align: left"><span style="font-size: 17px; font-weight: 600">Drop all your photos at once</span><span style="font-size: 14px; color: #5B616B">We create one item per photo, then you add the prices. Use your own photos: stock or copied images get flagged.</span></span>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #15181D; cursor: pointer">Choose photos</button>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<li style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; padding: 14px; border-radius: 14px; border: 1px solid #E4E5E1">
+<span style="flex: 0 0 64px; height: 64px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: {{r.tint}}; position: relative">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3A4048" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg>
+</span>
+<label style="flex: 3 1 200px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #5B616B">Item
+<input type="text" value="{{r.name}}" style="height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 500; color: #15181D; background: #FFFFFF">
+</label>
+<label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #5B616B">Category
+<select style="height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 400; color: #15181D; background: #FFFFFF"><option>{{r.cat}}</option></select>
+</label>
+<label style="flex: 1 1 120px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #5B616B">Condition
+<select style="height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 400; color: #15181D; background: #FFFFFF"><option>{{r.cond}}</option></select>
+</label>
+<label style="flex: 1 1 150px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #5B616B">Transport needed
+<select style="height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 400; color: #15181D; background: #FFFFFF"><option>{{r.transport}}</option><option>Fits on a scooter</option><option>Needs a car</option><option>Needs a pickup truck</option></select>
+</label>
+<label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #5B616B">Price (Rp)
+<input type="text" inputmode="numeric" value="{{r.price}}" style="height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 600; color: #15181D; background: #FFFFFF; font-variant-numeric: tabular-nums">
+</label>
+<button type="button" aria-label="Remove {{r.name}}" style="flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: #5B616B; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button>
+<label style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px; padding-left: 76px; box-sizing: border-box; font-size: 12px; font-weight: 600; color: #5B616B">Description
+<textarea rows="2" placeholder="Size, age, any marks or faults, what's included" style="padding: 10px 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 400; line-height: 1.5; color: #15181D; background: #FFFFFF; resize: vertical">{{r.desc}}</textarea>
+</label>
+</li>
+</sc-for>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #15181D; cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add another item</button>
+<a href="#items" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600">Show all 16 items</a>
+</div>
+</section>
+
+<section id="pricing" style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -0.02em; font-weight: 700">4. Sell faster</h2>
+<p style="margin: 0; font-size: 15px; color: #5B616B">Help everything go before your deadline. Each of these is optional.</p>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; border: 1px solid #E4E5E1">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<span style="display: flex; flex-direction: column"><span id="lbl-bundle" style="font-size: 17px; font-weight: 600">Price for everything</span><span style="font-size: 14px; color: #5B616B">One buyer takes the whole household. It's the quickest way to clear out.</span></span>
+<button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-bundle" style="flex: 0 0 52px; width: 52px; height: 32px; padding: 3px; border: 0; border-radius: 999px; background: #15181D; display: flex; justify-content: flex-end; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 20px">
+<label style="flex: 0 1 260px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #3A4048">Whole-sale price (Rp)
+<input type="text" inputmode="numeric" value="23.730.000" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 17px; font-weight: 700; color: #15181D; background: #FFFFFF; font-variant-numeric: tabular-nums">
+</label>
+<span style="padding: 6px 12px; border-radius: 999px; background: #E3F1EF; color: #0F5F59; font-size: 14px; font-weight: 600">30% below your listed total</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; border: 1px solid #E4E5E1">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<span style="display: flex; flex-direction: column"><span id="lbl-multi" style="font-size: 17px; font-weight: 600">Spend discount</span><span style="font-size: 14px; color: #5B616B">Applied automatically when a buyer's total from your sale reaches an amount. It counts Rupiah, not items, so adding a cheap extra doesn't unlock it.</span></span>
+<button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-multi" style="flex: 0 0 52px; width: 52px; height: 32px; padding: 3px; border: 0; border-radius: 999px; background: #15181D; display: flex; justify-content: flex-end; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; font-weight: 500">
+<label style="display: flex; align-items: center; gap: 10px">Spend from Rp <input type="text" inputmode="numeric" value="5.000.000" style="width: 140px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 600; text-align: right; color: #15181D; background: #FFFFFF; font-variant-numeric: tabular-nums"></label>
+<label style="display: flex; align-items: center; gap: 10px">get <input type="text" inputmode="numeric" value="10%" style="width: 72px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 600; text-align: center; color: #15181D; background: #FFFFFF"> off</label>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 15px; font-weight: 500">
+<label style="display: flex; align-items: center; gap: 10px">Spend from Rp <input type="text" inputmode="numeric" value="10.000.000" style="width: 140px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 600; text-align: right; color: #15181D; background: #FFFFFF; font-variant-numeric: tabular-nums"></label>
+<label style="display: flex; align-items: center; gap: 10px">get <input type="text" inputmode="numeric" value="15%" style="width: 72px; height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 600; text-align: center; color: #15181D; background: #FFFFFF"> off</label>
+</div>
+<span style="font-size: 13px; color: #5B616B">Your price for everything always applies when someone takes the lot.</span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 16px; border: 1px solid #F6D9C6; background: #FFF8F3">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<span style="display: flex; flex-direction: column"><span id="lbl-drop" style="font-size: 17px; font-weight: 600">Automatic price drops</span><span style="font-size: 14px; color: #5B616B">Lower prices on unsold items as your deadline gets close. Buyers who saved an item get notified.</span></span>
+<button type="button" role="switch" aria-checked="true" aria-labelledby="lbl-drop" style="flex: 0 0 52px; width: 52px; height: 32px; padding: 3px; border: 0; border-radius: 999px; background: #15181D; display: flex; justify-content: flex-end; cursor: pointer"><span style="width: 26px; height: 26px; border-radius: 999px; background: #FFFFFF"></span></button>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{drops}}" as="d" hint-placeholder-count="2">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 14px; border-radius: 12px; background: #FFFFFF; border: 1px solid #F0E0D4">
+<span style="flex: 0 0 auto; padding: 4px 10px; border-radius: 999px; background: {{urgent}}; color: #FFFFFF; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums">{{d.pct}}</span>
+<span style="flex: 1 1 200px; font-size: 15px; font-weight: 500">{{d.when}}</span>
+<span style="font-size: 14px; color: #5B616B">{{d.at}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+
+<label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 500">
+<input type="checkbox" checked="" style="width: 20px; height: 20px; accent-color: #15181D">Open to offers on individual items</label>
+</section>
+
+<section id="meet" style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -0.02em; font-weight: 700">5. Meetups and payment</h2>
+<p style="margin: 0; font-size: 15px; color: #5B616B">Buyers come to you, check the items and pay you directly. Pindah doesn't handle payments or delivery.</p>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0">
+<legend style="padding: 0 0 10px; font-size: 14px; font-weight: 600; color: #3A4048">Payment you accept at the meetup</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #15181D; font-size: 15px; font-weight: 500; cursor: pointer"><input type="checkbox" checked="" style="width: 18px; height: 18px; margin: 0; accent-color: #15181D">Cash</label>
+<label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #15181D; font-size: 15px; font-weight: 500; cursor: pointer"><input type="checkbox" checked="" style="width: 18px; height: 18px; margin: 0; accent-color: #15181D">Bank transfer</label>
+<label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #15181D; font-size: 15px; font-weight: 500; cursor: pointer"><input type="checkbox" checked="" style="width: 18px; height: 18px; margin: 0; accent-color: #15181D">QRIS</label>
+<label style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #D5D7D2; font-size: 15px; font-weight: 500; cursor: pointer"><input type="checkbox" style="width: 18px; height: 18px; margin: 0; accent-color: #15181D">Wise / Revolut</label>
+</div>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #3A4048">When buyers can come
+<select style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 400; color: #15181D; background: #FFFFFF"><option>Every day, 9:00–18:00</option><option>Evenings only, 17:00–21:00</option><option>Weekends only</option><option>By appointment</option></select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; color: #3A4048">Help with loading
+<select style="height: 48px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 400; color: #15181D; background: #FFFFFF"><option>Yes, I can help carry to the street</option><option>No, buyers load themselves</option></select>
+</label>
+</div>
+<p style="margin: 0; display: flex; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #F4F5F3; font-size: 14px; color: #3A4048">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px; margin-top: 2px"><path d="M3 7h11v9H3z M14 10h4l3 3v3h-7 M7 18.5a1.5 1.5 0 1 0 0-.01 M17 18.5a1.5 1.5 0 1 0 0-.01"></path></svg>
+<span>Buyers arrange their own transport. The "Transport needed" tag on each item tells them whether to bring a scooter, car or pickup truck.</span></p>
+</section>
+
+<section id="after" style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -0.02em; font-weight: 700">6. If anything is left</h2>
+<p style="margin: 0; font-size: 15px; color: #5B616B">Decide now so nothing gets left behind on move-out day.</p>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">What happens to unsold items</legend>
+<sc-for list="{{leftover}}" as="l" hint-placeholder-count="3">
+<label style="{{l.style}}">
+<input type="radio" name="left" checked="{{l.on}}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #15181D">
+<span style="display: flex; flex-direction: column"><span style="font-weight: 600">{{l.title}}</span><span style="font-size: 14px; color: #5B616B">{{l.body}}</span></span>
+</label>
+</sc-for>
+</fieldset>
+</section>
+</form>
+
+<aside aria-label="Preview and publish" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #5B616B">How buyers will see it</span>
+<div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 16px; overflow: hidden">
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; height: 160px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; justify-content: center; background: {{t.tint}}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3A4048" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></div>
+</sc-for>
+<span style="position: absolute; top: 12px; left: 12px; padding: 5px 10px; border-radius: 999px; background: {{urgent}}; color: #FFFFFF; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">Ends in 2d 03h</span>
+</div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #5B616B">Leaving Bali</span>
+<span style="font-size: 18px; font-weight: 600; line-height: 1.3">Everything from our Jimbaran villa</span>
+<span style="font-size: 14px; color: #5B616B">Jimbaran · Villa · 3 bedrooms · Pay in person</span>
+<div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #ECEDEA">
+<span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #5B616B">Take everything</span><span style="font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums">Rp 23.730.000</span></span>
+<span style="padding: 4px 10px; border-radius: 999px; background: #E3F1EF; color: #0F5F59; font-size: 13px; font-weight: 600">Save 30%</span>
+</div>
+</div>
+</div>
+</div>
+
+<div style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -0.01em">Ready to publish</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+<li style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px">
+<span style="{{c.dotStyle}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.mark}}"></path></svg></span>
+<span style="display: flex; flex-direction: column"><span>{{c.label}}</span><span style="font-size: 13px; color: #92400E">{{c.note}}</span></span>
+</li>
+</sc-for>
+</ul>
+<a href="Dashboard-v5.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 12px; background: #15181D; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600">Publish and get my link</a>
+<p style="margin: 0; font-size: 14px; color: #5B616B; text-align: center">Free to list. Next, share one link to your Facebook groups and WhatsApp chats.</p>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">Help buyers trust you</h2>
+<span style="font-size: 14px; line-height: 1.5; color: #4A5058">Linked profiles show buyers you're a real person. We never post anything or show your profile link publicly.</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Link Facebook</button>
+<button type="button" style="min-height: 44px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Link Instagram</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"urgent":{"editor":"color","default":"#C2410C","options":["#C2410C","#B91C1C","#A16207","#15181D"]},"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const urgent = this.props.urgent ?? '#C2410C';
+    const I = {
+      sofa: 'M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3 M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z M5 18v2 M19 18v2',
+      table: 'M3 9h18 M6 9v11 M18 9v11 M3 9l2-4h14l2 4',
+      desk: 'M3 8h18 M5 8v12 M19 8v12 M13 8v6h6',
+      monitor: 'M3 4h18v12H3z M8 20h8 M12 16v4',
+      fridge: 'M6 2h12v20H6z M6 10h12 M9 5v2 M9 13v3',
+      surf: 'M12 2c3 4 4 9 3 14l-3 6-3-6c-1-5 0-10 3-14z M12 8v8',
+      plant: 'M12 21v-8 M12 13c-4 0-6-3-6-7 4 0 6 3 6 7z M12 13c3 0 5-2 5-5-3 0-5 2-5 5 M7 21h10'
+    };
+    const T = { Furniture: '#EFE7DC', Electronics: '#E2E8F0', Appliances: '#E3EFEA', Kitchen: '#F6E6DD', 'Sports & outdoor': '#DCEDF2', Household: '#ECE7F1' };
+    const stepBase = 'display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 8px; border-radius: 999px; text-decoration: none; font-size: 15px; font-weight: 600;';
+    const numBase = 'width: 28px; height: 28px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;';
+    const chipBase = 'display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; font-size: 15px; font-weight: 500; cursor: pointer;';
+    const optBase = 'display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 14px; cursor: pointer; background: #FFFFFF;';
+    return {
+      urgent,
+      steps: [
+        { id: 'move', n: '✓', label: 'Your move', done: true },
+        { id: 'place', n: '✓', label: 'Your place', done: true },
+        { id: 'items', n: '3', label: 'Items', current: true },
+        { id: 'pricing', n: '4', label: 'Sell faster' },
+        { id: 'meet', n: '5', label: 'Meetups' },
+        { id: 'after', n: '6', label: 'Leftovers' }
+      ].map((s) => ({
+        ...s,
+        style: stepBase + (s.current ? ' background: #15181D; color: #FFFFFF;' : ' background: #FFFFFF; color: #15181D; border: 1px solid #E4E5E1;'),
+        numStyle: numBase + (s.current ? ' background: #FFFFFF; color: #15181D;' : s.done ? ' background: #E3F1EF; color: #0F5F59;' : ' background: #F1F2EF; color: #3A4048;')
+      })),
+      placeTypes: ['Homestay', 'Villa', 'Apartment', 'House', 'Kos', 'Other'].map((name) => ({
+        name, on: name === 'Villa',
+        style: chipBase + (name === 'Villa' ? ' border: 2px solid #15181D; background: #FFFFFF;' : ' border: 1px solid #D5D7D2; background: #FFFFFF;')
+      })),
+      rows: [
+        { name: 'Rattan 3-seater sofa', cat: 'Furniture', cond: 'Good', price: '3.800.000', icon: I.sofa, transport: 'Needs a pickup truck', desc: 'Natural rattan with washable cream cushions, 210 cm wide. Small scuff on the left arm.' },
+        { name: 'Teak dining table + 6 chairs', cat: 'Furniture', cond: 'Good', price: '5.500.000', icon: I.table, transport: 'Needs a pickup truck', desc: 'Solid teak, 180×90 cm, seats six. The chairs got new seat cushions in March.' },
+        { name: 'Electric standing desk, 140×70', cat: 'Furniture', cond: 'Like new', price: '3.200.000', icon: I.desk, transport: 'Needs a car', desc: 'Dual motor, height 70–120 cm, three memory presets. Bamboo top.' },
+        { name: '27" 4K monitor', cat: 'Electronics', cond: 'Like new', price: '2.600.000', icon: I.monitor, transport: 'Fits on a scooter', desc: 'USB-C with 65 W charging, so one cable runs to your laptop. Original box.' },
+        { name: '2-door fridge, 250 L', cat: 'Appliances', cond: 'Good', price: '2.100.000', icon: I.fridge, transport: 'Needs a pickup truck', desc: '' }
+      ].map((r) => ({ ...r, tint: T[r.cat] })),
+      drops: [
+        { pct: '−15%', when: '24 hours before your sale ends', at: 'Wed 18 Nov, 20:00' },
+        { pct: '−25%', when: 'Final 6 hours', at: 'Thu 19 Nov, 14:00' }
+      ],
+      leftover: [
+        { title: 'Give it away free on pickup day', body: 'Unsold items switch to free, first come first served, on Fri 20 Nov.', on: true },
+        { title: 'Donate it', body: "We'll show you local organisations that collect household goods.", on: false },
+        { title: 'Keep the sale open until move-out', body: 'Listings stay live until Sat 21 Nov at noon.', on: false }
+      ].map((l) => ({ ...l, style: optBase + (l.on ? ' border: 2px solid #15181D;' : ' border: 1px solid #D5D7D2;') })),
+      tiles: [[I.sofa, 'Furniture'], [I.surf, 'Sports & outdoor'], [I.fridge, 'Appliances'], [I.plant, 'Household']].map(([icon, c]) => ({ icon, tint: T[c] })),
+      checks: [
+        { label: 'Phone verified by WhatsApp', ok: true },
+        { label: 'Move-out and pickup dates', ok: true },
+        { label: 'Area and type of place', ok: true },
+        { label: '16 items with prices', ok: true },
+        { label: 'Photos and descriptions', ok: false, note: '3 items have no photo, 2 have no description' },
+        { label: 'Meetup times and payment methods', ok: true },
+        { label: 'Price for everything', ok: true },
+        { label: 'Facebook or Instagram linked', ok: false, note: 'Optional, but buyers trust linked profiles more' }
+      ].map((c) => ({
+        ...c, note: c.note || '',
+        mark: c.ok ? 'M5 12l5 5 9-10' : 'M12 6v8 M12 18h.01',
+        dotStyle: 'flex: 0 0 22px; width: 22px; height: 22px; border-radius: 999px; display: flex; align-items: center; justify-content: center;' + (c.ok ? ' background: #E3F1EF; color: #0F5F59;' : ' background: #FEF3C7; color: #92400E;')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pindah v5 — Find garage sales</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#15181D}a:hover{color:#C2410C}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F5F3; font-family: Inter, system-ui, sans-serif; color: #15181D; font-size: 16px; line-height: 1.5">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E5E1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="Main-v5.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15181D">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#15181D"></rect><path d="M9 21V12l7-4 7 4v9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path><path d="M14 17h9m-3-3 3 3-3 3" fill="none" stroke="#FF8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Pindah</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="SearchSales-v5.dc.html" style="text-decoration: none; padding: 10px 0">Garage sales</a>
+<a href="SearchItems-v5.dc.html" style="text-decoration: none; padding: 10px 0">Items</a>
+<a href="Main-v5.dc.html#how" style="text-decoration: none; padding: 10px 0">How it works</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<a href="Chat-v5.dc.html" aria-label="Messages, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #15181D">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
+<span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a>
+<a href="Dashboard-v5.dc.html" style="text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 14px">My sales</a>
+<a href="CreateSale-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #15181D; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Start a garage sale</a>
+</div>
+</div>
+</header>
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.8vw, 42px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Find garage sales</h1>
+<p style="margin: 0; font-size: 16px; color: #4A5058">Add everything you need. Sales that have the most of it, and end soonest, come first.</p>
+</div>
+<a href="SearchItems-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600">Looking for one specific thing? Search items</a>
+</div>
+
+<section aria-label="Search" style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<div style="flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span id="list-lbl" style="font-size: 13px; font-weight: 600; color: #4A5058">Everything you need</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 52px; padding: 6px 8px; box-sizing: border-box; border-radius: 12px; border: 1px solid #D5D7D2; background: #FFFFFF">
+<sc-for list="{{terms}}" as="t" hint-placeholder-count="4">
+<span style="display: inline-flex; align-items: center; gap: 2px; min-height: 36px; padding: 0 2px 0 12px; border-radius: 999px; background: #15181D; color: #FFFFFF; font-size: 14px; font-weight: 600">{{t.label}}<button type="button" aria-label="Remove {{t.label}}" onClick="{{t.remove}}" style="width: 32px; height: 32px; border: 0; border-radius: 999px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span>
+</sc-for>
+<input type="text" aria-labelledby="list-lbl" value="{{draft}}" onChange="{{setDraft}}" onKeyDown="{{onKey}}" placeholder="Add a thing, press Enter" style="flex: 1 1 140px; min-width: 120px; height: 40px; border: 0; padding: 0 6px; font: inherit; font-size: 16px; color: #15181D; background: transparent">
+</div>
+</div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px">
+<label for="ss-loc" style="font-size: 13px; font-weight: 600; color: #4A5058">Near</label>
+<div style="display: flex; align-items: center; height: 52px; box-sizing: border-box; border-radius: 12px; border: 1px solid #D5D7D2; background: #FFFFFF; padding-left: 12px; gap: 6px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15181D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+<input id="ss-loc" type="text" value="Jimbaran, Bali" style="flex: 1 1 auto; min-width: 0; height: 44px; border: 0; padding: 0; font: inherit; font-size: 16px; color: #15181D; background: transparent">
+<select aria-label="Radius" onChange="{{setRadius}}" style="flex: 0 0 auto; height: 44px; border: 0; border-left: 1px solid #E4E5E1; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 600; color: #15181D; background: transparent">
+<option value="5" selected="{{r5}}">+5 km</option><option value="10" selected="{{r10}}">+10 km</option><option value="20" selected="{{r20}}">+20 km</option><option value="50" selected="{{r50}}">+50 km</option>
+</select>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #5B616B">Often needed:</span>
+<sc-for list="{{suggestions}}" as="sg" hint-placeholder-count="5">
+<button type="button" onClick="{{sg.add}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px dashed #C9CCC6; background: #FAFAF8; font: inherit; font-size: 13px; font-weight: 500; color: #15181D; cursor: pointer">+ {{sg.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<aside aria-label="Filters" style="flex: 1 1 240px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">Filters</h2>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="padding: 0 0 8px; font-size: 14px; font-weight: 600">Sale ends</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{endsOpts}}" as="e" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{e.on}}" onClick="{{e.pick}}" style="{{e.style}}">{{e.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 4px">
+<legend style="padding: 0 0 6px; font-size: 14px; font-weight: 600">Type of place</legend>
+<sc-for list="{{placeTypes}}" as="p" hint-placeholder-count="5">
+<label style="display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 15px"><input type="checkbox" checked="{{p.on}}" style="width: 18px; height: 18px; margin: 0; accent-color: #15181D">{{p.name}}</label>
+</sc-for>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Budget for your list
+<select style="height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 400; color: #15181D; background: #FFFFFF"><option>Any budget</option><option>Up to Rp 2.500.000</option><option>Up to Rp 5.000.000</option><option>Up to Rp 10.000.000</option></select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">Minimum matches
+<select style="height: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 400; color: #15181D; background: #FFFFFF"><option>At least 1 thing on my list</option><option>At least half my list</option><option>Everything on my list</option></select>
+</label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 15px"><input type="checkbox" checked="" style="width: 18px; height: 18px; margin: 0; accent-color: #15181D">Has a price for everything</label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 15px"><input type="checkbox" style="width: 18px; height: 18px; margin: 0; accent-color: #15181D">Leaving Bali only</label>
+</aside>
+
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; letter-spacing: -0.01em; font-weight: 700">{{resultsTitle}}</h2>
+<div role="group" aria-label="Sort" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #E9EAE6">
+<sc-for list="{{sorts}}" as="so" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{so.on}}" onClick="{{so.pick}}" style="{{so.style}}">{{so.label}}</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 40px; border-radius: 16px; border: 1px dashed #C9CCC6; background: #FFFFFF; text-align: center; color: #4A5058">No garage sales match yet. Try a bigger radius or a longer end date.</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px">
+<sc-for list="{{sales}}" as="s" hint-placeholder-count="4">
+<a href="GarageSale-v5.dc.html" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 16px; overflow: hidden; text-decoration: none; color: #15181D">
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; height: 160px; background: #FFFFFF">
+<sc-for list="{{s.tiles}}" as="t" hint-placeholder-count="4">
+<div style="{{t.style}}"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#3A4048" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></div>
+</sc-for>
+<span style="{{s.badgeStyle}}">{{s.badge}}</span>
+<span style="position: absolute; top: 12px; right: 12px; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #15181D; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">{{s.km}} km</span>
+</div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #5B616B">{{s.move}}</span>
+<span style="font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">{{s.title}}</span>
+<span style="font-size: 14px; color: #5B616B">{{s.place}} · {{s.seller}}</span>
+<sc-if value="{{s.showMatch}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #F4F5F3">
+<span style="{{s.matchStyle}}">{{s.matchText}}</span>
+<sc-for list="{{s.chips}}" as="c" hint-placeholder-count="3">
+<span style="{{c.style}}"><span>{{c.name}}</span><span style="font-variant-numeric: tabular-nums">{{c.price}}</span></span>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #5B616B"><span>{{s.soldText}}</span><span>Move-out {{s.moveOut}}</span></div>
+<div style="height: 6px; border-radius: 999px; background: #ECEDEA; overflow: hidden"><div style="height: 6px; border-radius: 999px; background: #15181D; width: {{s.pct}}"></div></div>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEDEA; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #5B616B">{{s.yourLabel}}</span><span style="font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums">{{s.yourTotal}}</span></span>
+<span style="display: flex; flex-direction: column; align-items: flex-end"><span style="font-size: 12px; color: #5B616B">Take everything</span><span style="font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">{{s.bundle}}</span></span>
+</div>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"urgent":{"editor":"color","default":"#C2410C","options":["#C2410C","#B91C1C","#A16207","#15181D"]},"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { terms: ['Desk', 'Office chair', 'Monitor', 'Fan'], draft: '', radius: 10, ends: 'any', sort: 'match' };
+  }
+  renderVals() {
+    const s = this.state;
+    const urgent = this.props.urgent ?? '#C2410C';
+    const fmt = (n) => 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const pad = (x) => String(x).padStart(2, '0');
+    const I = {
+      desk: 'M3 8h18 M5 8v12 M19 8v12 M13 8v6h6', chair: 'M7 3h10v8H7z M5 11h14 M7 11l-1 10 M17 11l1 10',
+      monitor: 'M3 4h18v12H3z M8 20h8 M12 16v4', fan: 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M12 10c0-4 1-7 4-7 0 3-2 6-4 7 M14 12c4 0 7 1 7 4-3 0-6-2-7-4 M10 12c-4 0-7-1-7-4 3 0 6 2 7 4 M12 14c0 4-1 7-4 7 0-3 2-6 4-7',
+      bed: 'M3 18V6 M3 13h18v5 M10 13V10h9a2 2 0 0 1 2 2v1', fridge: 'M6 2h12v20H6z M6 10h12 M9 5v2 M9 13v3',
+      sofa: 'M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3 M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z', washer: 'M4 2h16v20H4z M4 7h16 M12 15m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
+      lamp: 'M8 3h8l3 8H5z M12 11v9 M8 21h8', plant: 'M12 21v-8 M12 13c-4 0-6-3-6-7 4 0 6 3 6 7z M7 21h10'
+    };
+    const T = { desk: '#EFE7DC', chair: '#EFE7DC', bed: '#EFE7DC', sofa: '#EFE7DC', monitor: '#E2E8F0', fan: '#E3EFEA', fridge: '#E3EFEA', washer: '#E3EFEA', lamp: '#ECE7F1', plant: '#ECE7F1' };
+    const all = [
+      { title: 'Home office + studio essentials', place: 'Ungasan · Homestay', km: 6.4, h: 30, sold: 4, total: 11, moveOut: 'Thu 19 Nov', bundle: 4800000, move: 'Leaving Bali', seller: '100% positive (6)', items: [['Wooden writing desk', 'desk', 1100000], ['Ergonomic office chair', 'chair', 1400000], ['24" monitor', 'monitor', 1200000], ['Standing fan', 'fan', 200000], ['Single bed', 'bed', 800000]] },
+      { title: 'Everything from our Jimbaran villa', place: 'Jimbaran · Villa', km: 1.8, h: 51, sold: 5, total: 16, moveOut: 'Sat 21 Nov', bundle: 13650000, move: 'Leaving Bali', seller: '100% positive (10)', items: [['Electric standing desk, 140×70', 'desk', 3200000], ['27" 4K monitor', 'monitor', 2600000], ['Rattan 3-seater sofa', 'sofa', 3800000], ['2-door fridge, 250 L', 'fridge', 2100000]] },
+      { title: 'Seminyak flat, two bedrooms', place: 'Seminyak · Apartment', km: 14.2, h: 75, sold: 2, total: 12, moveOut: 'Sun 22 Nov', bundle: 7200000, move: 'Moving within Bali', seller: '1 review', items: [['Writing desk', 'desk', 1500000], ['24" monitor', 'monitor', 1000000], ['Ceiling-height fan', 'fan', 300000]] },
+      { title: 'Sanur family home', place: 'Sanur · House', km: 15.8, h: 99, sold: 8, total: 26, moveOut: 'Mon 23 Nov', bundle: 18000000, move: 'Leaving Bali', seller: '100% positive (8)', items: [['Kids desk', 'desk', 600000], ['Queen bed', 'bed', 2800000], ['Fridge', 'fridge', 1900000]] },
+      { title: 'Kuta apartment — moving to Ubud', place: 'Kuta · Apartment', km: 8.7, h: 122, sold: 3, total: 17, moveOut: 'Tue 24 Nov', bundle: 9900000, move: 'Moving within Bali', seller: '100% positive (3)', items: [['Mesh office chair', 'chair', 800000], ['Desk fan', 'fan', 150000], ['Front-load washer, 7 kg', 'washer', 2700000], ['Rattan floor lamp', 'lamp', 350000]] },
+      { title: 'Kos room, fully kitted', place: 'Nusa Dua · Kos', km: 7.3, h: 148, sold: 1, total: 8, moveOut: 'Wed 25 Nov', bundle: 2400000, move: 'Moving within Bali', seller: '2 reviews', items: [['Small study desk', 'desk', 400000], ['Standing fan', 'fan', 250000], ['Single bed + mattress', 'bed', 900000], ['Monstera, large', 'plant', 250000]] },
+      { title: 'Uluwatu house clear-out', place: 'Bingin · House', km: 9.1, h: 203, sold: 6, total: 31, moveOut: 'Mon 30 Nov', bundle: 21000000, move: 'Leaving Bali', seller: '100% positive (12)', items: [['Teak desk', 'desk', 2400000], ['Gaming chair', 'chair', 1600000], ['32" monitor', 'monitor', 3400000], ['L-shaped sofa', 'sofa', 6500000], ['2-door fridge', 'fridge', 2300000]] }
+    ];
+    const keyOf = (label) => {
+      const l = label.toLowerCase();
+      if (/desk|meja/.test(l)) return 'desk';
+      if (/chair|kursi/.test(l)) return 'chair';
+      if (/monitor|screen/.test(l)) return 'monitor';
+      if (/fan|kipas/.test(l)) return 'fan';
+      if (/bed|mattress|kasur/.test(l)) return 'bed';
+      if (/fridge|kulkas/.test(l)) return 'fridge';
+      if (/sofa|couch/.test(l)) return 'sofa';
+      if (/wash|cuci/.test(l)) return 'washer';
+      if (/lamp|light/.test(l)) return 'lamp';
+      if (/plant/.test(l)) return 'plant';
+      return l;
+    };
+    const terms = s.terms.map((label) => ({ label, key: keyOf(label) }));
+    const lvlOf = (h) => (h < 72 ? 'urgent' : h < 168 ? 'soon' : 'calm');
+    const badgeBase = 'position: absolute; top: 12px; left: 12px; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;';
+    const badge = (lvl) => badgeBase + (lvl === 'urgent' ? ' background: ' + urgent + '; color: #FFFFFF;' : lvl === 'soon' ? ' background: #FEF3C7; color: #92400E;' : ' background: #E3F1EF; color: #0F5F59;');
+    const chipRow = 'display: flex; justify-content: space-between; gap: 8px; font-size: 13px;';
+    const maxH = s.ends === '3d' ? 72 : s.ends === 'week' ? 168 : 1e9;
+    let list = all.filter((x) => x.km <= s.radius && x.h <= maxH).map((x) => {
+      const hits = terms.map((t) => ({ t, item: x.items.find((it) => it[1] === t.key) }));
+      const matched = hits.filter((h) => h.item);
+      const sum = matched.reduce((a, h) => a + h.item[2], 0);
+      const rate = sum >= 10000000 ? 0.15 : sum >= 5000000 ? 0.1 : 0;
+      const lvl = lvlOf(x.h);
+      const allHit = terms.length > 0 && matched.length === terms.length;
+      return {
+        ...x, n: matched.length, lvl,
+        badge: x.h < 72 ? 'Ends in ' + Math.floor(x.h / 24) + 'd ' + pad(x.h % 24) + 'h' : 'Ends in ' + Math.round(x.h / 24) + ' days',
+        badgeStyle: badge(lvl),
+        showMatch: terms.length > 0,
+        matchText: allHit ? '✓ Has everything on your list' : 'Has ' + matched.length + ' of ' + terms.length + ' on your list',
+        matchStyle: 'font-size: 13px; font-weight: 700;' + (allHit ? ' color: #0F5F59;' : ' color: #3A4048;'),
+        chips: hits.map((h) => ({ name: h.item ? '✓ ' + h.item[0] : h.t.label + ' — not here', price: h.item ? fmt(h.item[2]) : '', style: chipRow + (h.item ? ' color: #15181D;' : ' color: #5B616B; text-decoration: line-through;') })),
+        yourLabel: matched.length ? 'Your ' + matched.length + ' item' + (matched.length === 1 ? '' : 's') + (rate ? ' (−' + Math.round(rate * 100) + '% spend discount)' : '') : 'From',
+        yourTotal: matched.length ? fmt(Math.round((sum * (1 - rate)) / 50000) * 50000) : fmt(Math.min.apply(null, x.items.map((it) => it[2]))),
+        bundle: fmt(x.bundle),
+        soldText: x.sold + ' of ' + x.total + ' items sold',
+        pct: Math.round((x.sold / x.total) * 100) + '%',
+        tiles: (matched.length ? matched.map((h) => h.item[1]) : []).concat(x.items.map((it) => it[1])).filter((k, i, a) => a.indexOf(k) === i).concat(x.items.map((it) => it[1])).slice(0, 4).map((k) => ({ icon: I[k] || I.desk, style: 'display: flex; align-items: center; justify-content: center; background: ' + (T[k] || '#EFE7DC') + ';' }))
+      };
+    }).filter((x) => !terms.length || x.n > 0);
+    if (s.sort === 'match') list.sort((a, b) => b.n - a.n || a.h - b.h);
+    else if (s.sort === 'ending') list.sort((a, b) => a.h - b.h);
+    else list.sort((a, b) => a.km - b.km);
+    const pill = 'min-height: 40px; padding: 0 14px; border-radius: 9px; border: 0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;';
+    const opt = 'min-height: 38px; padding: 0 12px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;';
+    const add = (label) => {
+      const v = (label || '').trim();
+      if (!v || this.state.terms.some((x) => x.toLowerCase() === v.toLowerCase())) { this.setState({ draft: '' }); return; }
+      this.setState({ terms: this.state.terms.concat([v]), draft: '' });
+    };
+    return {
+      terms: terms.map((t) => ({ label: t.label, remove: () => this.setState({ terms: this.state.terms.filter((x) => x !== t.label) }) })),
+      draft: s.draft,
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(this.state.draft); } else if (e.key === 'Backspace' && !this.state.draft && this.state.terms.length) this.setState({ terms: this.state.terms.slice(0, -1) }); },
+      suggestions: ['Bed', 'Fridge', 'Sofa', 'Washing machine', 'Lamp'].filter((x) => !s.terms.includes(x)).map((label) => ({ label, add: () => add(label) })),
+      r5: s.radius === 5, r10: s.radius === 10, r20: s.radius === 20, r50: s.radius === 50,
+      setRadius: (e) => this.setState({ radius: Number(e.target.value) }),
+      endsOpts: [['any', 'Any time'], ['week', 'This week'], ['3d', 'Within 3 days']].map(([id, label]) => ({
+        label, on: s.ends === id, pick: () => this.setState({ ends: id }),
+        style: opt + (s.ends === id ? (id === '3d' ? ' background: ' + urgent + '; color: #FFFFFF; border: 1px solid ' + urgent + ';' : ' background: #15181D; color: #FFFFFF; border: 1px solid #15181D;') : ' background: #FFFFFF; color: #15181D; border: 1px solid #D5D7D2;')
+      })),
+      placeTypes: ['Homestay', 'Villa', 'Apartment', 'House', 'Kos'].map((name) => ({ name, on: true })),
+      sorts: [['match', 'Best match'], ['ending', 'Ending soonest'], ['near', 'Nearest']].map(([id, label]) => ({
+        label, on: s.sort === id, pick: () => this.setState({ sort: id }),
+        style: pill + (s.sort === id ? ' background: #FFFFFF; color: #15181D; box-shadow: 0 1px 2px rgba(21, 24, 29, 0.12);' : ' background: transparent; color: #3A4048;')
+      })),
+      resultsTitle: list.length + ' garage sale' + (list.length === 1 ? '' : 's') + ' within ' + s.radius + ' km',
+      empty: list.length === 0,
+      sales: list
+    };
+  }
+}
+</script>
+</body>
+</html>

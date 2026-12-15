@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pindah v5 — Review the seller</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#15181D}a:hover{color:#C2410C}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F5F3; font-family: Inter, system-ui, sans-serif; color: #15181D; font-size: 16px; line-height: 1.5">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E5E1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="Main-v5.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15181D">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#15181D"></rect><path d="M9 21V12l7-4 7 4v9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path><path d="M14 17h9m-3-3 3 3-3 3" fill="none" stroke="#FF8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Pindah</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="SearchSales-v5.dc.html" style="text-decoration: none; padding: 10px 0">Garage sales</a>
+<a href="SearchItems-v5.dc.html" style="text-decoration: none; padding: 10px 0">Items</a>
+<a href="Main-v5.dc.html#how" style="text-decoration: none; padding: 10px 0">How it works</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<a href="Chat-v5.dc.html" aria-label="Messages, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #15181D">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
+<span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a>
+<a href="Dashboard-v5.dc.html" style="text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 14px">My sales</a>
+<a href="CreateSale-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #15181D; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Start a garage sale</a>
+</div>
+</div>
+</header>
+<main style="max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.8vw, 42px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700">How was buying from Lena &amp; Tom?</h1>
+<p style="margin: 0; font-size: 16px; color: #4A5058">Thu 19 Nov, 10:00 · Jimbaran · Standing desk, 4K monitor, mesh router · Rp 5.800.000</p>
+</div>
+
+<sc-if value="{{notSubmitted}}" hint-placeholder-val="{{ true }}">
+<form style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 20px; background: #E3F1EF; color: #0B4A45">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 22px"><path d="M5 12l5 5 9-10"></path></svg>
+<span style="flex: 1 1 240px; font-size: 15px; line-height: 1.5"><strong>Lena &amp; Tom marked this as paid and collected</strong> on Thu 19 Nov. That opens reviews for both of you.</span>
+<button type="button" onClick="{{toggleProblem}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #9CC9C3; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #0B4A45; cursor: pointer">{{problemLabel}}</button>
+</div>
+
+<sc-if value="{{happened}}" hint-placeholder-val="{{ true }}">
+<fieldset style="margin: 0; padding: 24px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E4E5E1; display: flex; flex-direction: column; gap: 14px">
+<legend style="float: left; width: 100%; padding: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">1. Would you buy from Lena &amp; Tom again?</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" aria-pressed="{{upOn}}" onClick="{{pickUp}}" style="{{upStyle}}">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11 M3 10h4v11H3z M7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 21H7"></path></svg>Yes, I'd recommend them</button>
+<button type="button" aria-pressed="{{downOn}}" onClick="{{pickDown}}" style="{{downStyle}}">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3 M21 14h-4V3h4z M17 14l-4 7a2 2 0 0 1-3-2l1-5H5a2 2 0 0 1-2-2.3l1.4-7A2 2 0 0 1 6.4 3H17"></path></svg>No</button>
+</div>
+<span style="font-size: 15px; font-weight: 600; padding-top: 6px">2. What stood out? Pick any that apply.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{tags}}" as="t" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{t.on}}" onClick="{{t.toggle}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; padding-top: 6px; font-size: 15px; font-weight: 600">3. Public review (optional)
+<textarea rows="3" style="padding: 12px 14px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 400; line-height: 1.55; color: #15181D; background: #FFFFFF; resize: vertical">Everything was exactly as described and ready when I arrived. Tom helped me take the desk apart and load the car.</textarea>
+<span style="font-size: 13px; font-weight: 400; color: #5B616B">Shown on their profile with your first name.</span>
+</label>
+</fieldset>
+</sc-if>
+
+<sc-if value="{{problem}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 20px; background: #FFFBEB; border: 1px solid #F3D58A; color: #78350F">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">Sorry it didn't work out</span>
+<span style="font-size: 15px; line-height: 1.5">Tell us what happened. We'll ask Lena &amp; Tom for their side. Confirmed no-shows and items that weren't as described show up on their profile, and repeated problems lead to removal.</span>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600">What happened?
+<textarea rows="3" placeholder="For example: I arrived at 10:00 and nobody answered." style="padding: 12px 14px; border-radius: 10px; border: 1px solid #D9B65C; font: inherit; font-size: 15px; font-weight: 400; color: #15181D; background: #FFFFFF; resize: vertical"></textarea>
+</label>
+</div>
+</sc-if>
+
+<label style="display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E4E5E1; font-size: 15px; font-weight: 600">Private note to Pindah (optional)
+<textarea rows="2" placeholder="Anything we should know? Only our team sees this." style="padding: 12px 14px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; font-weight: 400; color: #15181D; background: #FFFFFF; resize: vertical"></textarea>
+</label>
+
+<button type="button" onClick="{{submit}}" style="align-self: flex-start; min-height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: #15181D; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">{{submitLabel}}</button>
+</form>
+</sc-if>
+
+<sc-if value="{{submitted}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 12px; padding: 32px; border-radius: 20px; background: #FFFFFF; border: 2px solid #0F5F59">
+<span style="width: 56px; height: 56px; border-radius: 16px; background: #E3F1EF; color: #0F5F59; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">Thanks, that helps everyone</span>
+<span style="font-size: 16px; color: #3A4048">Your review appears once Lena &amp; Tom have reviewed you too, or after 7 days.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="Main-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: #15181D; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Browse more sales</a>
+<a href="Profile-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid #D5D7D2; text-decoration: none; font-size: 15px; font-weight: 600">See their profile</a>
+</div>
+</div>
+</sc-if>
+</div>
+
+<aside aria-labelledby="why-h" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="why-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">How reviews work</h2>
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="4">
+<div style="display: flex; gap: 12px">
+<span style="flex: 0 0 32px; width: 32px; height: 32px; border-radius: 10px; background: #E3F1EF; color: #0F5F59; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{r.icon}}"></path></svg></span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">{{r.title}}</span><span style="font-size: 14px; line-height: 1.5; color: #4A5058">{{r.body}}</span></span>
+</div>
+</sc-for>
+</div>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { outcome: 'yes', rec: 'up', tags: { 'Items as described': true, 'On time': true, 'Helped with loading': true }, submitted: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const optBase = 'display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; border-radius: 12px; font-size: 16px; font-weight: 500; cursor: pointer; background: #FFFFFF;';
+    const bigBase = 'flex: 1 1 220px; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 64px; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;';
+    const chip = 'min-height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;';
+    const good = ['Items as described', 'On time', 'Easy to arrange', 'Helped with loading', 'Friendly', 'Fair price'];
+    const bad = ['Not as described', 'Late', 'Hard to reach', 'Changed the price', 'Asked for a deposit'];
+    const tagList = s.rec === 'down' ? bad : good;
+    const happened = s.outcome === 'yes';
+    return {
+      notSubmitted: !s.submitted,
+      submitted: s.submitted,
+      happened,
+      problem: !happened,
+      problemLabel: happened ? 'Something wrong? Report a problem' : 'Back to the review',
+      toggleProblem: () => this.setState({ outcome: this.state.outcome === 'yes' ? 'notdescribed' : 'yes' }),
+      outcomes: [
+        ['yes', 'Yes, I collected the items and paid'],
+        ['noshow', "They didn't show up"],
+        ['notdescribed', "The items weren't as described"],
+        ['cancelled', 'We cancelled it together']
+      ].map(([id, label]) => ({ label, on: s.outcome === id, pick: () => this.setState({ outcome: id }), style: optBase + (s.outcome === id ? ' border: 2px solid #15181D;' : ' border: 1px solid #D5D7D2;') })),
+      upOn: s.rec === 'up', downOn: s.rec === 'down',
+      pickUp: () => this.setState({ rec: 'up', tags: {} }),
+      pickDown: () => this.setState({ rec: 'down', tags: {} }),
+      upStyle: bigBase + (s.rec === 'up' ? ' background: #0F5F59; color: #FFFFFF; border: 2px solid #0F5F59;' : ' background: #FFFFFF; color: #15181D; border: 1px solid #D5D7D2;'),
+      downStyle: bigBase + (s.rec === 'down' ? ' background: #78350F; color: #FFFFFF; border: 2px solid #78350F;' : ' background: #FFFFFF; color: #15181D; border: 1px solid #D5D7D2;'),
+      tags: tagList.map((label) => {
+        const on = !!s.tags[label];
+        return { label, on, toggle: () => this.setState({ tags: { ...this.state.tags, [label]: !on } }), style: chip + (on ? ' background: #15181D; color: #FFFFFF; border: 1px solid #15181D;' : ' background: #FFFFFF; color: #15181D; border: 1px solid #D5D7D2;') };
+      }),
+      submitLabel: happened ? 'Submit review' : 'Send to Pindah',
+      submit: () => this.setState({ submitted: true }),
+      rules: [
+        { icon: 'M5 12l5 5 9-10', title: 'Only after a completed sale', body: 'Reviews open once the seller marks the items as paid and collected.' },
+        { icon: 'M7 16l-4-4 4-4 M17 8l4 4-4 4 M3 12h18', title: 'Both sides review', body: 'Sellers review buyers too, so no-shows and late arrivals count.' },
+        { icon: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 12h.01', title: 'Hidden until you both write one', body: 'Reviews appear when both are in, or after 7 days, so nobody can retaliate.' },
+        { icon: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z', title: 'Problems are followed up', body: 'Reports of deposit requests, no-shows or misleading items are checked by our team.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
