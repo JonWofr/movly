@@ -1,0 +1,146 @@
+{
+  "artboards": [
+    {
+      "file": "Main-v5.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 3400,
+      "title": "1 · Home — tabbed search, sales ending soon (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SearchSales-v5.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2000,
+      "title": "2 · Find garage sales — several search terms (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SearchItems-v5.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 1900,
+      "title": "3 · Find items — one search term (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "GarageSale-v5.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 2700,
+      "title": "4 · Garage sale page — countdown, search inside the sale (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Listing-v5.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 2300,
+      "title": "5 · Item detail",
+      "expand": "fill"
+    },
+    {
+      "file": "Profile-v5.dc.html",
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 2300,
+      "title": "6 · Seller profile & reviews (interactive tabs)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Chat-v5.dc.html",
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "7 · Chat, buying — meetup accept / decline / suggest, counter, cancel (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ChatSafety-v5.dc.html",
+      "x": 10640,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "8 · Chat — deposit-scam warning (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Review-v5.dc.html",
+      "x": 12160,
+      "y": 0,
+      "w": 1440,
+      "h": 1500,
+      "title": "9 · Review the seller — after \"paid and collected\" (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CreateSale-v5.dc.html",
+      "x": 13680,
+      "y": 0,
+      "w": 1440,
+      "h": 3200,
+      "title": "10 · Create a garage sale",
+      "expand": "fill"
+    },
+    {
+      "file": "Dashboard-v5.dc.html",
+      "x": 15200,
+      "y": 0,
+      "w": 1440,
+      "h": 2200,
+      "title": "11 · My garage sales — several sales per seller, reserve-for-whom (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ChatSell-v5.dc.html",
+      "x": 16720,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "12 · Chat, selling — request, propose or create meetup, paid and collected (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ChatSellOffer-v5.dc.html",
+      "x": 18240,
+      "y": 0,
+      "w": 1440,
+      "h": 1100,
+      "title": "13 · Chat, selling — offer: accept / counter / counter-offer back (interactive)",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": "v5Title",
+      "x": 0,
+      "y": -300,
+      "w": 240,
+      "maxW": 8000,
+      "text": "Pindah v5 — urgency back, simple header, separate garage sale & item search",
+      "kind": "title1"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}
