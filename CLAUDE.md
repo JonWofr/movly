@@ -81,7 +81,9 @@ Tickets that are no longer needed are closed as **not planned**, with a comment 
 
 ### Definition of Done
 
-The Definition of Done is defined once in `CONTRIBUTING.md` (added in #13). Don't repeat it in issues.
+Defined once in `CONTRIBUTING.md` (imported below). Don't repeat it in issues.
+
+@CONTRIBUTING.md
 
 ## Delivery
 
