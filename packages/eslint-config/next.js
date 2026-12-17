@@ -17,6 +17,8 @@ export const nextJsConfig = [
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Files Vercel generates during its build:
+    ".vercel/**",
   ]),
   {
     languageOptions: {
