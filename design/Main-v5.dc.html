@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pindah v5 — Home</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#15181D}a:hover{color:#C2410C}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F5F3; font-family: Inter, system-ui, sans-serif; color: #15181D; font-size: 16px; line-height: 1.5">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E5E1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="Main-v5.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15181D">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#15181D"></rect><path d="M9 21V12l7-4 7 4v9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path><path d="M14 17h9m-3-3 3 3-3 3" fill="none" stroke="#FF8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Pindah</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="SearchSales-v5.dc.html" style="text-decoration: none; padding: 10px 0">Garage sales</a>
+<a href="SearchItems-v5.dc.html" style="text-decoration: none; padding: 10px 0">Items</a>
+<a href="Main-v5.dc.html#how" style="text-decoration: none; padding: 10px 0">How it works</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<a href="Chat-v5.dc.html" aria-label="Messages, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #15181D">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
+<span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a>
+<a href="Dashboard-v5.dc.html" style="text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 14px">My sales</a>
+<a href="CreateSale-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #15181D; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Start a garage sale</a>
+</div>
+</div>
+</header>
+
+<main>
+<section style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px">
+<p style="margin: 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E4E5E1; font-size: 14px; font-weight: 500; color: #5B616B">
+<span style="width: 8px; height: 8px; border-radius: 999px; background: {{urgent}}"></span>For anyone moving out of Bali or across the island</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5.2vw, 68px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700">Moving out? Sell your whole home before you go.</h1>
+<p style="margin: 0; max-width: 560px; font-size: 19px; line-height: 1.55; color: #4A5058">Put everything you own on one garage-sale page with your move-out date. Buyers nearby find it, meet you, pay you directly and take it home.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="CreateSale-v5.dc.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #15181D; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 600">Start a garage sale
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#search" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid #D5D7D2; color: #15181D; text-decoration: none; font-size: 17px; font-weight: 600">I'm moving in — find sales near me</a>
+</div>
+<ul style="margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 15px; color: #4A5058">
+<li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F5F59" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Move-out date on every sale</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F5F59" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Meet, check and pay in person</li>
+<li style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F5F59" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Search within any distance</li>
+</ul>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0; background: #15181D; color: #F4F5F3; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #2E333B">
+<h2 style="margin: 0; display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.01em">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Departures near you</h2>
+<span style="font-size: 13px; color: #A9AFB8">{{boardScope}}</span>
+</div>
+<sc-for list="{{departures}}" as="d" hint-placeholder-count="5">
+<a href="GarageSale-v5.dc.html" style="display: flex; align-items: center; gap: 16px; padding: 14px 4px; border-bottom: 1px solid #2E333B; text-decoration: none; color: #F4F5F3">
+<span style="flex: 0 0 92px; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: {{d.timeColor}}">{{d.left}}</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{d.title}}</span>
+<span style="font-size: 13px; color: #A9AFB8">{{d.kmText}} · {{d.area}} · {{d.items}} items</span>
+</span>
+<span style="flex: 0 0 auto; text-align: right; display: flex; flex-direction: column">
+<span style="font-size: 12px; color: #A9AFB8">Whole sale</span>
+<span style="font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums">{{d.bundle}}</span>
+</span>
+</a>
+</sc-for>
+<a href="SearchSales-v5.dc.html" style="margin-top: 10px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #FF8A4C; text-decoration: none; font-size: 15px; font-weight: 600">See every sale ending this week
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</section>
+
+<section id="search" aria-label="Search" style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 16px; overflow: hidden">
+<div role="tablist" aria-label="What are you looking for?" style="display: flex; border-bottom: 1px solid #E4E5E1">
+<sc-for list="{{searchTabs}}" as="st" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{st.on}}" onClick="{{st.pick}}" style="{{st.style}}">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{st.icon}}"></path></svg>{{st.label}}</button>
+</sc-for>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{salesTab}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<div style="flex: 3 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<span id="list-lbl" style="font-size: 13px; font-weight: 600; color: #4A5058">Everything you need</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 48px; padding: 4px 8px; box-sizing: border-box; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF">
+<sc-for list="{{terms}}" as="t" hint-placeholder-count="3">
+<span style="display: inline-flex; align-items: center; gap: 2px; min-height: 34px; padding: 0 2px 0 12px; border-radius: 999px; background: #15181D; color: #FFFFFF; font-size: 14px; font-weight: 600">{{t.label}}<button type="button" aria-label="Remove {{t.label}}" onClick="{{t.remove}}" style="width: 30px; height: 30px; border: 0; border-radius: 999px; background: transparent; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span>
+</sc-for>
+<input type="text" aria-labelledby="list-lbl" value="{{draft}}" onChange="{{setDraft}}" onKeyDown="{{onKey}}" placeholder="Add a thing, press Enter" style="flex: 1 1 140px; min-width: 120px; height: 38px; border: 0; padding: 0 6px; font: inherit; font-size: 15px; color: #15181D; background: transparent">
+</div>
+</div>
+<div style="flex: 2 1 240px; display: flex; flex-direction: column; gap: 6px">
+<label for="loc-s" style="font-size: 13px; font-weight: 600; color: #4A5058">Near</label>
+<div style="display: flex; align-items: center; height: 48px; box-sizing: border-box; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; padding-left: 12px; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15181D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+<input id="loc-s" type="text" value="{{loc}}" onChange="{{setLoc}}" style="flex: 1 1 auto; min-width: 0; height: 44px; border: 0; padding: 0; font: inherit; font-size: 16px; color: #15181D; background: transparent">
+<button type="button" aria-label="Use my current location" style="flex: 0 0 44px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #15181D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg></button>
+</div>
+</div>
+<a href="SearchSales-v5.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border-radius: 10px; background: #15181D; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; white-space: nowrap">Find garage sales</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px">
+<div role="group" aria-label="Search radius" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 10px; background: #F1F2EF">
+<sc-for list="{{radii}}" as="r" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{r.on}}" onClick="{{r.pick}}" style="{{r.style}}">+{{r.km}} km</button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4A5058">Type of place<select style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 14px; font-weight: 500; color: #15181D; background: #FFFFFF"><option>Any</option><option>Homestay</option><option>Villa</option><option>Apartment</option><option>House</option><option>Kos</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4A5058">Sale ends<select style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 14px; font-weight: 500; color: #15181D; background: #FFFFFF"><option>Soonest first</option><option>Within 3 days</option><option>This week</option><option>Any time</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4A5058">Budget for your list<select style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 14px; font-weight: 500; color: #15181D; background: #FFFFFF"><option>Any</option><option>Up to Rp 2.500.000</option><option>Up to Rp 5.000.000</option><option>Up to Rp 10.000.000</option></select></label>
+<span style="font-size: 13px; color: #5B616B">Sales with the most of your list come first.</span>
+</div>
+</sc-if>
+<sc-if value="{{itemsTab}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+<label style="flex: 3 1 340px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #4A5058">What are you looking for?
+<input type="search" value="{{itemTerm}}" onChange="{{setItemTerm}}" placeholder="Desk, fridge, surfboard…" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 400; color: #15181D; background: #FFFFFF">
+</label>
+<div style="flex: 2 1 240px; display: flex; flex-direction: column; gap: 6px">
+<label for="loc-i" style="font-size: 13px; font-weight: 600; color: #4A5058">Near</label>
+<div style="display: flex; align-items: center; height: 48px; box-sizing: border-box; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; padding-left: 12px; gap: 8px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15181D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 18px"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+<input id="loc-i" type="text" value="{{loc}}" onChange="{{setLoc}}" style="flex: 1 1 auto; min-width: 0; height: 44px; border: 0; padding: 0; font: inherit; font-size: 16px; color: #15181D; background: transparent">
+<button type="button" aria-label="Use my current location" style="flex: 0 0 44px; width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #15181D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg></button>
+</div>
+</div>
+<a href="SearchItems-v5.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 22px; border-radius: 10px; background: #15181D; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 600; white-space: nowrap">Search items</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px">
+<div role="group" aria-label="Search radius" style="display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 10px; background: #F1F2EF">
+<sc-for list="{{radii}}" as="r" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{r.on}}" onClick="{{r.pick}}" style="{{r.style}}">+{{r.km}} km</button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4A5058">Category<select style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 14px; font-weight: 500; color: #15181D; background: #FFFFFF"><option>All</option><option>Furniture</option><option>Electronics &amp; computers</option><option>Home appliances</option><option>Kitchen</option><option>Household &amp; decor</option><option>Sports &amp; outdoor</option><option>Other</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4A5058">Condition<select style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 14px; font-weight: 500; color: #15181D; background: #FFFFFF"><option>Any</option><option>New or like new</option><option>Good or better</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4A5058">Max price<select style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 14px; font-weight: 500; color: #15181D; background: #FFFFFF"><option>Any</option><option>Rp 500.000</option><option>Rp 1.000.000</option><option>Rp 2.500.000</option><option>Rp 5.000.000</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4A5058">I can transport by<select style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 14px; font-weight: 500; color: #15181D; background: #FFFFFF"><option>Pickup truck</option><option>Car</option><option>Scooter</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4A5058">Sale ends<select style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 14px; font-weight: 500; color: #15181D; background: #FFFFFF"><option>Soonest first</option><option>Within 3 days</option><option>This week</option><option>Any time</option></select></label>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="sales" style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 720px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 700">Last chance — sales ending soon</h2>
+<p style="margin: 0; font-size: 16px; color: #5B616B">{{resultsTitle}}. These sellers have a fixed move-out date, and prices often drop in the final days.</p>
+</div>
+<a href="SearchSales-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600">View all garage sales</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{sales}}" as="s" hint-placeholder-count="5">
+<a href="GarageSale-v5.dc.html" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 16px; overflow: hidden; text-decoration: none; color: #15181D">
+<div style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; height: 168px; background: #FFFFFF">
+<sc-for list="{{s.tiles}}" as="t" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; justify-content: center; background: {{t.tint}}">
+<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#3A4048" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg>
+</div>
+</sc-for>
+<span style="{{s.badgeStyle}}">{{s.badge}}</span>
+<span style="position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; background: #FFFFFF; color: #15181D; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums">
+<span style="{{s.pinStyle}}">{{s.n}}</span>{{s.kmText}}</span>
+</div>
+<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #5B616B">{{s.move}}</span>
+<span style="font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">{{s.title}}</span>
+<span style="font-size: 14px; color: #5B616B">{{s.place}}</span>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 2px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #5B616B"><span>{{s.soldText}}</span><span>Move-out {{s.moveOut}}</span></div>
+<div style="height: 6px; border-radius: 999px; background: #ECEDEA; overflow: hidden"><div style="height: 6px; border-radius: 999px; background: #15181D; width: {{s.pct}}"></div></div>
+</div>
+<div style="margin-top: auto; padding-top: 12px; border-top: 1px solid #ECEDEA; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="display: flex; flex-direction: column"><span style="font-size: 12px; color: #5B616B">Take everything</span><span style="font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums">{{s.bundle}}</span></span>
+<span style="padding: 4px 10px; border-radius: 999px; background: #E3F1EF; color: #0F5F59; font-size: 13px; font-weight: 600">{{s.save}}</span>
+</div>
+</div>
+</a>
+</sc-for>
+<sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+<div style="grid-column: 1 / -1; padding: 40px; border-radius: 16px; border: 1px dashed #C9CCC6; background: #FFFFFF; text-align: center; color: #4A5058">No sales within this distance yet. Try a bigger radius.</div>
+</sc-if>
+</div>
+
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 0">
+<div style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 32px; display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: center">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.12; letter-spacing: -0.025em; font-weight: 700">Furnish your new place in one pickup</h2>
+<p style="margin: 0; font-size: 16px; color: #5B616B">Moving into a homestay? Browse sales from people leaving one. You get the items that fit the space, all from one seller.</p>
+</div>
+<div style="flex: 2 1 560px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px">
+<sc-for list="{{places}}" as="p" hint-placeholder-count="5">
+<a href="SearchSales-v5.dc.html" style="display: flex; flex-direction: column; gap: 10px; padding: 16px; min-height: 44px; border-radius: 14px; border: 1px solid #E4E5E1; background: #F8F8F6; text-decoration: none; color: #15181D">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#15181D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg>
+<span style="font-size: 16px; font-weight: 600">{{p.name}}</span>
+<span style="font-size: 13px; line-height: 1.4; color: #5B616B">{{p.typical}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="items" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 700">Single items within {{radius}} km</h2>
+<p style="margin: 0; font-size: 16px; color: #5B616B">Every item belongs to a garage sale. The tag shows what you'll need to take it home.</p>
+</div>
+<a href="SearchItems-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600">Browse all items</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px">
+<sc-for list="{{items}}" as="i" hint-placeholder-count="8">
+<a href="Listing-v5.dc.html" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 14px; overflow: hidden; text-decoration: none; color: #15181D">
+<div style="position: relative; height: 150px; display: flex; align-items: center; justify-content: center; background: {{i.tint}}">
+<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#3A4048" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{i.icon}}"></path></svg>
+<span style="{{i.badgeStyle}}">{{i.ends}}</span>
+</div>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums">{{i.price}}</span>
+<span style="font-size: 15px; font-weight: 500; line-height: 1.35">{{i.name}}</span>
+<span style="font-size: 13px; color: #5B616B">{{i.cond}} · {{i.kmText}} · {{i.area}}</span>
+<span style="margin-top: 6px; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #F1F2EF; font-size: 12px; font-weight: 600; color: #3A4048">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z M14 10h4l3 3v3h-7 M7 18.5a1.5 1.5 0 1 0 0-.01 M17 18.5a1.5 1.5 0 1 0 0-.01"></path></svg>{{i.transport}}</span>
+</div>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="how" style="max-width: 1240px; margin: 0 auto; padding: 64px 24px 0">
+<div style="background: #15181D; color: #F4F5F3; border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 32px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px">
+<span style="font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #FF8A4C">How it works</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.1; letter-spacing: -0.025em; font-weight: 700">Find it online, sort the rest in person</h2>
+<p style="margin: 0; font-size: 16px; color: #C3C8CF">Pindah connects you. Payment and transport are arranged directly between buyer and seller.</p>
+</div>
+<a href="CreateSale-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #FFFFFF; color: #15181D; text-decoration: none; font-size: 16px; font-weight: 600">Start a garage sale</a>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<li style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 16px; background: #1F242B; border: 1px solid #2E333B">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: #FF8A4C; font-variant-numeric: tabular-nums">{{st.n}}</span>
+<span style="font-size: 18px; font-weight: 600">{{st.title}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #C3C8CF">{{st.body}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+</main>
+
+<footer style="max-width: 1240px; margin: 0 auto; padding: 48px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #5B616B">
+<span>Pindah · Second-hand goods only. Pindah doesn't handle payments or delivery.</span>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 24px">
+<a href="#how" style="color: #5B616B">How it works</a><a href="#how" style="color: #5B616B">Meeting up safely</a><a href="#how" style="color: #5B616B">Bahasa Indonesia</a>
+</nav>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"urgent":{"editor":"color","default":"#C2410C","options":["#C2410C","#B91C1C","#A16207","#15181D"]},"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { radius: 10, loc: 'Jimbaran, Bali', searchTab: 'sales', terms: ['Desk', 'Office chair', 'Fan'], draft: '', itemTerm: '' };
+  }
+  renderVals() {
+    const urgent = this.props.urgent ?? '#C2410C';
+    const radius = this.state.radius;
+    const loc = this.state.loc;
+    const locShort = (loc.split(',')[0] || loc).trim() || 'Your location';
+    const I = {
+      sofa: 'M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3 M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z M5 18v2 M19 18v2',
+      monitor: 'M3 4h18v12H3z M8 20h8 M12 16v4',
+      desk: 'M3 8h18 M5 8v12 M19 8v12 M13 8v6h6',
+      chair: 'M7 3h10v8H7z M5 11h14 M7 11l-1 10 M17 11l1 10',
+      fridge: 'M6 2h12v20H6z M6 10h12 M9 5v2 M9 13v3',
+      pan: 'M2 11h14v2a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z M16 12h6',
+      surf: 'M12 2c3 4 4 9 3 14l-3 6-3-6c-1-5 0-10 3-14z M12 8v8',
+      fan: 'M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M12 10c0-4 1-7 4-7 0 3-2 6-4 7 M14 12c4 0 7 1 7 4-3 0-6-2-7-4 M10 12c-4 0-7-1-7-4 3 0 6 2 7 4 M12 14c0 4-1 7-4 7 0-3 2-6 4-7',
+      bed: 'M3 18V6 M3 13h18v5 M10 13V10h9a2 2 0 0 1 2 2v1 M6.5 11.5a1.5 1.5 0 1 0 0-.01',
+      lamp: 'M8 3h8l3 8H5z M12 11v9 M8 21h8',
+      plant: 'M12 21v-8 M12 13c-4 0-6-3-6-7 4 0 6 3 6 7z M12 13c3 0 5-2 5-5-3 0-5 2-5 5 M7 21h10',
+      washer: 'M4 2h16v20H4z M4 7h16 M12 15m-4 0a4 4 0 1 0 8 0a4 4 0 1 0-8 0',
+      table: 'M3 9h18 M6 9v11 M18 9v11 M3 9l2-4h14l2 4',
+      homestay: 'M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6',
+      villa: 'M2 20h20 M4 20V9l8-5 8 5v11 M9 20v-5h6v5 M8 11h2 M14 11h2',
+      apartment: 'M5 21V3h14v18 M9 7h2 M13 7h2 M9 11h2 M13 11h2 M9 15h2 M13 15h2 M3 21h18',
+      house: 'M3 12l9-8 9 8 M5 10v11h14V10 M9 21v-6h6v6',
+      kos: 'M4 21V4h16v17 M4 9h16 M9 9v12 M2 21h20'
+    };
+    const T = { furniture: '#EFE7DC', electronics: '#E2E8F0', appliances: '#E3EFEA', kitchen: '#F6E6DD', sports: '#DCEDF2', household: '#ECE7F1' };
+    const lvlOf = (h) => (h < 72 ? 'urgent' : h < 168 ? 'soon' : 'calm');
+    const pad = (x) => String(x).padStart(2, '0');
+    const leftOf = (h) => Math.floor(h / 24) + 'd ' + pad(h % 24) + 'h';
+    const badgeBase = 'position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;';
+    const badge = (lvl) => lvl === 'urgent'
+      ? badgeBase + ' background: ' + urgent + '; color: #FFFFFF;'
+      : lvl === 'soon' ? badgeBase + ' background: #FEF3C7; color: #92400E;' : badgeBase + ' background: #E3F1EF; color: #0F5F59;';
+    const pinColor = (lvl) => (lvl === 'urgent' ? urgent : lvl === 'soon' ? '#B45309' : '#0F5F59');
+    const timeColor = (lvl) => (lvl === 'urgent' ? '#FF8A4C' : lvl === 'soon' ? '#FCD34D' : '#F4F5F3');
+    const all = [
+      { title: 'Everything from our Jimbaran villa', area: 'Jimbaran', place: 'Jimbaran · Villa · 3 bedrooms', move: 'Leaving Bali', h: 51, sold: 5, total: 16, moveOut: 'Sat 21 Nov', bundle: 'Rp 13.650.000', save: 'Save 30%', dx: 0.6, dy: -1.7, tiles: [['sofa', 'furniture'], ['surf', 'sports'], ['fridge', 'appliances'], ['plant', 'household']] },
+      { title: 'Home office + studio essentials', area: 'Ungasan', place: 'Ungasan · Homestay · Studio', move: 'Leaving Bali', h: 30, sold: 4, total: 11, moveOut: 'Thu 19 Nov', bundle: 'Rp 4.800.000', save: 'Save 25%', dx: 1.6, dy: 6.2, tiles: [['desk', 'furniture'], ['monitor', 'electronics'], ['chair', 'furniture'], ['fan', 'appliances']] },
+      { title: 'Kos room, fully kitted', area: 'Nusa Dua', place: 'Bualu, Nusa Dua · Kos · 1 room', move: 'Moving within Bali', h: 148, sold: 1, total: 8, moveOut: 'Wed 25 Nov', bundle: 'Rp 2.400.000', save: 'Save 20%', dx: 6.5, dy: 3.3, tiles: [['bed', 'furniture'], ['fan', 'appliances'], ['pan', 'kitchen'], ['plant', 'household']] },
+      { title: 'Kuta apartment — moving to Ubud', area: 'Kuta', place: 'Kuta · Apartment · 2 bedrooms', move: 'Moving within Bali', h: 122, sold: 3, total: 17, moveOut: 'Tue 24 Nov', bundle: 'Rp 9.900.000', save: 'Save 20%', dx: -1.0, dy: -8.6, tiles: [['bed', 'furniture'], ['washer', 'appliances'], ['lamp', 'household'], ['pan', 'kitchen']] },
+      { title: 'Uluwatu house clear-out', area: 'Bingin', place: 'Bingin, Uluwatu · House · 4 bedrooms', move: 'Leaving Bali', h: 203, sold: 6, total: 31, moveOut: 'Mon 30 Nov', bundle: 'Rp 21.000.000', save: 'Save 25%', dx: -6.0, dy: 6.8, tiles: [['table', 'furniture'], ['surf', 'sports'], ['washer', 'appliances'], ['sofa', 'furniture']] },
+      { title: 'Seminyak flat, two bedrooms', area: 'Seminyak', place: 'Seminyak · Apartment · 2 bedrooms', move: 'Moving within Bali', h: 75, sold: 2, total: 12, moveOut: 'Sun 22 Nov', bundle: 'Rp 7.200.000', save: 'Save 20%', dx: -3.5, dy: -13.8, tiles: [['sofa', 'furniture'], ['monitor', 'electronics'], ['lamp', 'household'], ['bed', 'furniture']] },
+      { title: 'Sanur family home', area: 'Sanur', place: 'Sanur · House · 3 bedrooms', move: 'Leaving Bali', h: 99, sold: 8, total: 26, moveOut: 'Mon 23 Nov', bundle: 'Rp 18.000.000', save: 'Save 30%', dx: 9.0, dy: -13.0, tiles: [['table', 'furniture'], ['fridge', 'appliances'], ['bed', 'furniture'], ['plant', 'household']] },
+      { title: 'Ubud jungle homestay', area: 'Ubud', place: 'Ubud · Homestay · 1 bedroom', move: 'Leaving Bali', h: 68, sold: 2, total: 9, moveOut: 'Sat 21 Nov', bundle: 'Rp 3.900.000', save: 'Save 20%', dx: 8.0, dy: -33.0, tiles: [['desk', 'furniture'], ['fan', 'appliances'], ['pan', 'kitchen'], ['lamp', 'household']] }
+    ].map((s) => {
+      const km = Math.round(Math.sqrt(s.dx * s.dx + s.dy * s.dy) * 10) / 10;
+      const lvl = lvlOf(s.h);
+      return { ...s, km, kmText: km + ' km', lvl };
+    }).sort((a, b) => a.h - b.h).map((s, idx) => ({ ...s, n: idx + 1 }));
+    const inside = all.filter((s) => s.km <= radius);
+    const scale = 150 / radius;
+    const pinBase = 'position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; box-shadow: 0 0 0 2px #FFFFFF;';
+    const smallPin = 'width: 18px; height: 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #FFFFFF;';
+    const sales = inside.map((s) => ({
+      ...s,
+      badge: s.h < 72 ? 'Ends in ' + leftOf(s.h) : 'Ends in ' + Math.round(s.h / 24) + ' days',
+      badgeStyle: badge(s.lvl),
+      pinStyle: smallPin + ' background: ' + pinColor(s.lvl) + ';',
+      soldText: s.sold + ' of ' + s.total + ' items sold',
+      pct: Math.round((s.sold / s.total) * 100) + '%',
+      tiles: s.tiles.map(([ic, cat]) => ({ icon: I[ic], tint: T[cat] }))
+    }));
+    const radiusBtn = 'min-height: 40px; padding: 0 14px; border-radius: 9px; border: 0; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; font-variant-numeric: tabular-nums;';
+    const itemsAll = [
+      { name: 'Electric standing desk, 140×70', price: 'Rp 3.200.000', cond: 'Like new', sale: 0, icon: I.desk, tint: T.furniture, transport: 'Needs a car' },
+      { name: 'Ergonomic office chair', price: 'Rp 1.400.000', cond: 'Good', sale: 1, icon: I.chair, tint: T.furniture, transport: 'Needs a car' },
+      { name: '27" 4K monitor', price: 'Rp 2.600.000', cond: 'Like new', sale: 0, icon: I.monitor, tint: T.electronics, transport: 'Fits on a scooter' },
+      { name: "7'2 mini mal surfboard + bag", price: 'Rp 2.900.000', cond: 'Good', sale: 4, icon: I.surf, tint: T.sports, transport: 'Scooter with surf rack' },
+      { name: '2-door fridge, 250 L', price: 'Rp 2.100.000', cond: 'Good', sale: 0, icon: I.fridge, tint: T.appliances, transport: 'Needs a pickup truck' },
+      { name: 'Rattan 3-seater sofa', price: 'Rp 3.800.000', cond: 'Good', sale: 0, icon: I.sofa, tint: T.furniture, transport: 'Needs a pickup truck' },
+      { name: 'Front-load washer, 7 kg', price: 'Rp 2.700.000', cond: 'Good', sale: 3, icon: I.washer, tint: T.appliances, transport: 'Needs a pickup truck' },
+      { name: 'Standing fan', price: 'Rp 250.000', cond: 'Fair', sale: 2, icon: I.fan, tint: T.appliances, transport: 'Fits on a scooter' }
+    ];
+    const byTitle = ['Everything from our Jimbaran villa', 'Home office + studio essentials', 'Kos room, fully kitted', 'Kuta apartment — moving to Ubud', 'Uluwatu house clear-out'];
+    const items = itemsAll.map((i) => {
+      const s = all.find((x) => x.title === byTitle[i.sale]);
+      return { ...i, area: s.area, km: s.km, kmText: s.kmText, ends: s.h < 72 ? leftOf(s.h) : Math.round(s.h / 24) + ' days', badgeStyle: badge(s.lvl) };
+    }).filter((i) => i.km <= radius);
+    const tabBase = 'flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border: 0; font: inherit; font-size: 16px; cursor: pointer; background: #FFFFFF;';
+    const addTerm = () => {
+      const v = (this.state.draft || '').trim();
+      if (!v || this.state.terms.some((x) => x.toLowerCase() === v.toLowerCase())) { this.setState({ draft: '' }); return; }
+      this.setState({ terms: this.state.terms.concat([v]), draft: '' });
+    };
+    return {
+      urgent,
+      radius,
+      searchTabs: [['sales', 'Garage sales', 'M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6'], ['items', 'Single items', 'M20 12l-8 8-9-9V3h8z M7.5 7.5h.01']].map(([id, label, icon]) => ({
+        label, icon, on: this.state.searchTab === id, pick: () => this.setState({ searchTab: id }),
+        style: tabBase + (this.state.searchTab === id ? ' font-weight: 700; color: #15181D; box-shadow: inset 0 -3px 0 #15181D;' : ' font-weight: 500; color: #4A5058;')
+      })),
+      salesTab: this.state.searchTab === 'sales',
+      itemsTab: this.state.searchTab === 'items',
+      terms: this.state.terms.map((label) => ({ label, remove: () => this.setState({ terms: this.state.terms.filter((x) => x !== label) }) })),
+      draft: this.state.draft,
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addTerm(); } else if (e.key === 'Backspace' && !this.state.draft && this.state.terms.length) this.setState({ terms: this.state.terms.slice(0, -1) }); },
+      itemTerm: this.state.itemTerm,
+      setItemTerm: (e) => this.setState({ itemTerm: e.target.value }),
+      places: [
+        { name: 'Homestay', icon: I.homestay, typical: 'Desks, chairs, fans, kitchen basics' },
+        { name: 'Villa', icon: I.villa, typical: 'Sofas, dining sets, appliances, pool gear' },
+        { name: 'Apartment', icon: I.apartment, typical: 'Beds, washers, TVs, storage' },
+        { name: 'House', icon: I.house, typical: 'Whole households, garden tools' },
+        { name: 'Kos', icon: I.kos, typical: 'Mattresses, fans, rice cookers' }
+      ],
+      loc,
+      locShort,
+      setLoc: (e) => this.setState({ loc: e.target.value }),
+      boardScope: 'Within ' + radius + ' km of ' + locShort,
+      departures: inside.slice(0, 5).map((s) => ({ ...s, left: leftOf(s.h), timeColor: timeColor(s.lvl) })),
+      radii: [2, 5, 10, 20, 50].map((km) => ({
+        km, on: km === radius,
+        pick: () => this.setState({ radius: km }),
+        style: radiusBtn + (km === radius ? ' background: #15181D; color: #FFFFFF;' : ' background: transparent; color: #15181D;')
+      })),
+      resultsTitle: inside.length + ' garage sale' + (inside.length === 1 ? '' : 's') + ' within ' + radius + ' km of ' + locShort + ', ending soonest first',
+      sales,
+      noResults: inside.length === 0,
+      pins: all.map((s) => {
+        const on = s.km <= radius;
+        return { n: s.n, style: pinBase + ' left: calc(50% + ' + (s.dx * scale).toFixed(1) + 'px); top: calc(50% + ' + (s.dy * scale).toFixed(1) + 'px);' + (on ? ' background: ' + pinColor(s.lvl) + '; color: #FFFFFF;' : ' background: #C9CCC6; color: #3A4048;') };
+      }),
+      categories: ['Furniture', 'Electronics & computers', 'Home appliances', 'Kitchen', 'Household & decor', 'Sports & outdoor', 'Other'],
+      items,
+      steps: [
+        { n: '01', title: 'Find a sale nearby', body: 'Search around any place in Bali, set how far you’ll travel, and sort by what ends first.' },
+        { n: '02', title: 'Reserve and agree a time', body: 'Request the items you want and chat with the seller to set a meetup before their deadline.' },
+        { n: '03', title: 'Meet, check, pay directly', body: 'Look the items over in person and pay the seller in cash or by transfer. No payment runs through Pindah.' },
+        { n: '04', title: 'Bring your own transport', body: 'Each item shows if it fits on a scooter or needs a car or pickup truck. Transport is arranged by you and the seller.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

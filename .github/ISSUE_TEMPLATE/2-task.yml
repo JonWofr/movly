@@ -1,0 +1,39 @@
+name: Task
+description: Technical enabler work (setup, tooling, infrastructure). May be technical. For maintenance, change the label to `chore`.
+labels: ["task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Done = the acceptance criteria below **plus** the [Definition of Done](https://github.com/JonWofr/movly/blob/develop/CONTRIBUTING.md#definition-of-done).
+        Add an `area: …` label and add the task to Project #10.
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true

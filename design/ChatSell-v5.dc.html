@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pindah v5 — Messages: selling</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#15181D}a:hover{color:#C2410C}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F5F3; font-family: Inter, system-ui, sans-serif; color: #15181D; font-size: 16px; line-height: 1.5">
+<header style="background: #FFFFFF; border-bottom: 1px solid #E4E5E1">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<a href="Main-v5.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15181D">
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#15181D"></rect><path d="M9 21V12l7-4 7 4v9" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path><path d="M14 17h9m-3-3 3 3-3 3" fill="none" stroke="#FF8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.02em">Pindah</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 auto; font-size: 15px; font-weight: 500">
+<a href="SearchSales-v5.dc.html" style="text-decoration: none; padding: 10px 0">Garage sales</a>
+<a href="SearchItems-v5.dc.html" style="text-decoration: none; padding: 10px 0">Items</a>
+<a href="Main-v5.dc.html#how" style="text-decoration: none; padding: 10px 0">How it works</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<a href="Chat-v5.dc.html" aria-label="Messages, 2 unread" style="position: relative; width: 44px; height: 44px; box-sizing: border-box; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #15181D">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>
+<span style="position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #C2410C; color: #FFFFFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">2</span></a>
+<a href="Dashboard-v5.dc.html" style="text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 14px">My sales</a>
+<a href="CreateSale-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; background: #15181D; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600">Start a garage sale</a>
+</div>
+</div>
+</header>
+<main style="max-width: 1240px; margin: 0 auto; padding: 24px 24px 48px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<nav aria-label="Conversations" style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0; padding: 4px 4px 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; letter-spacing: -0.02em; font-weight: 700">Messages</h1>
+<div style="display: flex; gap: 6px; padding: 4px; border-radius: 12px; background: #F1F2EF">
+<a href="Chat-v5.dc.html" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 9px; text-decoration: none; font-size: 14px; font-weight: 600">Buying</a>
+<span aria-current="page" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border-radius: 9px; background: #15181D; color: #FFFFFF; font-size: 14px; font-weight: 600">Selling <span style="padding: 0 7px; border-radius: 999px; background: {{urgent}}; font-size: 12px">{{actionCount}}</span></span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: #15181D; color: #F4F5F3; font-size: 13px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 16px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+<span>2 live sales · Jimbaran villa ends in <strong style="color: #FF8A4C; font-variant-numeric: tabular-nums">2d 03h</strong></span>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: #4A5058">Show conversations for
+<select onChange="{{setSaleFilter}}" style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 14px; font-weight: 500; color: #15181D; background: #FFFFFF">
+<option value="all" selected="{{fAll}}">All garage sales (2)</option><option value="jim" selected="{{fJim}}">Everything from our Jimbaran villa</option><option value="ubud" selected="{{fUbud}}">Furniture from our Ubud studio</option>
+</select>
+</label>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{threads}}" as="t" hint-placeholder-count="4">
+<li>
+<button type="button" aria-current="{{t.current}}" onClick="{{t.pick}}" style="{{t.style}}">
+<span aria-hidden="true" style="{{t.avatar}}">{{t.initials}}</span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; text-align: left">
+<span style="display: flex; justify-content: space-between; gap: 8px"><span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.name}}</span><span style="flex: 0 0 auto; font-size: 12px; color: #5B616B">{{t.time}}</span></span>
+<span style="font-size: 12px; font-weight: 700; color: #0F5F59; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.saleShort}}</span>
+<span style="font-size: 13px; color: #3A4048; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.about}}</span>
+<span style="display: flex; align-items: center; gap: 6px; margin-top: 2px"><span style="{{t.tagStyle}}">{{t.tag}}</span></span>
+</span>
+</button>
+</li>
+</sc-for>
+</ul>
+</nav>
+
+<section aria-label="Conversation" style="flex: 999 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; display: flex; flex-direction: column; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #ECEDEA">
+<span aria-hidden="true" style="{{cur.avatar}}">{{cur.initials}}</span>
+<span style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column">
+<a href="Profile-v5.dc.html" style="font-size: 17px; font-weight: 700; text-decoration: none">{{cur.name}}</a>
+<span style="font-size: 13px; color: #4A5058">{{cur.trust}}</span>
+<a href="GarageSale-v5.dc.html" style="font-size: 13px; font-weight: 600; color: #0F5F59">{{cur.saleFull}}</a>
+</span>
+<button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Report</button>
+<button type="button" style="min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Block</button>
+</div>
+<p style="margin: 0; display: flex; gap: 10px; align-items: flex-start; padding: 10px 20px; background: #F4F5F3; font-size: 13px; line-height: 1.45; color: #3A4048">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 16px; margin-top: 1px"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"></path></svg>
+<span>Your exact address is shared only when a buyer accepts a meetup time. Hand items over once you've been paid.</span></p>
+
+<div aria-live="polite" style="height: 560px; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #FAFAF8">
+<sc-for list="{{messages}}" as="m" hint-placeholder-count="5">
+<sc-if value="{{m.isThem}}" hint-placeholder-val="{{ true }}">
+<div style="align-self: flex-start; max-width: 78%; display: flex; flex-direction: column; gap: 2px">
+<span style="padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; border: 1px solid #E4E5E1; font-size: 15px; line-height: 1.5">{{m.text}}</span>
+<span style="font-size: 12px; color: #5B616B; padding-left: 4px">{{m.time}}</span>
+</div>
+</sc-if>
+<sc-if value="{{m.isMe}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-end; max-width: 78%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+<span style="padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: #15181D; color: #FFFFFF; font-size: 15px; line-height: 1.5">{{m.text}}</span>
+<span style="font-size: 12px; color: #5B616B; padding-right: 4px">{{m.time}}</span>
+</div>
+</sc-if>
+<sc-if value="{{m.isSystem}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: center; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #E3F1EF; color: #0B4A45; font-size: 13px; font-weight: 600; text-align: center">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{m.text}}</div>
+</sc-if>
+<sc-if value="{{m.isItem}}" hint-placeholder-val="{{ false }}">
+<a href="{{m.href}}" style="align-self: flex-start; width: min(340px, 85%); display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: 14px; background: #FFFFFF; border: 1px solid #D5D7D2; text-decoration: none; color: #15181D">
+<span style="flex: 0 0 52px; width: 52px; height: 52px; border-radius: 10px; background: {{m.tint}}; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3A4048" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg></span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #5B616B">{{m.label}}</span>
+<span style="font-size: 15px; font-weight: 600; line-height: 1.3">{{m.name}}</span>
+<span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: #4A5058"><span style="font-weight: 600; font-variant-numeric: tabular-nums">{{m.price}}</span><span style="{{m.statusStyle}}">{{m.statusText}}</span></span>
+</span>
+</a>
+</sc-if>
+<sc-if value="{{m.isItems}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-start; width: min(380px, 90%); display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #D5D7D2">
+<span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #5B616B">{{m.label}}</span>
+<sc-for list="{{m.lines}}" as="ln" hint-placeholder-count="3">
+<span style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span>{{ln.n}}</span><span style="{{ln.st}}">{{ln.p}}</span></span>
+</sc-for>
+<span style="display: flex; justify-content: space-between; padding-top: 6px; border-top: 1px solid #ECEDEA; font-size: 14px; font-weight: 700"><span>Listed total</span><span style="font-variant-numeric: tabular-nums">{{m.total}}</span></span>
+<sc-if value="{{m.canReserve}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{m.reserveThese}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #15181D; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Reserve these {{m.count}} for {{cur.first}}</button>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{m.isSres}}" hint-placeholder-val="{{ false }}">
+<div style="{{m.sresStyle}}">
+<span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #5B616B">{{m.sresTitle}}</span>
+<sc-for list="{{m.lines}}" as="ln" hint-placeholder-count="2">
+<span style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span>{{ln.n}}</span><span style="font-variant-numeric: tabular-nums">{{ln.p}}</span></span>
+</sc-for>
+<span style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #ECEDEA; font-size: 15px; font-weight: 700"><span>Agreed price</span><span style="font-variant-numeric: tabular-nums">{{m.priceText}}</span></span>
+<span style="font-size: 13px; color: #5B616B">{{m.note}}</span>
+</div>
+</sc-if>
+<sc-if value="{{m.isRequest}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-start; width: min(400px, 92%); display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: #FFFFFF; border: 2px solid #15181D">
+<span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #5B616B">{{reqTitle}}</span>
+<sc-for list="{{reqItems}}" as="it" hint-placeholder-count="3">
+<span style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span>{{it.n}}</span><span style="font-weight: 600; font-variant-numeric: tabular-nums">{{it.p}}</span></span>
+</sc-for>
+<span style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #ECEDEA; font-size: 15px; font-weight: 700"><span>Total after 10% spend discount</span><span style="font-variant-numeric: tabular-nums">Rp 5.800.000</span></span>
+<span style="font-size: 13px; color: #5B616B">Paid to you in person at the meetup</span>
+<sc-if value="{{reqPending}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{acceptReq}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #15181D; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Accept and reserve</button>
+<button type="button" onClick="{{declineReq}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Decline</button>
+</div>
+<span style="font-size: 13px; color: #5B616B">Valid only while all these items are still available. If one sells first, the request is cancelled.</span>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{m.isOffer}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: flex-start; width: min(400px, 92%); display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: #FFFFFF; border: 2px solid #C2410C">
+<span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #C2410C">{{offerTitle}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums">Rp 12.500.000</span>
+<span style="font-size: 14px; color: #3A4048">For all 9 available items. Your price for everything is Rp 13.650.000, so this is 8% lower.</span>
+<span style="font-size: 13px; color: #5B616B">Accepting reserves everything for Wayan straight away. The offer is cancelled if any item sells first.</span>
+<sc-if value="{{offerPending}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{acceptOffer}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #15181D; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Accept offer</button>
+<button type="button" onClick="{{openCounter}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Counter</button>
+<button type="button" onClick="{{declineOffer}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Decline</button>
+</div>
+</sc-if>
+<sc-if value="{{counteringOffer}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; padding-top: 8px; border-top: 1px solid #ECEDEA">
+<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #4A5058">Your counter-offer (Rp)
+<input type="text" inputmode="numeric" value="{{counterVal}}" onChange="{{setCounter}}" style="height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 700; color: #15181D; background: #FFFFFF; font-variant-numeric: tabular-nums">
+</label>
+<button type="button" onClick="{{sendCounter}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #15181D; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Send counter</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{m.isCounterOut}}" hint-placeholder-val="{{ false }}">
+<div style="{{m.ciStyle}}">
+<span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #5B616B">{{m.ciTitle}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums">{{m.priceText}}</span>
+<span style="font-size: 14px; color: #3A4048">For all 9 available items.</span>
+<span style="font-size: 13px; color: #5B616B">{{m.ciNote}}</span>
+</div>
+</sc-if>
+<sc-if value="{{m.isCounterIn}}" hint-placeholder-val="{{ false }}">
+<div style="{{m.ciStyle}}">
+<span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #C2410C">{{m.ciTitle}}</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums">{{m.priceText}}</span>
+<span style="font-size: 14px; color: #3A4048">For all 9 available items. You asked {{m.askedText}}.</span>
+<sc-if value="{{m.ciPending}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 13px; color: #5B616B">Accepting reserves everything for Wayan straight away.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{m.ciAccept}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #15181D; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Accept counter-offer</button>
+<button type="button" onClick="{{openCounter}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Counter</button>
+<button type="button" onClick="{{m.ciDecline}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Decline</button>
+</div>
+</sc-if>
+<sc-if value="{{m.ciCountering}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; padding-top: 8px; border-top: 1px solid #ECEDEA">
+<label style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #4A5058">Your counter-offer (Rp)
+<input type="text" inputmode="numeric" value="{{counterVal}}" onChange="{{setCounter}}" style="height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 700; color: #15181D; background: #FFFFFF; font-variant-numeric: tabular-nums">
+</label>
+<button type="button" onClick="{{sendCounter}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #15181D; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Send counter</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{m.isMeetup}}" hint-placeholder-val="{{ false }}">
+<div style="{{m.mtStyle}}">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: {{m.mtColor}}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4"></path></svg>{{m.mtTitle}}</span>
+<span style="font-size: 18px; font-weight: 700">{{m.when}}</span>
+<span style="font-size: 14px; color: #3A4048">{{m.mtPlace}}</span>
+<sc-if value="{{m.mtTheirs}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{m.mtAccept}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #0F5F59; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Accept time</button>
+<button type="button" onClick="{{m.mtSuggest}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Suggest another time</button>
+<button type="button" onClick="{{m.mtDecline}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Decline</button>
+</div>
+</sc-if>
+<sc-if value="{{m.mtMine}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 13px; color: #5B616B">Waiting for {{cur.first}} to accept, decline or suggest another time.</span>
+</sc-if>
+<sc-if value="{{m.mtLive}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Add to calendar</button>
+<button type="button" onClick="{{m.mtCancel}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Cancel meetup</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{m.isReview}}" hint-placeholder-val="{{ false }}">
+<div style="align-self: stretch; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E4E5E1">
+<span style="flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px; background: #E3F1EF; color: #0F5F59; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11 M3 10h4v11H3z M7 10l4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 21H7"></path></svg></span>
+<span style="flex: 1 1 200px; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">How was {{cur.first}} as a buyer?</span><span style="font-size: 13px; color: #5B616B">Your review stays hidden until they have reviewed you too, or 7 days pass.</span></span>
+<a href="Review-v5.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #15181D; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600">Review {{cur.first}}</a>
+</div>
+</sc-if>
+</sc-for>
+</div>
+
+<div style="padding: 12px 16px 16px; border-top: 1px solid #ECEDEA; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{quick}}" as="q" hint-placeholder-count="3">
+<button type="button" onClick="{{q.send}}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; color: #15181D; cursor: pointer">{{q.text}}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 8px">
+<label for="composer-s" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Message {{cur.name}}</label>
+<input id="composer-s" type="text" value="{{draft}}" onChange="{{setDraft}}" onKeyDown="{{onKey}}" placeholder="Write a message…" style="flex: 1 1 auto; min-width: 0; height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5D7D2; font: inherit; font-size: 15px; color: #15181D; background: #FFFFFF">
+<button type="button" onClick="{{send}}" aria-label="Send" style="flex: 0 0 48px; width: 48px; height: 48px; border: 0; border-radius: 12px; background: #15181D; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2-7z"></path></svg></button>
+</div>
+</div>
+</section>
+
+<aside aria-label="Details" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">About {{cur.first}}</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<sc-for list="{{cur.facts}}" as="f" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F5F59" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{f}}</li>
+</sc-for>
+</ul>
+<a href="Profile-v5.dc.html" style="font-size: 14px; font-weight: 600">See {{cur.first}}'s reviews</a>
+</div>
+
+<sc-if value="{{hasRes}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 2px solid #15181D; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">Reserved for {{cur.first}}</h2>
+<span style="font-size: 15px; font-weight: 600">{{resText}}</span>
+<sc-for list="{{resLines}}" as="rl" hint-placeholder-count="3">
+<span style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: #3A4048"><span>{{rl.n}}</span><span style="font-variant-numeric: tabular-nums">{{rl.p}}</span></span>
+</sc-for>
+<span style="display: flex; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid #ECEDEA; font-size: 14px"><span style="color: #5B616B">Meetup</span><span style="font-weight: 600; text-align: right">{{meetupStatus}}</span></span>
+<span style="font-size: 13px; line-height: 1.5; color: #5B616B">Stays reserved until you mark it as paid and collected, or until you or {{cur.first}} cancel. A meetup is optional.</span>
+<button type="button" onClick="{{markSold}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #15181D; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Mark as paid and collected</button>
+<label style="display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid #ECEDEA; font-size: 13px; font-weight: 600; color: #4A5058">Reason for cancelling (shown to {{cur.first}})
+<select value="{{reason}}" onChange="{{setReason}}" style="height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 14px; font-weight: 400; color: #15181D; background: #FFFFFF"><option>Buyer didn't show up</option><option>Buyer stopped replying</option><option>My plans changed</option><option>Other</option></select>
+</label>
+<button type="button" onClick="{{cancelRes}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Cancel reservation</button>
+<span style="font-size: 12px; line-height: 1.5; color: #5B616B">{{cancelHint}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{canReserve}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">Agreed something in the chat?</h2>
+<span style="font-size: 14px; line-height: 1.5; color: #3A4048">Reserve the items for {{cur.first}} so other buyers see they're taken. {{cur.first}} gets a card in the chat and can cancel it.</span>
+<button type="button" onClick="{{openReserve}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #15181D; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Reserve items for {{cur.first}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{pickerOn}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 2px solid #15181D; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">{{pickTitle}}</h2>
+<span style="font-size: 13px; color: #5B616B">{{cur.saleFull}} · items discussed in this chat are pre-selected</span>
+<div role="group" aria-label="Items to reserve" style="display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto">
+<sc-for list="{{pickItems}}" as="pi" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{pi.on}}" disabled="{{pi.disabled}}" onClick="{{pi.toggle}}" style="{{pi.style}}">
+<span style="{{pi.box}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; text-align: left"><span style="font-size: 14px; font-weight: 600">{{pi.name}}</span><span style="font-size: 12px; color: #5B616B">{{pi.note}}</span></span>
+<span style="font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums">{{pi.priceText}}</span>
+</button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: #4A5058">Agreed price (Rp)
+<input type="text" inputmode="numeric" value="{{pickPriceShown}}" onChange="{{setPickPrice}}" style="height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #D5D7D2; font: inherit; font-size: 16px; font-weight: 700; color: #15181D; background: #FFFFFF; font-variant-numeric: tabular-nums">
+<span style="font-size: 12px; font-weight: 400; color: #5B616B">{{pickHint}}</span>
+</label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" onClick="{{closePicker}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Cancel</button>
+<button type="button" onClick="{{confirmPick}}" style="min-height: 44px; border: 0; border-radius: 10px; background: #15181D; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{pickConfirm}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{planOn}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 2px solid #0F5F59; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">{{planTitle}}</h2>
+<span style="font-size: 13px; line-height: 1.5; color: #5B616B">{{planHint}}</span>
+<div role="group" aria-label="Day" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{d.on}}" onClick="{{d.pick}}" style="{{d.style}}"><span style="font-size: 12px">{{d.dow}}</span><span style="font-size: 15px; font-weight: 700">{{d.date}}</span></button>
+</sc-for>
+</div>
+<div role="group" aria-label="Time" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{times}}" as="tm" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{tm.on}}" onClick="{{tm.pick}}" style="{{tm.style}}">{{tm.label}}</button>
+</sc-for>
+</div>
+<button type="button" onClick="{{planSend}}" style="min-height: 48px; border: 0; border-radius: 12px; background: #0F5F59; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">{{planSendLabel}}</button>
+<sc-if value="{{planCanCreate}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #ECEDEA">
+<button type="button" onClick="{{planCreate}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">{{planCreateLabel}}</button>
+<span style="font-size: 12px; line-height: 1.5; color: #5B616B">Already agreed the time in the chat? This sets the meetup straight away, with no proposal. {{cur.first}} is told and can cancel it.</span>
+</div>
+</sc-if>
+<sc-if value="{{planSuggesting}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{planClose}}" style="min-height: 44px; border-radius: 10px; border: 1px solid #D5D7D2; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #15181D; cursor: pointer">Cancel</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isWayan}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">Should you take it?</h2>
+<div style="display: flex; justify-content: space-between"><span style="color: #5B616B">Your price for everything</span><span style="font-weight: 600">Rp 13.650.000</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #5B616B">Offer</span><span style="font-weight: 600">Rp 12.500.000</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #5B616B">Next automatic price drop</span><span style="font-weight: 600">−15% tomorrow 20:00</span></div>
+<p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #FFF4EC; color: #7C2D12; line-height: 1.5">If you accept, all 9 remaining items go in one pickup on Friday, before your move-out.</p>
+</div>
+</sc-if>
+
+<div style="background: #FFFFFF; border: 1px solid #E4E5E1; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700">Selling safely</h2>
+<ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: #3A4048">
+<li>Let the buyer check items, then take payment before handing them over.</li>
+<li>For transfers, wait until the money shows in your account. Screenshots can be faked.</li>
+<li>Have someone with you for big pickups.</li>
+<li>Mark it as paid and collected so you can both leave a review.</li>
+</ul>
+</div>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"urgent":{"editor":"color","default":"#C2410C","options":["#C2410C","#B91C1C","#A16207","#15181D"]},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      active: 'max',
+      draft: '', saleFilter: 'all', sres: {}, picker: null, pickSel: {}, pickPrice: '', req: 'pending', offer: 'pending', countering: false, counterVal: '13.000.000',
+      planDay: 'thu', planTime: '10:00', suggest: null, maxSim: false, round: 0, reason: "Buyer didn't show up",
+      msgs: {
+        max: [
+          { type: 'items', keys: ['desk', 'monitor', 'router'] },
+          { type: 'them', text: 'Hi! Does the monitor come with a USB-C cable? And does the desk come apart for a normal car?', time: '07:55' },
+          { type: 'me', text: 'Yes to both! The cable is in the original box, and the desk comes apart into three pieces.', time: '08:01' },
+          { type: 'request' },
+          { type: 'them', text: "Hi! I'm moving into a homestay in Ungasan on Saturday. Could I pick these up on Thursday morning? I have a car.", time: '08:05' }
+        ],
+        wayan: [
+          { type: 'item', key: 'all' },
+          { type: 'offer' },
+          { type: 'them', text: "We're moving into a villa in Jimbaran next week and need basically everything. I can come Friday with a pickup truck and pay cash.", time: '09:20' }
+        ],
+        kadek: [
+          { type: 'items', keys: ['daybed', 'ushelf', 'ulamp'] },
+          { type: 'them', text: "Hi! Are these three still there? I could come Saturday morning with a pickup and take them all.", time: '11:40' }
+        ],
+        ana: [
+          { type: 'item', key: 'table' },
+          { type: 'them', text: 'Is the teak dining table still available? I could collect tomorrow at 9.', time: '10:12' },
+          { type: 'me', text: "Yes, it is! Tomorrow at 9 works.", time: '10:20' },
+          { type: 'them', text: "Great, I'll take it then. See you tomorrow!", time: '10:24' }
+        ],
+        jonas: [
+          { type: 'item', key: 'chair' },
+          { type: 'system', text: 'Jonas collected the office chair on Tue 17 Nov. Marked as paid.' },
+          { type: 'them', text: 'Thanks again, the chair is great!', time: 'Yesterday' },
+          { type: 'review' }
+        ]
+      }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const urgent = this.props.urgent ?? '#C2410C';
+    const meta = {
+      max: { saleShort: 'Jimbaran villa', saleFull: 'Everything from our Jimbaran villa', sid: 'jim', name: 'Max R.', first: 'Max', initials: 'M', tint: '#E2E8F0', time: '08:05', about: 'Desk, monitor, router · Rp 5.800.000', trust: 'Phone verified · 3 reviews as buyer · no no-shows', facts: ['Phone verified by WhatsApp', '100% positive as a buyer (3)', 'No missed meetups', 'On Pindah since Oct 2026'] },
+      wayan: { saleShort: 'Jimbaran villa', saleFull: 'Everything from our Jimbaran villa', sid: 'jim', name: 'Wayan S.', first: 'Wayan', initials: 'WS', tint: '#E3EFEA', time: '09:20', about: 'Offer for everything · Rp 12.500.000', trust: 'Phone verified · Facebook linked · 4 reviews', facts: ['Phone verified by WhatsApp', 'Facebook profile linked', '100% positive (4)', 'No missed meetups'] },
+      ana: { saleShort: 'Jimbaran villa', saleFull: 'Everything from our Jimbaran villa', sid: 'jim', name: 'Ana', first: 'Ana', initials: 'A', tint: '#F6E6DD', time: '10:12', about: 'Teak dining table + 6 chairs', trust: 'Phone verified · 2 reviews', facts: ['Phone verified by WhatsApp', '100% positive (2)', 'On Pindah since 2025'] },
+      kadek: { saleShort: 'Ubud studio', saleFull: 'Furniture from our Ubud studio', sid: 'ubud', name: 'Kadek', first: 'Kadek', initials: 'K', tint: '#ECE7F1', time: '11:40', about: 'Daybed, shelf, floor lamp', trust: 'Phone verified · Instagram linked · 5 reviews', facts: ['Phone verified by WhatsApp', 'Instagram linked', '100% positive (5)', 'Lives in Ubud, 1.2 km from the studio'] },
+      jonas: { saleShort: 'Jimbaran villa', saleFull: 'Everything from our Jimbaran villa', sid: 'jim', name: 'Jonas', first: 'Jonas', initials: 'J', tint: '#EFE7DC', time: 'Yesterday', about: 'Ergonomic office chair · collected', trust: 'Phone verified · 1 review as buyer', facts: ['Phone verified by WhatsApp', 'Collected and paid on Tue 17 Nov'] }
+    };
+    const order = ['max', 'wayan', 'kadek', 'ana', 'jonas'].filter((id) => this.state.saleFilter === 'all' || meta[id].sid === this.state.saleFilter);
+    const tagBase = 'padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;';
+    const tagOf = (id) => {
+      const done = (t) => [t, tagBase + ' background: #F1F2EF; color: #3A4048;'];
+      const ok = (t) => [t, tagBase + ' background: #E3F1EF; color: #0B4A45;'];
+      const act = (t) => [t, tagBase + ' background: ' + urgent + '; color: #FFFFFF;'];
+      const lv = liveOf(id);
+      if (resOn(id)) return !lv ? ok(id === 'max' ? 'Reserved · set a meetup' : 'Reserved for ' + meta[id].first) : lv.st === 'confirmed' ? ok('Meetup ' + lv.when) : lv.by === 'them' ? act('Meetup proposal') : ok('Reserved · meetup proposed');
+      if (id === 'max') return s.req === 'pending' ? act('Reservation request') : s.req === 'sold' ? ok('Sold') : s.req === 'cancelled' ? done('Reservation cancelled') : done('Declined');
+      if (id === 'wayan') return s.offer === 'pending' ? act('Offer · Rp 12.500.000') : (s.offer === 'accepted' || s.offer === 'counterAccepted') ? ok('Reserved for Wayan') : s.offer === 'countered' ? [ 'Counter sent', tagBase + ' background: #FEF3C7; color: #78350F;'] : s.offer === 'buyerCountered' ? act('Counter-offer')  : s.offer === 'sold' ? ok('Sold') : s.offer === 'cancelled' ? done('Reservation cancelled') : done('Declined');
+      if (id === 'ana' || id === 'kadek') return (s.sres[id] && s.sres[id].status === 'active') ? ok('Reserved for ' + meta[id].first) : (s.sres[id] && s.sres[id].status === 'sold') ? ok('Sold') : ['Question', tagBase + ' background: #FEF3C7; color: #78350F;'];
+      return ['Review the buyer', tagBase + ' background: #E3F1EF; color: #0B4A45;'];
+    };
+    const avatar = (tint) => 'flex: 0 0 44px; width: 44px; height: 44px; border-radius: 999px; background: ' + tint + '; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #15181D;';
+    const fmtR = (n) => 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const SALEOF = { max: 'jim', wayan: 'jim', ana: 'jim', jonas: 'jim', kadek: 'ubud' };
+    const SITEMS = {
+      jim: [['sofa', 'Rattan 3-seater sofa', 3800000], ['table', 'Teak dining table + 6 chairs', 5500000], ['desk', 'Electric standing desk, 140×70', 3200000], ['monitor', '27" 4K monitor', 2600000], ['router', 'Wi-Fi mesh router, 2-pack', 650000], ['fridge', '2-door fridge, 250 L', 2100000], ['cook', 'Cookware set + knives', 750000], ['blender', 'Blender + coffee grinder', 600000], ['yoga', 'Yoga mats + blocks', 300000]],
+      ubud: [['daybed', 'Rattan daybed', 2400000], ['uwdesk', 'Teak writing desk', 900000], ['ushelf', 'Bamboo shelf', 600000], ['ulamp', 'Paper floor lamp', 450000], ['ufan', 'Standing fan', 200000], ['ubed', 'Double bed frame', 1500000]]
+    };
+    const FIRST = { max: 'Max', wayan: 'Wayan', ana: 'Ana', jonas: 'Jonas', kadek: 'Kadek' };
+    const sitem = (sale, key) => SITEMS[sale].find((x) => x[0] === key);
+    const heldBy = (key, sale, except) => {
+      const ids = Object.keys(s.sres).filter((id) => id !== except && SALEOF[id] === sale && s.sres[id].status === 'active' && s.sres[id].keys.indexOf(key) >= 0);
+      return ids.length ? FIRST[ids[0]] : '';
+    };
+    const lastSresIdx = (list) => { for (let i = list.length - 1; i >= 0; i--) { if (list[i].type === 'sres' && list[i].state === 'active') return i; } return -1; };
+    const markLast = (id, state) => {
+      const list = this.state.msgs[id].slice();
+      const k = lastSresIdx(list);
+      if (k >= 0) list[k] = { ...list[k], state };
+      return list;
+    };
+    const addMsgs = (id, extra, patch) => {
+      const list = this.state.msgs[id].concat(extra);
+      this.setState({ ...(patch || {}), msgs: { ...this.state.msgs, [id]: list } });
+    };
+    const push = (text) => {
+      const t = (text || '').trim();
+      if (!t) return;
+      addMsgs(this.state.active, [{ type: 'me', text: t, time: 'Now' }], { draft: '' });
+    };
+    const dayLabel = { wed: 'Wed 18 Nov', thu: 'Thu 19 Nov', fri: 'Fri 20 Nov' };
+    const resOn = (id) => !!(s.sres[id] && s.sres[id].status === 'active');
+    const liveIdx = (list) => { for (let i = list.length - 1; i >= 0; i--) { if (list[i].type === 'meetup' && (list[i].st === 'pending' || list[i].st === 'confirmed')) return i; } return -1; };
+    const liveOf = (id) => { const k = liveIdx(s.msgs[id]); return k >= 0 ? s.msgs[id][k] : null; };
+    const setMeet = (id, idx, st, extra, patch) => {
+      const list = this.state.msgs[id].slice();
+      if (idx >= 0) list[idx] = { ...list[idx], st };
+      this.setState({ ...(patch || {}), msgs: { ...this.state.msgs, [id]: list.concat(extra || []) } });
+    };
+    const withMeet = (list, st) => { const k = liveIdx(list); if (k >= 0) list[k] = { ...list[k], st: typeof st === 'function' ? st(list[k]) : st }; return k >= 0; };
+    const planWhen = dayLabel[s.planDay] + ', ' + s.planTime;
+    const chip = 'min-height: 44px; border-radius: 10px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;';
+    const cur = meta[s.active];
+    const IC = { desk: 'M3 8h18 M5 8v12 M19 8v12 M13 8v6h6', monitor: 'M3 4h18v12H3z M8 20h8 M12 16v4', router: 'M3 14h18v6H3z M8 10a6 6 0 0 1 8 0 M5 7a10 10 0 0 1 14 0', all: 'M3 11l9-7 9 7 M5 10v10h14V10 M10 20v-6h4v6', table: 'M3 9h18 M6 9v11 M18 9v11 M3 9l2-4h14l2 4', daybed: 'M3 18V9 M21 18V9 M3 13h18 M3 18h18 M6 13V9h12v4', chair: 'M7 3h10v8H7z M5 11h14 M7 11l-1 10 M17 11l1 10' };
+    const TT = { desk: '#EFE7DC', monitor: '#E2E8F0', router: '#E2E8F0', all: '#F1F2EF', table: '#EFE7DC', daybed: '#EFE7DC', chair: '#EFE7DC' };
+    const CAT = { desk: ['Electric standing desk, 140×70', 'Rp 3.200.000'], monitor: ['27" 4K monitor', 'Rp 2.600.000'], router: ['Wi-Fi mesh router, 2-pack', 'Rp 650.000'], all: ['The whole garage sale (9 items)', 'Rp 13.650.000'], table: ['Teak dining table + 6 chairs', 'Rp 5.500.000'], daybed: ['Rattan daybed', 'Rp 2.400.000'], chair: ['Ergonomic office chair', 'Rp 1.600.000'] };
+    const stChip = 'padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;';
+    const statusOf = (key) => {
+      if (key === 'all') return (s.sres.wayan && s.sres.wayan.status === 'active') ? 'Reserved for Wayan' : s.offer === 'sold' ? 'Sold' : '9 items available';
+      const sale = key === 'daybed' ? 'ubud' : 'jim';
+      const by = heldBy(key, sale, null);
+      if (by) return 'Reserved for ' + by;
+      if (Object.keys(s.sres).some((id) => SALEOF[id] === sale && s.sres[id].status === 'sold' && s.sres[id].keys.indexOf(key) >= 0)) return 'Sold';
+      if (key === 'chair') return 'Sold';
+      return 'Available';
+    };
+    const itemOf = (key) => {
+      const st = statusOf(key);
+      return { name: CAT[key][0], price: CAT[key][1], icon: IC[key], tint: TT[key], statusText: st, href: key === 'all' ? 'GarageSale-v5.dc.html' : 'Listing-v5.dc.html',
+        statusStyle: stChip + (st.indexOf('Reserved') === 0 ? ' background: #FEF3C7; color: #78350F;' : st === 'Sold' ? ' background: #15181D; color: #FFFFFF;' : ' background: #E3F1EF; color: #0B4A45;') };
+    };
+    const askedKeys = [];
+    s.msgs[s.active].forEach((m) => { if (m.type === 'item' && askedKeys.indexOf(m.key) < 0) askedKeys.push(m.key); if (m.type === 'items') m.keys.forEach((k) => { if (askedKeys.indexOf(k) < 0) askedKeys.push(k); }); if (m.type === 'request') ['monitor', 'router'].forEach((k) => { if (askedKeys.indexOf(k) < 0) askedKeys.push(k); }); });
+    const msgExtra = (m, i) => {
+      if (m.type === 'counterOut' || m.type === 'counterIn') {
+        const pend = m.st === 'pending';
+        const out = m.type === 'counterOut';
+        return { isCounterOut: out, isCounterIn: !out, priceText: fmtR(m.price), askedText: m.asked ? fmtR(m.asked) : '',
+          ciTitle: out ? (pend ? 'You sent a counter-offer' : m.st === 'accepted' ? 'Counter-offer accepted · reserved' : 'Wayan countered') : (pend ? 'Wayan sent a counter-offer' : m.st === 'accepted' ? 'Counter-offer accepted · reserved' : m.st === 'declined' ? 'Counter-offer declined' : 'You countered'),
+          ciNote: pend ? 'Waiting for Wayan to accept, decline or counter. If Wayan accepts, everything is reserved straight away.' : '',
+          ciPending: !out && pend && !s.countering, ciCountering: !out && pend && s.countering,
+          ciStyle: 'align-self: ' + (out ? 'flex-end' : 'flex-start') + '; width: min(400px, 92%); display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; background: #FFFFFF;' + (pend ? (out ? ' border: 2px solid #15181D;' : ' border: 2px solid #C2410C;') : ' border: 1px dashed #C9CCC6; opacity: 0.75;'),
+          ciAccept: () => setMeet('wayan', i, 'accepted', [{ type: 'system', text: 'You accepted the counter-offer. All 9 items are now reserved for Wayan at ' + fmtR(m.price) + '.' }], { offer: 'counterAccepted', sres: { ...this.state.sres, wayan: { keys: SITEMS.jim.map((x) => x[0]), price: m.price, status: 'active' } } }),
+          ciDecline: () => setMeet('wayan', i, 'declined', [{ type: 'system', text: "You declined Wayan's counter-offer. Your items stay available." }], { offer: 'declined' }) };
+      }
+      if (m.type !== 'meetup') return {};
+      const mine = m.by === 'me';
+      const on = m.st === 'pending' || m.st === 'confirmed';
+      const home = SALEOF[s.active] === 'ubud' ? 'Your studio in Ubud' : 'Your home in Jimbaran';
+      return {
+        mtTitle: m.st === 'pending' ? (mine ? (m.alt ? 'You suggested another time' : 'You proposed a meetup') : (m.alt ? cur.first + ' suggested another time' : cur.first + ' proposed a meetup'))
+          : m.st === 'confirmed' ? (m.direct ? 'You created a meetup' : 'Meetup confirmed') : m.st === 'declined' ? 'Proposal declined' : m.st === 'countered' ? 'Another time was suggested' : m.st === 'done' ? 'Meetup done · paid and collected' : 'Meetup cancelled',
+        mtColor: on ? '#0F5F59' : '#5B616B',
+        mtPlace: m.st === 'confirmed' || m.st === 'done' ? home + ' · address shared with ' + cur.first : home + ' · address shared once the time is agreed',
+        mtTheirs: !mine && m.st === 'pending', mtMine: mine && m.st === 'pending', mtLive: m.st === 'confirmed' && resOn(s.active),
+        mtStyle: 'align-self: ' + (mine ? 'flex-end' : 'flex-start') + '; width: min(380px, 90%); display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; background: #FFFFFF;' + (on ? ' border: 2px solid #0F5F59;' : ' border: 1px dashed #C9CCC6; opacity: 0.75;'),
+        mtAccept: () => setMeet(this.state.active, i, 'confirmed', [{ type: 'system', text: 'You accepted the meetup on ' + m.when + '. ' + cur.first + ' now has your address.' }]),
+        mtDecline: () => setMeet(this.state.active, i, 'declined', [{ type: 'system', text: 'You declined the proposed time. The reservation stays active.' }]),
+        mtSuggest: () => this.setState({ suggest: i, picker: null }),
+        mtCancel: () => setMeet(this.state.active, i, 'cancelled', [{ type: 'system', text: 'You cancelled the meetup. The reservation stays active, so you can set a new time.' }])
+      };
+    };
+    const live = liveOf(s.active);
+    const actionCount = (s.req === 'pending' ? 1 : 0) + (s.offer === 'pending' || s.offer === 'buyerCountered' ? 1 : 0) + 2;
+    return {
+      urgent,
+      actionCount,
+      fAll: s.saleFilter === 'all', fJim: s.saleFilter === 'jim', fUbud: s.saleFilter === 'ubud',
+      setSaleFilter: (e) => this.setState({ saleFilter: e.target.value }),
+      threads: order.map((id) => {
+        const m = meta[id];
+        const on = id === s.active;
+        const [tag, tagStyle] = tagOf(id);
+        return { ...m, tag, tagStyle, current: on ? 'true' : 'false', avatar: avatar(m.tint), pick: () => this.setState({ active: id, draft: '', countering: false, picker: null, suggest: null }),
+          style: 'width: 100%; display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 14px; font: inherit; color: #15181D; cursor: pointer;' + (on ? ' background: #F1F2EF; border: 1px solid #D5D7D2;' : ' background: #FFFFFF; border: 1px solid transparent;') };
+      }),
+      cur: { ...cur, avatar: avatar(cur.tint) },
+      isWayan: s.active === 'wayan' && (s.offer === 'pending' || s.offer === 'countered' || s.offer === 'buyerCountered'),
+      meetupStatus: !live ? 'Not set yet' : live.st === 'confirmed' ? live.when + ' · confirmed' : (live.by === 'me' ? 'You proposed ' : cur.first + ' proposed ') + live.when,
+      reason: s.reason,
+      setReason: (e) => this.setState({ reason: e.target.value }),
+      cancelHint: (live ? 'Cancelling also cancels the meetup. ' : '') + 'Need different items? Cancel this reservation, then create a new one.',
+      planOn: !s.picker && (s.suggest !== null || (resOn(s.active) && !live)),
+      planSuggesting: s.suggest !== null,
+      planCanCreate: s.suggest === null,
+      planTitle: s.suggest !== null ? 'Suggest another time' : 'Set a meetup with ' + cur.first,
+      planHint: s.suggest !== null ? cur.first + ' can accept, decline or suggest another time again.' : 'Optional, but it puts the pickup in both your calendars. Before your last collection day, Fri 20 Nov.',
+      planSendLabel: (s.suggest !== null ? 'Suggest ' : 'Propose ') + planWhen,
+      planCreateLabel: 'Create meetup: ' + planWhen,
+      planClose: () => this.setState({ suggest: null }),
+      planCreate: () => { const st = this.state; setMeet(st.active, -1, null, [{ type: 'meetup', by: 'me', when: dayLabel[st.planDay] + ', ' + st.planTime, st: 'confirmed', direct: true }, { type: 'system', text: 'You created a meetup for ' + dayLabel[st.planDay] + ', ' + st.planTime + '. ' + FIRST[st.active] + ' has been told.' }]); },
+      planSend: () => {
+        const st = this.state; const id = st.active;
+        const when = dayLabel[st.planDay] + ', ' + st.planTime;
+        if (st.suggest !== null) { setMeet(id, st.suggest, 'countered', [{ type: 'meetup', by: 'me', when, st: 'pending', alt: true }], { suggest: null }); return; }
+        setMeet(id, -1, null, [{ type: 'meetup', by: 'me', when, st: 'pending' }]);
+        if (id === 'max' && !st.maxSim) {
+          this.setState({ maxSim: true });
+          const alt = when === 'Thu 19 Nov, 14:00' ? 'Thu 19 Nov, 17:00' : 'Thu 19 Nov, 14:00';
+          setTimeout(() => {
+            const list = this.state.msgs.max.slice();
+            const k = liveIdx(list);
+            if (k < 0 || list[k].by !== 'me' || list[k].st !== 'pending') return;
+            list[k] = { ...list[k], st: 'countered' };
+            this.setState({ msgs: { ...this.state.msgs, max: list.concat([{ type: 'them', text: "I'm moving some boxes that morning. Would " + alt.slice(11) + ' work instead?', time: 'Now' }, { type: 'meetup', by: 'them', when: alt, st: 'pending', alt: true }]) } });
+          }, 1800);
+        }
+      },
+      hasRes: !!(s.sres[s.active] && s.sres[s.active].status === 'active') && !s.picker,
+      resText: s.sres[s.active] ? s.sres[s.active].keys.length + ' item' + (s.sres[s.active].keys.length === 1 ? '' : 's') + ' · ' + fmtR(s.sres[s.active].price) : '',
+      resLines: s.sres[s.active] && s.sres[s.active].keys.length <= 4 ? s.sres[s.active].keys.map((k) => { const it = sitem(SALEOF[s.active], k); return { n: it[1], p: fmtR(it[2]) }; }) : [],
+      markSold: () => {
+        const id = this.state.active;
+        const list = markLast(id, 'sold');
+        withMeet(list, (mm) => mm.st === 'confirmed' ? 'done' : 'cancelled');
+        list.push({ type: 'system', text: 'Marked as paid and collected. The items are now sold.' }, { type: 'review' });
+        const patch = { msgs: { ...this.state.msgs, [id]: list }, sres: { ...this.state.sres, [id]: { ...this.state.sres[id], status: 'sold' } } };
+        if (id === 'max') patch.req = 'sold'; if (id === 'wayan') patch.offer = 'sold';
+        this.setState(patch);
+      },
+      cancelRes: () => {
+        const id = this.state.active;
+        const list = markLast(id, 'cancelled');
+        const had = withMeet(list, 'cancelled');
+        list.push({ type: 'system', text: 'You cancelled the reservation (' + this.state.reason.toLowerCase() + '). The items are available to other buyers again.' + (had ? ' The meetup was cancelled too.' : '') });
+        const patch = { msgs: { ...this.state.msgs, [id]: list }, sres: { ...this.state.sres, [id]: { ...this.state.sres[id], status: 'cancelled' } } };
+        if (id === 'max') patch.req = 'cancelled'; if (id === 'wayan') patch.offer = 'cancelled';
+        this.setState(patch);
+      },
+      canReserve: s.active !== 'jonas' && !s.picker && !(s.sres[s.active] && s.sres[s.active].status === 'active') && !(s.active === 'max' && s.req === 'pending') && !(s.active === 'wayan' && (s.offer === 'pending' || s.offer === 'countered' || s.offer === 'buyerCountered')),
+      openReserve: () => {
+        const sale = SALEOF[this.state.active];
+        const sel = {};
+        askedKeys.forEach((k) => { if (sitem(sale, k) && !heldBy(k, sale, this.state.active)) sel[k] = true; });
+        this.setState({ picker: 'new', pickSel: sel, pickPrice: '', suggest: null });
+      },
+      closePicker: () => this.setState({ picker: null }),
+      pickerOn: !!s.picker,
+      pickTitle: 'Reserve items for ' + cur.first,
+      pickConfirm: 'Reserve for ' + cur.first,
+      pickItems: (SITEMS[SALEOF[s.active]] || []).map(([k, name, price]) => {
+        const by = heldBy(k, SALEOF[s.active], s.active);
+        const on = !!s.pickSel[k] && !by;
+        return { name, priceText: fmtR(price), on, disabled: !!by, note: by ? 'Reserved for ' + by : askedKeys.indexOf(k) >= 0 ? 'Discussed in this chat' : 'Available',
+          toggle: () => { if (by) return; const sel = { ...this.state.pickSel }; if (sel[k]) delete sel[k]; else sel[k] = true; this.setState({ pickSel: sel }); },
+          style: 'display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 10px; border-radius: 10px; font: inherit; color: #15181D; cursor: pointer;' + (by ? ' background: #F4F5F3; border: 1px solid #ECEDEA; opacity: 0.6; cursor: not-allowed;' : on ? ' background: #FFFFFF; border: 2px solid #15181D;' : ' background: #FFFFFF; border: 1px solid #D5D7D2;'),
+          box: 'flex: 0 0 20px; width: 20px; height: 20px; border-radius: 6px; display: flex; align-items: center; justify-content: center;' + (on ? ' background: #15181D; color: #FFFFFF;' : ' background: #FFFFFF; color: transparent; border: 1px solid #C9CCC6;') };
+      }),
+      pickPriceShown: s.pickPrice !== '' ? s.pickPrice.replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.') : String(Object.keys(s.pickSel).reduce((a, k) => { const it = sitem(SALEOF[s.active], k); return a + (it ? it[2] : 0); }, 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'),
+      pickHint: 'Listed total: ' + fmtR(Object.keys(s.pickSel).reduce((a, k) => { const it = sitem(SALEOF[s.active], k); return a + (it ? it[2] : 0); }, 0)) + '. Change it if you agreed a different price in the chat.',
+      setPickPrice: (e) => this.setState({ pickPrice: e.target.value }),
+      confirmPick: () => {
+        const st = this.state; const id = st.active; const sale = SALEOF[id];
+        const keys = Object.keys(st.pickSel).filter((k) => sitem(sale, k) && !heldBy(k, sale, id));
+        if (!keys.length) return;
+        const listed = keys.reduce((a, k) => a + sitem(sale, k)[2], 0);
+        const price = Number(String(st.pickPrice).replace(/\D/g, '')) || listed;
+        let list = st.msgs[id].slice();
+        list = list.concat([{ type: 'sres', keys, price, state: 'active' }, { type: 'system', text: 'You reserved ' + keys.length + ' item' + (keys.length === 1 ? '' : 's') + ' for ' + FIRST[id] + '. Other buyers now see them as reserved.' }]);
+        this.setState({ picker: null, msgs: { ...st.msgs, [id]: list }, sres: { ...st.sres, [id]: { keys, price, status: 'active' } } });
+      },
+      messages: s.msgs[s.active].map((m, i) => ({ ...m, ...msgExtra(m, i), isThem: m.type === 'them', isMe: m.type === 'me', isSystem: m.type === 'system', isRequest: m.type === 'request', isOffer: m.type === 'offer', isMeetup: m.type === 'meetup', isReview: m.type === 'review', isItem: m.type === 'item', isItems: m.type === 'items', ...(m.type === 'items' ? (() => { const sale = SALEOF[s.active]; const its = m.keys.map((k) => sitem(sale, k)); const sum = its.reduce((a, it) => a + it[2], 0); const free = m.keys.filter((k) => !heldBy(k, sale, null)); return { label: cur.first + ' asked about ' + its.length + ' items', count: free.length, total: fmtR(sum), lines: m.keys.map((k, i) => { const by = heldBy(k, sale, null); return { n: its[i][1], p: by ? 'Reserved for ' + by : fmtR(its[i][2]), st: by ? 'font-size: 12px; font-weight: 700; color: #78350F;' : 'font-variant-numeric: tabular-nums;' }; }), canReserve: free.length > 0 && !(s.sres[s.active] && s.sres[s.active].status === 'active') && !(s.active === 'max' && s.req === 'pending') && !s.picker, reserveThese: () => { const sel = {}; free.forEach((k) => { sel[k] = true; }); this.setState({ picker: 'new', pickSel: sel, pickPrice: '' }); } }; })() : {}), isSres: m.type === 'sres', ...(m.type === 'sres' ? { lines: m.keys.map((k) => { const it = sitem(SALEOF[s.active], k); return { n: it[1], p: fmtR(it[2]) }; }), priceText: fmtR(m.price), sresTitle: m.state === 'replaced' ? 'Replaced by a newer reservation' : m.state === 'cancelled' ? 'Reservation cancelled' : m.state === 'sold' ? 'Paid and collected' : 'You reserved for ' + cur.first, note: m.state === 'active' ? cur.first + ' sees this card and can cancel it.' : m.state === 'replaced' ? 'Kept for the record.' : '', sresStyle: 'align-self: flex-end; width: min(380px, 90%); display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 16px; background: #FFFFFF;' + (m.state === 'active' ? ' border: 2px solid #15181D;' : ' border: 1px dashed #C9CCC6; opacity: 0.7;') } : {}), ...(m.type === 'item' ? { ...itemOf(m.key), label: m.key === 'all' ? cur.first + ' asked about the whole sale' : cur.first + ' asked about' } : {}) })),
+      reqTitle: s.req === 'pending' ? 'Max wants to reserve 3 items' : s.req === 'accepted' ? 'Reserved for Max' : s.req === 'sold' ? 'Paid and collected' : s.req === 'cancelled' ? 'Reservation cancelled' : 'You declined this request',
+      reqItems: [{ n: 'Electric standing desk, 140×70', p: 'Rp 3.200.000' }, { n: '27" 4K monitor', p: 'Rp 2.600.000' }, { n: 'Wi-Fi mesh router, 2-pack', p: 'Rp 650.000' }],
+      reqPending: s.req === 'pending',
+      acceptReq: () => addMsgs('max', [{ type: 'system', text: 'You reserved 3 items for Max. Other buyers now see them as reserved.' }], { req: 'accepted', sres: { ...this.state.sres, max: { keys: ['desk', 'monitor', 'router'], price: 5800000, status: 'active' } } }),
+      declineReq: () => addMsgs('max', [{ type: 'system', text: 'Request declined. The items stay available.' }], { req: 'declined' }),
+      days: ['wed', 'thu', 'fri'].map((id) => ({ dow: dayLabel[id].slice(0, 3), date: dayLabel[id].slice(4), on: s.planDay === id, pick: () => this.setState({ planDay: id }), style: chip + (s.planDay === id ? ' background: #15181D; color: #FFFFFF; border: 1px solid #15181D;' : ' background: #FFFFFF; color: #15181D; border: 1px solid #D5D7D2;') })),
+      times: ['09:00', '10:00', '14:00', '17:00'].map((label) => ({ label, on: s.planTime === label, pick: () => this.setState({ planTime: label }), style: chip + ' font-size: 14px; font-weight: 600;' + (s.planTime === label ? ' background: #15181D; color: #FFFFFF; border: 1px solid #15181D;' : ' background: #FFFFFF; color: #15181D; border: 1px solid #D5D7D2;') })),
+      offerTitle: s.offer === 'pending' ? 'Wayan offered for everything' : s.offer === 'accepted' ? 'Offer accepted · reserved' : (s.offer === 'countered' || s.offer === 'buyerCountered') ? 'You countered this offer' : s.offer === 'counterAccepted' ? 'Counter-offer accepted · reserved' : s.offer === 'sold' ? 'Paid and collected' : s.offer === 'cancelled' ? 'Reservation cancelled' : 'Offer declined',
+      offerPending: s.offer === 'pending' && !s.countering,
+      counteringOffer: s.countering && s.offer === 'pending',
+      counterVal: s.counterVal,
+      setCounter: (e) => this.setState({ counterVal: e.target.value }),
+      openCounter: () => this.setState({ countering: true }),
+      sendCounter: () => {
+        const st = this.state;
+        const v = Number(String(st.counterVal).replace(/\D/g, '')) || 13000000;
+        const list = st.msgs.wayan.map((mm) => mm.type === 'counterIn' && mm.st === 'pending' ? { ...mm, st: 'countered' } : mm).concat([{ type: 'counterOut', price: v, st: 'pending' }]);
+        this.setState({ offer: 'countered', countering: false, msgs: { ...st.msgs, wayan: list } });
+        const round = st.round;
+        setTimeout(() => {
+          const l = this.state.msgs.wayan.slice();
+          let k = -1; for (let j = l.length - 1; j >= 0; j--) { if (l[j].type === 'counterOut' && l[j].st === 'pending') { k = j; break; } }
+          if (k < 0) return;
+          if (round === 0) {
+            const mid = Math.round((12500000 + v) / 2 / 100000) * 100000;
+            l[k] = { ...l[k], st: 'countered' };
+            this.setState({ round: 1, offer: 'buyerCountered', counterVal: String(mid + 200000).replace(/\B(?=(\d{3})+(?!\d))/g, '.'), msgs: { ...this.state.msgs, wayan: l.concat([{ type: 'them', text: 'Could we meet in the middle? Then we have a deal.', time: 'Now' }, { type: 'counterIn', price: mid, asked: v, st: 'pending' }]) } });
+          } else {
+            l[k] = { ...l[k], st: 'accepted' };
+            this.setState({ offer: 'counterAccepted', msgs: { ...this.state.msgs, wayan: l.concat([{ type: 'them', text: 'Deal, ' + fmtR(v) + ' works for us. See you Friday with the truck!', time: 'Now' }, { type: 'system', text: 'Wayan accepted your counter-offer. All 9 items are now reserved for Wayan.' }]) }, sres: { ...this.state.sres, wayan: { keys: SITEMS.jim.map((x) => x[0]), price: v, status: 'active' } } });
+          }
+        }, 1800);
+      },
+      acceptOffer: () => addMsgs('wayan', [{ type: 'system', text: 'Offer accepted. All 9 items are now reserved for Wayan.' }], { offer: 'accepted', sres: { ...this.state.sres, wayan: { keys: SITEMS.jim.map((x) => x[0]), price: 12500000, status: 'active' } } }),
+      declineOffer: () => addMsgs('wayan', [{ type: 'system', text: 'Offer declined. Your items stay available.' }], { offer: 'declined' }),
+      quick: (s.active === 'kadek' ? ['Yes, still available!', 'Saturday morning works', 'The studio is in Penestanan'] : s.active === 'ana' ? ['Yes, still available!', 'Tomorrow at 9 works', 'Could you come today instead?'] : s.active === 'max' ? ['Thursday morning works', 'I can help you load the desk', 'The desk comes apart for the car'] : s.active === 'wayan' ? ['Could you do Rp 13.000.000?', 'Friday morning works', 'I can help load the truck'] : ['Thanks, enjoy the chair!']).map((text) => ({ text, send: () => push(text) })),
+      draft: s.draft,
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); push(this.state.draft); } },
+      send: () => push(this.state.draft)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+name: Story
+description: Something a user can see or do. Written in user terms; implementation is up to whoever builds it.
+labels: ["story"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Done = the acceptance criteria below **plus** the [Definition of Done](https://github.com/JonWofr/movly/blob/develop/CONTRIBUTING.md#definition-of-done). Don't repeat the Definition of Done here.
+        Add an `area: …` label, link the story as a sub-issue of its epic and add it to Project #10.
+  - type: textarea
+    id: story
+    attributes:
+      label: User story
+      placeholder: As a …, I want … so that …
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: In user terms, checkable in the browser. No routes, components or data model.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+  - type: textarea
+    id: design
+    attributes:
+      label: Design
+      description: Permalink to the design screen and screenshots of the relevant section. Note any deliberate deviations from the design.
+      placeholder: "[Main-v5](https://github.com/JonWofr/movly/blob/<sha>/design/Main-v5.dc.html)"
+    validations:
+      required: true

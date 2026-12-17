@@ -1,159 +1,70 @@
-# Turborepo starter
+# Movly
 
-This Turborepo starter is maintained by the Turborepo core team.
+Movly (working title) is a marketplace for people moving out of or within Bali. Sellers put everything they own on one garage-sale page with their move-out date; buyers who are moving in find it, meet the seller, pay directly and take things home. See the [product vision](docs/product/vision.md), the [features](docs/product/features.md) and the [architecture](docs/architecture.md).
 
-## Using this example
+## Stack
 
-Run the following command:
+- [Turborepo](https://turborepo.com) monorepo with [pnpm](https://pnpm.io) workspaces
+- [Next.js](https://nextjs.org) (App Router) with React and TypeScript in `apps/web`
+- [Tailwind CSS](https://tailwindcss.com); [shadcn/ui](https://ui.shadcn.com) for UI components
+- [Convex](https://convex.dev) as the backend (database, queries, mutations) in `packages/backend`
+- [Vercel](https://vercel.com) for preview and production deployments
 
-```sh
-npx create-turbo@latest
-```
+| Workspace                    | Purpose                            |
+| ---------------------------- | ---------------------------------- |
+| `apps/web`                   | Next.js web app                    |
+| `packages/backend`           | Convex backend, shared by all apps |
+| `packages/ui`                | Web UI components and styles       |
+| `packages/eslint-config`     | Shared ESLint configuration        |
+| `packages/typescript-config` | Shared `tsconfig` bases            |
 
-## What's inside?
+Code that a future mobile app would also need goes in a shared package; see the [architecture](docs/architecture.md).
 
-This Turborepo includes the following packages/apps:
+## Setup
 
-### Apps and Packages
+Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nodejs.org/api/corepack.html) or a standalone install), plus a [Convex](https://convex.dev) account.
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+1. Install dependencies:
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+   ```bash
+   nvm use
+   pnpm install
+   ```
 
-### Utilities
+2. Create or link a Convex dev deployment. This logs you in, writes `CONVEX_DEPLOYMENT` and `CONVEX_URL` to `packages/backend/.env.local` and pushes the schema:
 
-This Turborepo has some additional tools already setup for you:
+   ```bash
+   pnpm --filter @repo/backend setup
+   ```
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
+3. Point the web app at that deployment by creating `apps/web/.env.local` with the `CONVEX_URL` value from step 2:
 
-### Build
+   ```bash
+   NEXT_PUBLIC_CONVEX_URL=https://<your-deployment>.convex.cloud
+   ```
 
-To build all apps and packages, run the following command:
+4. Start everything:
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+   ```bash
+   pnpm dev
+   ```
 
-```sh
-cd my-turborepo
-turbo build
-```
+   The web app runs on [http://localhost:3000](http://localhost:3000); `convex dev` watches `packages/backend/convex` and pushes changes to your dev deployment.
 
-Without global `turbo`, use your package manager:
+## Scripts
 
-```sh
-cd my-turborepo
-npx turbo build
-pnpm exec turbo build
-pnpm exec turbo build
-```
+Run from the repository root; Turborepo runs them in every workspace that defines them.
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+| Script             | What it does                                     |
+| ------------------ | ------------------------------------------------ |
+| `pnpm dev`         | Starts the Next.js dev server and `convex dev`   |
+| `pnpm build`       | Builds the web app                               |
+| `pnpm lint`        | Lints all workspaces (no warnings allowed)       |
+| `pnpm check-types` | Type-checks all workspaces                       |
+| `pnpm format`      | Formats `ts`, `tsx` and `md` files with Prettier |
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+To run a script in one workspace only, use a filter, e.g. `pnpm --filter web dev`.
 
-```sh
-turbo build --filter=docs
-```
+## Contributing
 
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how work is planned and delivered, including the Definition of Done.
