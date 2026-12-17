@@ -85,7 +85,7 @@ jobs:
             --allowedTools "Bash(pnpm --filter @repo/backend run setup),Bash(pnpm --filter @repo/backend exec convex codegen)"
             --allowedTools "Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh issue view:*)"
             --allowedTools "mcp__playwright"
-            --mcp-config '{"mcpServers":{"playwright":{"command":"npx","args":["-y","@playwright/mcp@0.0.87","--headless","--isolated"]}}}'
+            --mcp-config '{"mcpServers":{"playwright":{"command":"pnpm","args":["dlx","@playwright/mcp@0.0.87","--headless","--isolated"]}}}'
             --append-system-prompt "You are running in a GitHub Actions job. Dependencies are installed and a local Convex backend is configured; pnpm dev starts it together with the web app on http://localhost:3000.
             When you implement an issue, open the pull request yourself with gh pr create against develop. This replaces the prefilled Create a PR link: put the URL of the opened pull request in your comment instead. Follow CONTRIBUTING.md for the title and use .github/pull_request_template.md for the description.
             Before opening the pull request, run pnpm lint, pnpm check-types and pnpm build, and fix what fails. If something still fails, say so in the pull request.
