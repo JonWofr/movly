@@ -31,16 +31,17 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    pnpm install
    ```
 
-2. Create or link a Convex dev deployment. This logs you in, writes `CONVEX_DEPLOYMENT` and `CONVEX_URL` to `packages/backend/.env.local` and pushes the schema:
+2. Create a local Convex deployment. It runs on your machine, so local work never touches the hosted deployments. The first command logs you in (you need access to the Convex team), the second writes the deployment to `packages/backend/.env.local`:
 
    ```bash
-   pnpm --filter @repo/backend setup
+   pnpm --filter @repo/backend exec convex login
+   pnpm --filter @repo/backend exec convex deployment create jonas-wolfram:movly:local --select
    ```
 
-3. Point the web app at that deployment by creating `apps/web/.env.local` with the `CONVEX_URL` value from step 2:
+3. Point the web app at it by creating `apps/web/.env.local` (use the `CONVEX_URL` from `packages/backend/.env.local` if the port differs):
 
    ```bash
-   NEXT_PUBLIC_CONVEX_URL=https://<your-deployment>.convex.cloud
+   NEXT_PUBLIC_CONVEX_URL=http://127.0.0.1:3210
    ```
 
 4. Start everything:
@@ -49,7 +50,9 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    pnpm dev
    ```
 
-   The web app runs on [http://localhost:3000](http://localhost:3000); `convex dev` watches `packages/backend/convex` and pushes changes to your dev deployment.
+   The web app runs on [http://localhost:3000](http://localhost:3000); `convex dev` runs the local backend, watches `packages/backend/convex` and pushes changes to it. The backend only runs while `convex dev` is running; its data is kept in `packages/backend/.convex`. If a schema change no longer matches your local data, clear the affected tables in the Convex dashboard.
+
+   Don't switch to the hosted dev deployment (`convex deployment select dev`) for local work: `develop` deploys to it.
 
 ## Scripts
 
@@ -69,11 +72,12 @@ To run a script in one workspace only, use a filter, e.g. `pnpm --filter web dev
 
 Vercel builds every pull request, `develop` and `main`, and deploys the web app and the Convex backend together.
 
-| Branch         | Vercel environment | Purpose                          |
-| -------------- | ------------------ | -------------------------------- |
-| `main`         | Production         | The live app                     |
-| `develop`      | Preview            | Latest merged state              |
-| Feature branch | Preview            | Preview URL for the pull request |
+| Where          | Vercel environment | Convex deployment                                         |
+| -------------- | ------------------ | --------------------------------------------------------- |
+| `main`         | Production         | Production                                                |
+| `develop`      | Preview            | Development (hosted)                                      |
+| Feature branch | Preview            | Preview deployment per branch; temporary and starts empty |
+| Your machine   | none               | Local, see [Setup](#setup)                                |
 
 ### Build command
 
