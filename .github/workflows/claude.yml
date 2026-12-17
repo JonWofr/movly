@@ -39,6 +39,8 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 1
+          # Otherwise git pushes with the workflow's read-only token instead of the Claude app's
+          persist-credentials: false
 
       - name: Install pnpm
         uses: pnpm/action-setup@v6
