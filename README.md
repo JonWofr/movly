@@ -22,7 +22,7 @@ Code that a future mobile app would also need goes in a shared package; see the 
 
 ## Setup
 
-Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nodejs.org/api/corepack.html) or a standalone install), plus a [Convex](https://convex.dev) account.
+Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nodejs.org/api/corepack.html) or a standalone install). You don't need a Convex account.
 
 1. Install dependencies:
 
@@ -31,18 +31,21 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    pnpm install
    ```
 
-2. Create a local Convex deployment. It runs on your machine, so local work never touches the hosted deployments. The first command logs you in (you need access to the Convex team), the second writes the deployment to `packages/backend/.env.local`:
+2. Set up a local Convex backend. Choose **Start without an account** when asked. This writes the deployment to `packages/backend/.env.local` and pushes the schema:
 
    ```bash
-   pnpm --filter @repo/backend exec convex login
-   pnpm --filter @repo/backend exec convex deployment create jonas-wolfram:movly:local --select
+   pnpm --filter @repo/backend run setup
    ```
 
-3. Point the web app at it by creating `apps/web/.env.local` (use the `CONVEX_URL` from `packages/backend/.env.local` if the port differs):
+   If you're logged in to the Convex CLI, log out first with `pnpm --filter @repo/backend exec convex logout`. Without a login or a deploy key, you can't deploy to the hosted environments by accident; Vercel does that. The login applies to your whole machine, not just this project.
+
+3. Point the web app at the local backend. This copies the `CONVEX_URL` from step 2 to `apps/web/.env.local` as `NEXT_PUBLIC_CONVEX_URL`, replacing the file:
 
    ```bash
-   NEXT_PUBLIC_CONVEX_URL=http://127.0.0.1:3210
+   sed 's/^CONVEX_URL=/NEXT_PUBLIC_CONVEX_URL=/; /^NEXT_PUBLIC_/!d' packages/backend/.env.local > apps/web/.env.local
    ```
+
+   The port can differ between machines. If the web app can't reach the backend, check that both files contain the same URL.
 
 4. Start everything:
 
@@ -50,9 +53,13 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    pnpm dev
    ```
 
-   The web app runs on [http://localhost:3000](http://localhost:3000); `convex dev` runs the local backend, watches `packages/backend/convex` and pushes changes to it. The backend only runs while `convex dev` is running; its data is kept in `packages/backend/.convex`. If a schema change no longer matches your local data, clear the affected tables in the Convex dashboard.
+   The web app runs on [http://localhost:3000](http://localhost:3000); `convex dev` runs the local backend, watches `packages/backend/convex` and pushes changes to it. The backend only runs while `convex dev` is running; its data is kept in `packages/backend/.convex`. If a schema change no longer matches your local data, clear the affected tables in the dashboard.
 
-   Don't switch to the hosted dev deployment (`convex deployment select dev`) for local work: `develop` deploys to it.
+   To see the local data, open the dashboard while `pnpm dev` is running:
+
+   ```bash
+   pnpm --filter @repo/backend exec convex dashboard
+   ```
 
 ## Scripts
 
