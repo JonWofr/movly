@@ -22,7 +22,7 @@ Code that a future mobile app would also need goes in a shared package; see the 
 
 ## Setup
 
-Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nodejs.org/api/corepack.html) or a standalone install), plus a [Convex](https://convex.dev) account.
+Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nodejs.org/api/corepack.html) or a standalone install). You don't need a Convex account.
 
 1. Install dependencies:
 
@@ -31,17 +31,21 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    pnpm install
    ```
 
-2. Create or link a Convex dev deployment. This logs you in, writes `CONVEX_DEPLOYMENT` and `CONVEX_URL` to `packages/backend/.env.local` and pushes the schema:
+2. Set up a local Convex backend. Choose **Start without an account** when asked. This writes the deployment to `packages/backend/.env.local` and pushes the schema:
 
    ```bash
-   pnpm --filter @repo/backend setup
+   pnpm --filter @repo/backend run setup
    ```
 
-3. Point the web app at that deployment by creating `apps/web/.env.local` with the `CONVEX_URL` value from step 2:
+   If you're logged in to the Convex CLI, log out first with `pnpm --filter @repo/backend exec convex logout`. Without a login or a deploy key, you can't deploy to the hosted environments by accident; Vercel does that. The login applies to your whole machine, not just this project.
+
+3. Point the web app at the local backend. This copies the `CONVEX_URL` from step 2 to `apps/web/.env.local` as `NEXT_PUBLIC_CONVEX_URL`, replacing the file:
 
    ```bash
-   NEXT_PUBLIC_CONVEX_URL=https://<your-deployment>.convex.cloud
+   sed 's/^CONVEX_URL=/NEXT_PUBLIC_CONVEX_URL=/; /^NEXT_PUBLIC_/!d' packages/backend/.env.local > apps/web/.env.local
    ```
+
+   The port can differ between machines. If the web app can't reach the backend, check that both files contain the same URL.
 
 4. Start everything:
 
@@ -49,7 +53,13 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    pnpm dev
    ```
 
-   The web app runs on [http://localhost:3000](http://localhost:3000); `convex dev` watches `packages/backend/convex` and pushes changes to your dev deployment.
+   The web app runs on [http://localhost:3000](http://localhost:3000); `convex dev` runs the local backend, watches `packages/backend/convex` and pushes changes to it. The backend only runs while `convex dev` is running; its data is kept in `packages/backend/.convex`. If a schema change no longer matches your local data, clear the affected tables in the dashboard.
+
+   To see the local data, open the dashboard while `pnpm dev` is running:
+
+   ```bash
+   pnpm --filter @repo/backend exec convex dashboard
+   ```
 
 ## Scripts
 
@@ -64,6 +74,44 @@ Run from the repository root; Turborepo runs them in every workspace that define
 | `pnpm format`      | Formats `ts`, `tsx` and `md` files with Prettier |
 
 To run a script in one workspace only, use a filter, e.g. `pnpm --filter web dev`.
+
+## Deployment
+
+Vercel builds every pull request, `develop` and `main`, and deploys the web app and the Convex backend together.
+
+| Where          | Vercel environment | Convex deployment                                         |
+| -------------- | ------------------ | --------------------------------------------------------- |
+| `main`         | Production         | Production                                                |
+| `develop`      | Preview            | Development (hosted)                                      |
+| Feature branch | Preview            | Preview deployment per branch; temporary and starts empty |
+| Your machine   | none               | Local, see [Setup](#setup)                                |
+
+### Build command
+
+The build command is set in the Vercel dashboard (**Project Settings → Build & Development Settings**), not in the repository. The project's root directory is `apps/web`. If you change the command there, update it here too:
+
+```bash
+pnpm -w exec turbo run lint check-types && pnpm --filter @repo/backend exec convex deploy --cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL --cmd 'pnpm -w run build --filter=web'
+```
+
+1. Lint and type-check run in all workspaces.
+2. `convex deploy` builds the web app with the URL of the target Convex deployment.
+3. If the build succeeds, it pushes the schema and functions to that deployment.
+4. Vercel publishes the web app.
+
+If a step fails, the following steps don't run and the `Vercel` check fails. The check is required for merging into `develop` and `main`.
+
+### Environment variables
+
+- `CONVEX_DEPLOY_KEY` is the only Convex variable needed in Vercel. It decides which Convex deployment a build deploys to, so each environment has its own key. Keys are created in the Convex dashboard and never committed.
+- `NEXT_PUBLIC_CONVEX_URL` is set by `convex deploy` during the build and becomes part of the built app. Don't set it in Vercel, and don't promote a preview to production without rebuilding: it would keep using the preview's backend.
+- Variables used by Convex functions are set in the Convex dashboard, per deployment.
+
+### Schema changes
+
+- Convex rejects a push if existing documents don't match the new schema. For breaking changes, add the new field as optional, migrate the existing documents, then make it required or remove the old field in a later release.
+- The web app is built before the new functions are pushed, so a page can't call a new query while it's being prerendered.
+- The backend goes live shortly before the web app, so functions must stay compatible with the previous version of the app.
 
 ## Contributing
 
