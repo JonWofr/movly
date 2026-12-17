@@ -6,29 +6,60 @@ on:
   pull_request_review_comment:
     types: [created]
   issues:
-    types: [opened, assigned]
+    types: [opened]
   pull_request_review:
     types: [submitted]
 
 jobs:
   claude:
+    # The repository is public: only the project owner can start a run.
     if: |
-      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
-      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
-      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
-      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+      github.actor == 'JonWofr' && (
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+        (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+      )
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # For the workflow's own token. Claude pushes and opens PRs with the Claude app's token.
     permissions:
       contents: read
       pull-requests: read
       issues: read
       id-token: write
       actions: read # Required for Claude to read CI results on PRs
+    env:
+      # Local Convex backend without an account or prompts
+      CONVEX_AGENT_MODE: anonymous
+      # The browser tools are downloaded when Claude starts
+      MCP_TIMEOUT: 60000
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 1
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Set up local Convex backend
+        run: |
+          pnpm --filter @repo/backend run setup
+          sed 's/^CONVEX_URL=/NEXT_PUBLIC_CONVEX_URL=/; /^NEXT_PUBLIC_/!d' packages/backend/.env.local > apps/web/.env.local
+
+      # Written by Convex and the browser tools; Claude shouldn't commit them
+      - name: Ignore generated files
+        run: printf '%s\n' packages/backend/convex/tsconfig.json .playwright-mcp/ >> .git/info/exclude
 
       - name: Run Claude Code
         id: claude
@@ -36,15 +67,27 @@ jobs:
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
-          # This is an optional setting that allows Claude to read CI results on PRs
+          # Allows Claude to read CI results on PRs
           additional_permissions: |
             actions: read
 
-          # Optional: Give a custom prompt to Claude. If this is not specified, Claude will perform the instructions specified in the comment that tagged it.
-          # prompt: 'Update the pull request description to include a summary of changes.'
+          # Other people's comments don't reach Claude (prompt injection)
+          include_comments_by_actor: JonWofr,claude[bot]
 
-          # Optional: Add claude_args to customize behavior and configuration
-          # See https://github.com/anthropics/claude-code-action/blob/main/docs/usage.md
-          # or https://code.claude.com/docs/en/cli-reference for available options
-          # claude_args: '--allowed-tools Bash(gh pr *)'
+          # <type>/<issue#>-<slug>, see CONTRIBUTING.md. The branch is created before
+          # Claude starts, so the type comes from the issue's label.
+          branch_prefix: ${{ contains(github.event.issue.labels.*.name, 'bug') && 'fix/' || contains(github.event.issue.labels.*.name, 'chore') && 'chore/' || 'feat/' }}
+          branch_name_template: '{{prefix}}{{entityNumber}}-{{description}}'
 
+          # Commands that aren't listed here go through Claude Code's safety review.
+          claude_args: |
+            --allowedTools "Bash(pnpm install),Bash(pnpm lint),Bash(pnpm check-types),Bash(pnpm build),Bash(pnpm format),Bash(pnpm dev)"
+            --allowedTools "Bash(pnpm --filter @repo/backend run setup),Bash(pnpm --filter @repo/backend exec convex codegen)"
+            --allowedTools "Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh issue view:*)"
+            --allowedTools "mcp__playwright"
+            --mcp-config '{"mcpServers":{"playwright":{"command":"pnpm","args":["dlx","@playwright/mcp@0.0.87","--headless","--isolated"]}}}'
+            --append-system-prompt "You are running in a GitHub Actions job. Dependencies are installed and a local Convex backend is configured; pnpm dev starts it together with the web app on http://localhost:3000.
+            When you implement an issue, open the pull request yourself with gh pr create against develop. This replaces the prefilled Create a PR link: put the URL of the opened pull request in your comment instead. Follow CONTRIBUTING.md for the title and use .github/pull_request_template.md for the description.
+            Before opening the pull request, run pnpm lint, pnpm check-types and pnpm build, and fix what fails. If something still fails, say so in the pull request.
+            For UI changes, run pnpm dev in the background and check the result with the Playwright browser tools. Describe what you checked in the test notes of the pull request, and only tick Definition of Done items you verified.
+            You cannot update Project 10 or files in .github/workflows. If the issue is unclear, ask in your comment instead of guessing."

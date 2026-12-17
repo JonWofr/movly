@@ -106,3 +106,14 @@ Issues don't repeat these points; they only list what is specific to them.
 ### Quality gate
 
 The Vercel build runs lint, type-check and build for every PR, and its check must pass before merging. Details: [Deployment](README.md#deployment).
+
+## Working with @claude on GitHub
+
+The project owner can hand an issue to Claude by commenting `@claude` on it, for example `@claude please implement this`. Claude then works in a GitHub Actions job ([`claude.yml`](.github/workflows/claude.yml)), reports progress in a comment and opens a PR against `develop`. To request changes, mention `@claude` in a comment or review on the PR; Claude pushes to the same branch.
+
+- Only the project owner can start a run, and other people's comments aren't passed to Claude. The issue text is, so read issues opened by others before mentioning `@claude` on them.
+- A new issue with `@claude` in its title or body also starts a run.
+- The branch type comes from the issue's label: `bug` → `fix`, `chore` → `chore`, everything else → `feat`. For tasks it can therefore differ from the commit type; the PR title is what counts.
+- Claude can't update Project #10 or change files in `.github/workflows`.
+- A run stops after 60 minutes. Work that hasn't been pushed by then is lost.
+- Changes to the workflow only take effect once they're merged into `develop`.
