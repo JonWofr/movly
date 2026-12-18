@@ -43,6 +43,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Always the default branch, never the PR: the setup steps below run its install and
+          # setup scripts. The action checks out the PR itself, where its PR protection applies.
+          ref: ${{ github.event.repository.default_branch }}
           fetch-depth: 1
           # Otherwise git pushes with the workflow's read-only token instead of the Claude app's
           persist-credentials: false
