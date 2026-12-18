@@ -15,6 +15,7 @@ Movly (working title) is a marketplace for people moving out of or within Bali. 
 | `apps/web`                   | Next.js web app                    |
 | `packages/backend`           | Convex backend, shared by all apps |
 | `packages/ui`                | Web UI components and styles       |
+| `packages/domain`            | Domain logic shared by all apps    |
 | `packages/eslint-config`     | Shared ESLint configuration        |
 | `packages/typescript-config` | Shared `tsconfig` bases            |
 
@@ -54,6 +55,12 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    ```
 
    The web app runs on [http://localhost:3000](http://localhost:3000); `convex dev` runs the local backend, watches `packages/backend/convex` and pushes changes to it. The backend only runs while `convex dev` is running; its data is kept in `packages/backend/.convex`. If a schema change no longer matches your local data, clear the affected tables in the dashboard.
+
+   Until sellers can create garage sales, every deployment fills itself with sample sales across Bali. A cron job adds them within 15 minutes of the first push and restarts sample sales that have ended. To add them right away:
+
+   ```bash
+   pnpm --filter @repo/backend exec convex run sampleData:refresh
+   ```
 
    To see the local data, open the dashboard while `pnpm dev` is running:
 

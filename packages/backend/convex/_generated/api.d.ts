@@ -8,13 +8,21 @@
  * @module
  */
 
+import type * as crons from "../crons.js";
+import type * as garageSales from "../garageSales.js";
+import type * as sampleData from "../sampleData.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  crons: typeof crons;
+  garageSales: typeof garageSales;
+  sampleData: typeof sampleData;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.
