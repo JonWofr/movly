@@ -22,6 +22,11 @@ jobs:
       )
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # One run per issue or PR at a time, so two runs don't push to the same branch.
+    # A newer comment waits; it doesn't cancel the running one. Only the latest waiting run is kept.
+    concurrency:
+      group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
+      cancel-in-progress: false
     # For the workflow's own token. Claude pushes and opens PRs with the Claude app's token.
     permissions:
       contents: read
@@ -36,17 +41,17 @@ jobs:
       MCP_TIMEOUT: 60000
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
           # Otherwise git pushes with the workflow's read-only token instead of the Claude app's
           persist-credentials: false
 
       - name: Install pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - name: Install Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -65,7 +70,7 @@ jobs:
 
       - name: Run Claude Code
         id: claude
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
@@ -93,7 +98,8 @@ jobs:
             --allowedTools "Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh issue view:*)"
             --allowedTools "mcp__playwright"
             --mcp-config '{"mcpServers":{"playwright":{"command":"pnpm","args":["dlx","@playwright/mcp@0.0.87","--headless","--isolated"]}}}'
-            --append-system-prompt "You are running in a GitHub Actions job. Dependencies are installed and a local Convex backend is configured; pnpm dev starts it together with the web app on http://localhost:3000.
+            --append-system-prompt "You are running in a GitHub Actions job. Dependencies are installed for develop and a local Convex backend is configured; pnpm dev starts it together with the web app on http://localhost:3000.
+            When you work on a pull request branch, run pnpm install first, because the branch may change dependencies.
             When you implement an issue, open the pull request yourself with gh pr create against develop. This replaces the prefilled Create a PR link: put the URL of the opened pull request in your comment instead. Follow CONTRIBUTING.md for the title and use .github/pull_request_template.md for the description.
             Before opening the pull request, run pnpm lint, pnpm check-types and pnpm build, and fix what fails. If something still fails, say so in the pull request.
             For UI changes, run pnpm dev in the background and check the result with the Playwright browser tools. Describe what you checked in the test notes of the pull request, and only tick Definition of Done items you verified.

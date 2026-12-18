@@ -1,0 +1,17 @@
+# Keeps the commit SHAs that the workflows pin their actions to up to date.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    # One PR for all action updates
+    groups:
+      github-actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci
+    labels:
+      - chore
+      - 'area: infra'
