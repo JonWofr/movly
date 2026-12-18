@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import LogoMark from '../../assets/logo-mark.svg';
+import LogoMark from '@/assets/logo-mark.svg';
 
 const navLinks = [
   { href: '/garage-sales', label: 'Garage sales' },

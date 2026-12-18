@@ -3,9 +3,9 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 
-import { ConvexClientProvider } from './components/ConvexClientProvider';
-import { SiteFooter } from './components/SiteFooter';
-import { SiteHeader } from './components/SiteHeader';
+import { ConvexClientProvider } from '@/components/ConvexClientProvider';
+import { SiteFooter } from '@/components/SiteFooter';
+import { SiteHeader } from '@/components/SiteHeader';
 
 const inter = Inter({
   subsets: ['latin'],
