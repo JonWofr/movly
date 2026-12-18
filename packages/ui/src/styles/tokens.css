@@ -1,0 +1,45 @@
+/*
+ * Movly design tokens: plain CSS variables only (hex, rem/px), no web-only
+ * functions, so a future React Native app can reuse the values (see #20).
+ * Names follow shadcn/ui conventions. Source: design/Main-v5.dc.html.
+ */
+:root {
+  --background: #f4f5f3;
+  --foreground: #15181d;
+  --card: #ffffff;
+  --card-foreground: #15181d;
+  --popover: #ffffff;
+  --popover-foreground: #15181d;
+  --primary: #15181d;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f2ef;
+  --secondary-foreground: #15181d;
+  --muted: #f1f2ef;
+  --muted-foreground: #5b616b;
+  --accent: #ecedea;
+  --accent-foreground: #15181d;
+  --destructive: #b91c1c;
+  --border: #e4e5e1;
+  --input: #d5d7d2;
+  --ring: #2563eb;
+  --radius: 0.625rem;
+
+  /* Deadline states */
+  --urgent: #c2410c;
+  --urgent-foreground: #ffffff;
+  --soon: #fef3c7;
+  --soon-foreground: #92400e;
+  --calm: #e3f1ef;
+  --calm-foreground: #0f5f59;
+
+  /* Brand orange on dark surfaces (not --accent, which is a hover background) */
+  --highlight: #ff8a4c;
+
+  /* Item tile tints */
+  --category-furniture: #efe7dc;
+  --category-electronics: #e2e8f0;
+  --category-appliances: #e3efea;
+  --category-kitchen: #f6e6dd;
+  --category-sports: #dcedf2;
+  --category-household: #ece7f1;
+}
