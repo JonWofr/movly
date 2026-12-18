@@ -76,6 +76,11 @@ jobs:
           # Other people's comments don't reach Claude (prompt injection)
           include_comments_by_actor: JonWofr,claude[bot]
 
+          # On PRs whose author lacks write access, the action blocks pnpm, node and the like,
+          # even if they're allowed below. Claude's own PRs are authored by claude[bot], which
+          # only has read access, so lift the block for the owner's and Claude's PRs only.
+          restrict_untrusted_prs: ${{ !contains(fromJSON('["JonWofr", "claude[bot]"]'), github.event.pull_request.user.login || github.event.issue.user.login) }}
+
           # <type>/<issue#>-<slug>, see CONTRIBUTING.md. The branch is created before
           # Claude starts, so the type comes from the issue's label.
           branch_prefix: ${{ contains(github.event.issue.labels.*.name, 'bug') && 'fix/' || contains(github.event.issue.labels.*.name, 'chore') && 'chore/' || 'feat/' }}
@@ -92,4 +97,5 @@ jobs:
             When you implement an issue, open the pull request yourself with gh pr create against develop. This replaces the prefilled Create a PR link: put the URL of the opened pull request in your comment instead. Follow CONTRIBUTING.md for the title and use .github/pull_request_template.md for the description.
             Before opening the pull request, run pnpm lint, pnpm check-types and pnpm build, and fix what fails. If something still fails, say so in the pull request.
             For UI changes, run pnpm dev in the background and check the result with the Playwright browser tools. Describe what you checked in the test notes of the pull request, and only tick Definition of Done items you verified.
+            When you answer a question, check your claims by reading the code or running commands where you can, and say what you checked. If a command is blocked, say so explicitly instead of guessing.
             You cannot update Project 10 or files in .github/workflows. If the issue is unclear, ask in your comment instead of guessing."
