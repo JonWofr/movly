@@ -3,7 +3,9 @@ import './globals.css';
 import type { Metadata } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 
-import { ConvexClientProvider } from './components/ConvexClientProvider';
+import { ConvexClientProvider } from '@/components/ConvexClientProvider';
+import { SiteFooter } from '@/components/SiteFooter';
+import { SiteHeader } from '@/components/SiteHeader';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -29,8 +31,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${spaceGrotesk.variable}`}>
-        <ConvexClientProvider>{children}</ConvexClientProvider>
+      <body
+        className={`${inter.variable} ${spaceGrotesk.variable} flex min-h-screen flex-col`}
+      >
+        <ConvexClientProvider>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </ConvexClientProvider>
       </body>
     </html>
   );
