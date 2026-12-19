@@ -31,7 +31,7 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    pnpm install
    ```
 
-2. Set up a local Convex backend. Choose **Start without an account** when asked. This writes the deployment to `packages/backend/.env.local` and pushes the schema:
+2. Set up a local Convex backend. Choose **Start without an account** when asked. This writes the deployment to `packages/backend/.env.local`, pushes the schema and adds the [sample data](#sample-data):
 
    ```bash
    pnpm --filter @repo/backend run setup
@@ -60,6 +60,19 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    ```bash
    pnpm --filter @repo/backend exec convex dashboard
    ```
+
+## Sample data
+
+The landing page shows eight sample garage sales with all their items, taken from the design. They're defined in `packages/backend/convex/model/sampleSales.ts`.
+
+- **Stays current:** once a day, at midnight in Bali, a scheduled job starts sample sales that have ended again: the countdown restarts and the items go back to how they're defined. Other garage sales aren't touched.
+- **Refresh by hand:** to reset all sample sales and restart their countdowns, run this while `pnpm dev` is running. It updates the existing sales and items instead of adding copies, so you can run it any number of times:
+
+  ```bash
+  pnpm --filter @repo/backend run sample-data
+  ```
+
+- **Hosted deployments:** the sample data isn't added automatically. To add or reset it, run the internal function `sampleData:refresh` from the deployment's Convex dashboard (**Functions**).
 
 ## Scripts
 

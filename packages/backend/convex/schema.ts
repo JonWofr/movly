@@ -1,3 +1,8 @@
-import { defineSchema } from 'convex/server';
+import { defineSchema, defineTable } from 'convex/server';
 
-export default defineSchema({});
+import { garageSaleFields, itemFields } from './model/garageSales';
+
+export default defineSchema({
+  garageSales: defineTable(garageSaleFields).index('by_sampleKey', ['sampleKey']),
+  items: defineTable(itemFields).index('by_garageSale', ['garageSaleId']),
+});
