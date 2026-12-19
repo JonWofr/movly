@@ -1,12 +1,4 @@
-import type {
-  Category,
-  Condition,
-  ItemStatus,
-  ItemType,
-  MoveType,
-  PlaceType,
-  Transport,
-} from './garageSales';
+import type { Doc } from '../_generated/dataModel';
 
 /**
  * The garage sales shown on the landing page design (Main-v5), with all their
@@ -18,30 +10,29 @@ import type {
  * `moveOutDaysAfterEnd` calendar days after that.
  */
 
-export type SampleItem = {
-  name: string;
-  price: number;
-  category: Category;
-  condition: Condition;
-  transport: Transport;
-  itemType: ItemType;
-  status: ItemStatus;
-};
+type Item = Doc<'items'>;
 
-export type SampleSale = {
+export type SampleItem = Omit<Item, '_id' | '_creationTime' | 'garageSaleId'>;
+
+export type SampleSale = Omit<
+  Doc<'garageSales'>,
+  '_id' | '_creationTime' | 'endsAt' | 'moveOutDate' | 'sampleKey'
+> & {
   sampleKey: string;
-  title: string;
-  area: string;
-  placeType: PlaceType;
-  placeSize: string;
-  moveType: MoveType;
-  wholeSalePrice: number;
   endsInHours: number;
   moveOutDaysAfterEnd: number;
   items: SampleItem[];
 };
 
-type Row = [string, number, Category, Condition, Transport, ItemType, ItemStatus?];
+type Row = [
+  Item['name'],
+  Item['price'],
+  Item['category'],
+  Item['condition'],
+  Item['transport'],
+  Item['itemType'],
+  Item['status']?,
+];
 
 function items(rows: Row[]): SampleItem[] {
   return rows.map(([name, price, category, condition, transport, itemType, status]) => ({

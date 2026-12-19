@@ -1,4 +1,6 @@
-import { v, type Infer } from 'convex/values';
+import { v } from 'convex/values';
+
+import type { Doc } from '../_generated/dataModel';
 
 /**
  * The values each field of a garage sale or item can take. The lists are
@@ -93,15 +95,7 @@ export const itemFields = {
   status: itemStatus,
 };
 
-export type PlaceType = Infer<typeof placeType>;
-export type MoveType = Infer<typeof moveType>;
-export type Category = Infer<typeof category>;
-export type Condition = Infer<typeof condition>;
-export type Transport = Infer<typeof transport>;
-export type ItemType = Infer<typeof itemType>;
-export type ItemStatus = Infer<typeof itemStatus>;
-
-type ItemLike = { price: number; status: ItemStatus };
+type ItemLike = Pick<Doc<'items'>, 'price' | 'status'>;
 
 /** Number of items in a sale, including sold ones. */
 export function itemCount(items: readonly ItemLike[]): number {
