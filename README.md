@@ -65,7 +65,7 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
 
 The landing page shows eight sample garage sales with all their items, taken from the design. They're defined in `packages/backend/convex/model/sampleSales.ts`.
 
-- **Stays current:** every five minutes, a scheduled job starts sample sales that have ended again: the countdown restarts and the items go back to how they're defined. Other garage sales aren't touched.
+- **Stays current:** once a day, at midnight in Bali, a scheduled job starts sample sales that have ended again: the countdown restarts and the items go back to how they're defined. Other garage sales aren't touched.
 - **Refresh by hand:** to reset all sample sales and restart their countdowns, run this while `pnpm dev` is running. It updates the existing sales and items instead of adding copies, so you can run it any number of times:
 
   ```bash
