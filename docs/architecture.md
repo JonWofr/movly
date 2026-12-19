@@ -31,16 +31,6 @@ When in doubt, ask: _"Would the mobile app need this too?"_ If yes, put it in a 
 - Token values live in **one dedicated file of plain CSS variables** (hex colours, rem/px sizes; no web-only functions such as `color-mix()` or `calc()`), separate from component and global styles. The web app's styles import it.
 - How the mobile app consumes these tokens (for example via NativeWind, or a TypeScript file generated from the CSS) is decided when the mobile app is started.
 
-## Data model
-
-The schema is in `packages/backend/convex/schema.ts`; the fields, their allowed values and the helpers below are in `packages/backend/convex/model/`. Types come from Convex's generated `Doc<'table'>`; the value lists are exported so apps can build filters and labels from them.
-
-Conventions that aren't obvious from the code:
-
-- **Calculated, not stored:** item count, items sold, savings and time left are derived when needed, so they can't get out of date.
-- **Savings** compare the whole-sale price with the _available_ items bought one by one; reserved and sold items don't count.
-- **Prices** are whole Rupiah. **Move-out dates** are calendar dates in Bali (`YYYY-MM-DD`), separate from when the sale ends.
-
 ## Workspace map
 
 | Workspace                    | Purpose                                                         |
