@@ -1,3 +1,4 @@
+import { ArrowRight, Check } from 'lucide-react';
 import Link from 'next/link';
 
 const reassurances = [
@@ -28,18 +29,7 @@ export function Hero() {
             className="inline-flex items-center gap-2.5 rounded-xl bg-primary px-6 py-3 text-lg font-semibold text-primary-foreground no-underline hover:text-primary-foreground hover:no-underline hover:opacity-90"
           >
             Start a garage sale
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="size-5"
-            >
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
+            <ArrowRight aria-hidden="true" className="size-5" />
           </Link>
           <a
             href="#search"
@@ -51,18 +41,10 @@ export function Hero() {
         <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2.5 text-base text-muted-foreground">
           {reassurances.map((text) => (
             <li key={text} className="flex items-center gap-2">
-              <svg
+              <Check
                 aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
                 className="size-5 shrink-0 text-calm-foreground"
-              >
-                <path d="M5 12l5 5 9-10" />
-              </svg>
+              />
               {text}
             </li>
           ))}
