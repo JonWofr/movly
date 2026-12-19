@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "convex dev",
-    "setup": "convex dev --until-success",
+    "setup": "convex dev --until-success --run sampleData:refresh",
+    "sample-data": "convex run sampleData:refresh",
     "lint": "eslint . --max-warnings 0",
     "check-types": "tsc --noEmit"
   },

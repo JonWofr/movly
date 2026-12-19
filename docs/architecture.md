@@ -31,6 +31,48 @@ When in doubt, ask: _"Would the mobile app need this too?"_ If yes, put it in a 
 - Token values live in **one dedicated file of plain CSS variables** (hex colours, rem/px sizes; no web-only functions such as `color-mix()` or `calc()`), separate from component and global styles. The web app's styles import it.
 - How the mobile app consumes these tokens (for example via NativeWind, or a TypeScript file generated from the CSS) is decided when the mobile app is started.
 
+## Data model
+
+The Convex schema is in `packages/backend/convex/schema.ts`. The allowed values of each field, and helpers for the values that are calculated, are in `packages/backend/convex/model/garageSales.ts`, so apps can build filters and labels from the same lists.
+
+### Garage sale (`garageSales`)
+
+| Field            | Type                                                                     | Notes                                                     |
+| ---------------- | ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `title`          | string                                                                   |                                                           |
+| `area`           | string                                                                   | Short area name, e.g. "Jimbaran"                          |
+| `endsAt`         | timestamp (ms)                                                           | When the sale ends                                        |
+| `wholeSalePrice` | number                                                                   | Price for all _available_ items together, in whole Rupiah |
+| `placeType`      | `homestay` \| `guesthouse` \| `villa` \| `apartment` \| `house` \| `kos` |                                                           |
+| `placeSize`      | string                                                                   | e.g. "Studio", "1 bedroom", "3 bedrooms", "1 room"        |
+| `moveType`       | `leaving_bali` \| `moving_within_bali`                                   |                                                           |
+| `moveOutDate`    | string `YYYY-MM-DD`                                                      | Calendar date in Bali; separate from `endsAt`             |
+| `sampleKey`      | string, optional                                                         | Only on sample sales, see the README                      |
+
+### Item (`items`)
+
+Every item belongs to one garage sale.
+
+| Field          | Type                                                                                                                   | Notes                                            |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `garageSaleId` | ID of a garage sale                                                                                                    |                                                  |
+| `name`         | string                                                                                                                 |                                                  |
+| `price`        | number                                                                                                                 | Whole Rupiah                                     |
+| `category`     | `furniture` \| `electronics` \| `home_appliances` \| `kitchen` \| `household` \| `sports` \| `other`                   | The landing page's category list                 |
+| `condition`    | `new` \| `like_new` \| `good` \| `fair`                                                                                |                                                  |
+| `transport`    | `scooter` \| `car` \| `pickup_truck`                                                                                   | The smallest vehicle the item fits on            |
+| `itemType`     | `desk` \| `chair` \| `monitor` \| `sofa` \| `table` \| `bed` \| `shelf` \| `lamp` \| `plant` \| `fan` \| `fridge` \| … | Picks the placeholder picture until photos exist |
+| `status`       | `available` \| `reserved` \| `sold`                                                                                    |                                                  |
+
+### Calculated, not stored
+
+These are derived from the fields above whenever they're needed, so they can't get out of date:
+
+- **Item count:** all items of a sale, including sold ones.
+- **Items sold:** items with status `sold`.
+- **Savings:** how much less the whole-sale price is than the available items bought one by one, in whole percent (`savingsPercent`). Reserved and sold items don't count.
+- **Time left:** `endsAt` minus now (`timeLeft`).
+
 ## Workspace map
 
 | Workspace                    | Purpose                                                         |
