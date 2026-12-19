@@ -18,6 +18,9 @@ Work is tracked as GitHub issues in [Project #10 "Movly"](https://github.com/use
 
 - Plan top-down: an **epic** first, then any **cross-cutting setup tasks**, then **stories**.
 - Stories are **end-to-end feature slices**: backend, UI and tests for one user-visible feature in one story. Don't split features into backend-first and frontend-later tickets.
+- When several stories of an epic show or use the same entity (e.g. garage sales, items), plan an **enabler task** before them. It creates the entity with every field those stories need, plus realistic sample data. The stories are blocked by it and use the data without changing the database.
+- Queries, indexes and UI stay in the stories, so they remain end-to-end slices.
+- Fields that need a product decision first belong to the epic that decides them.
 
 ### Issue types and labels
 
