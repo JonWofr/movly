@@ -1,10 +1,9 @@
-import { Button } from '@repo/ui/components/button';
+import { Hero } from '@/components/Hero';
 
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center justify-center gap-3">
-      <Button>Default</Button>
-      <Button variant="outline">Outline</Button>
+    <main className="flex-1">
+      <Hero />
     </main>
   );
 }

@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto flex w-full max-w-[1240px] flex-wrap justify-between gap-4 px-6 pb-10 pt-12 text-sm text-muted-foreground">
+    <footer className="mx-auto flex w-full max-w-7xl flex-wrap justify-between gap-4 px-6 pb-10 pt-12 text-sm text-muted-foreground">
       <span>
         Movly · Second-hand goods only. Movly doesn&apos;t handle payments or
         delivery.
