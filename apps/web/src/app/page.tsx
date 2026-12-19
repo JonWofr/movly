@@ -1,10 +1,11 @@
-import { Button } from '@repo/ui/components/button';
+import { DeparturesBoard } from '@/components/DeparturesBoard';
 
 export default function Home() {
   return (
-    <main className="flex flex-1 items-center justify-center gap-3">
-      <Button>Default</Button>
-      <Button variant="outline">Outline</Button>
+    <main className="flex-1">
+      <section className="mx-auto flex w-full max-w-[1240px] flex-wrap items-stretch gap-10 px-6 pb-10 pt-14">
+        <DeparturesBoard className="flex-[1_1_440px]" />
+      </section>
     </main>
   );
 }
