@@ -39,23 +39,15 @@ async function upsertSampleSale(ctx: MutationCtx, sale: SampleSale, now: number)
   const garageSaleId = existing?._id ?? (await ctx.db.insert('garageSales', values));
   if (existing) await ctx.db.replace('garageSales', existing._id, values);
 
-  // Match items by name so their IDs stay the same across refreshes.
   const existingItems = await ctx.db
     .query('items')
     .withIndex('by_garageSale', (q) => q.eq('garageSaleId', garageSaleId))
     .collect();
-  const byName = new Map(existingItems.map((doc) => [doc.name, doc]));
-  for (const item of items) {
-    const doc = byName.get(item.name);
-    if (doc) {
-      await ctx.db.replace('items', doc._id, { ...item, garageSaleId });
-      byName.delete(item.name);
-    } else {
-      await ctx.db.insert('items', { ...item, garageSaleId });
-    }
-  }
-  for (const doc of byName.values()) {
+  for (const doc of existingItems) {
     await ctx.db.delete('items', doc._id);
+  }
+  for (const item of items) {
+    await ctx.db.insert('items', { ...item, garageSaleId });
   }
 }
 
