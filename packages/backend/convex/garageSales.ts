@@ -1,6 +1,7 @@
 import { v } from 'convex/values';
 
 import { query } from './_generated/server';
+import { itemCount } from './model/garageSales';
 
 const MAX_LIMIT = 20;
 
@@ -32,7 +33,7 @@ export const endingSoonest = query({
           area: sale.area,
           endsAt: sale.endsAt,
           wholeSalePrice: sale.wholeSalePrice,
-          itemCount: items.length,
+          itemCount: itemCount(items),
         };
       }),
     );
