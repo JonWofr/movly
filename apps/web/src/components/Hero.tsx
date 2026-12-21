@@ -1,6 +1,8 @@
 import { ArrowRight, Check } from 'lucide-react';
 import Link from 'next/link';
 
+import { DeparturesBoard } from '@/components/DeparturesBoard';
+
 const reassurances = [
   'Move-out date on every sale',
   'Meet, check and pay in person',
@@ -50,6 +52,7 @@ export function Hero() {
           ))}
         </ul>
       </div>
+      <DeparturesBoard className="min-w-0 flex-1 basis-md" />
     </section>
   );
 }

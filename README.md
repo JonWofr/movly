@@ -15,6 +15,7 @@ Movly (working title) is a marketplace for people moving out of or within Bali. 
 | `apps/web`                   | Next.js web app                    |
 | `packages/backend`           | Convex backend, shared by all apps |
 | `packages/ui`                | Web UI components and styles       |
+| `packages/domain`            | Domain logic shared by all apps    |
 | `packages/eslint-config`     | Shared ESLint configuration        |
 | `packages/typescript-config` | Shared `tsconfig` bases            |
 

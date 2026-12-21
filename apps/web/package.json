@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@repo/backend": "workspace:*",
+    "@repo/domain": "workspace:*",
     "@repo/ui": "workspace:*",
     "convex": "^1.51.0",
     "lucide-react": "^1.94.0",

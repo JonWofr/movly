@@ -35,6 +35,14 @@
   /* Brand orange on dark surfaces (not --accent, which is a hover background) */
   --highlight: #ff8a4c;
 
+  /* Dark surfaces, such as the departures board */
+  --inverse: #15181d;
+  --inverse-foreground: #f4f5f3;
+  --inverse-muted-foreground: #a9afb8;
+  --inverse-border: #2e333b;
+  /* Deadline states on dark surfaces (urgent uses --highlight) */
+  --soon-highlight: #fcd34d;
+
   /* Item tile tints */
   --category-furniture: #efe7dc;
   --category-electronics: #e2e8f0;
