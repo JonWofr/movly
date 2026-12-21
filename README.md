@@ -91,12 +91,12 @@ To run a script in one workspace only, use a filter, e.g. `pnpm --filter web dev
 
 Vercel builds every pull request, `develop` and `main`, and deploys the web app and the Convex backend together.
 
-| Where          | Vercel environment | Convex deployment                                         |
-| -------------- | ------------------ | --------------------------------------------------------- |
-| `main`         | Production         | Production                                                |
-| `develop`      | Preview            | Development (hosted)                                      |
+| Where          | Vercel environment | Convex deployment                                                     |
+| -------------- | ------------------ | --------------------------------------------------------------------- |
+| `main`         | Production         | Production                                                            |
+| `develop`      | Preview            | Development (hosted)                                                  |
 | Feature branch | Preview            | Preview deployment per branch; temporary, starts with the sample data |
-| Your machine   | none               | Local, see [Setup](#setup)                                |
+| Your machine   | none               | Local, see [Setup](#setup)                                            |
 
 ### Build command
 
