@@ -71,7 +71,7 @@ The sample data has 14 garage sales with all their items, defined in `packages/b
   pnpm --filter @repo/backend run sample-data
   ```
 
-- **Hosted deployments:** the sample data isn't added automatically. To add or reset it, run the internal function `sampleData:refresh` from the deployment's Convex dashboard (**Functions**).
+- **Hosted deployments:** a preview deployment gets the sample data when it's created (see [Build command](#build-command)). The development and production deployments don't get it automatically. To add or reset it there, or on an older preview, run the internal function `sampleData:refresh` from the deployment's Convex dashboard (**Functions**).
 
 ## Scripts
 
@@ -95,7 +95,7 @@ Vercel builds every pull request, `develop` and `main`, and deploys the web app 
 | -------------- | ------------------ | --------------------------------------------------------- |
 | `main`         | Production         | Production                                                |
 | `develop`      | Preview            | Development (hosted)                                      |
-| Feature branch | Preview            | Preview deployment per branch; temporary and starts empty |
+| Feature branch | Preview            | Preview deployment per branch; temporary, starts with the sample data |
 | Your machine   | none               | Local, see [Setup](#setup)                                |
 
 ### Build command
@@ -103,13 +103,14 @@ Vercel builds every pull request, `develop` and `main`, and deploys the web app 
 The build command is set in the Vercel dashboard (**Project Settings → Build & Development Settings**), not in the repository. The project's root directory is `apps/web`. If you change the command there, update it here too:
 
 ```bash
-pnpm -w exec turbo run lint check-types && pnpm --filter @repo/backend exec convex deploy --cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL --cmd 'pnpm -w run build --filter=web'
+pnpm -w exec turbo run lint check-types && pnpm --filter @repo/backend exec convex deploy --cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL --preview-run sampleData:refresh --cmd 'pnpm -w run build --filter=web'
 ```
 
 1. Lint and type-check run in all workspaces.
 2. `convex deploy` builds the web app with the URL of the target Convex deployment.
 3. If the build succeeds, it pushes the schema and functions to that deployment.
-4. Vercel publishes the web app.
+4. On a branch's first build, when its preview deployment is new, it adds the [sample data](#sample-data).
+5. Vercel publishes the web app.
 
 If a step fails, the following steps don't run and the `Vercel` check fails. The check is required for merging into `develop` and `main`.
 
