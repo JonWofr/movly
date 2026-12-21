@@ -31,7 +31,7 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    pnpm install
    ```
 
-2. Set up a local Convex backend. Choose **Start without an account** when asked. This writes the deployment to `packages/backend/.env.local` and pushes the schema:
+2. Set up a local Convex backend. Choose **Start without an account** when asked. This writes the deployment to `packages/backend/.env.local`, pushes the schema and adds the [sample data](#sample-data):
 
    ```bash
    pnpm --filter @repo/backend run setup
@@ -61,6 +61,18 @@ Prerequisites: Node.js 24 (see `.nvmrc`) and pnpm 11 (via [Corepack](https://nod
    pnpm --filter @repo/backend exec convex dashboard
    ```
 
+## Sample data
+
+The sample data has 14 garage sales with all their items, defined in `packages/backend/convex/model/sampleSales.ts`. The first eight are the ones on the landing page design; the others end later, so there are upcoming sales for about two weeks after seeding.
+
+- **Reseed by hand:** once the sample sales have ended, or to reset them, run this while `pnpm dev` is running. It restarts all countdowns from now, updates the existing sales instead of adding copies and replaces their items, so you can run it any number of times:
+
+  ```bash
+  pnpm --filter @repo/backend run sample-data
+  ```
+
+- **Hosted deployments:** a preview deployment gets the sample data when it's created (see [Build command](#build-command)). The development and production deployments don't get it automatically. To add or reset it there, or on an older preview, run the internal function `sampleData:refresh` from the deployment's Convex dashboard (**Functions**).
+
 ## Scripts
 
 Run from the repository root; Turborepo runs them in every workspace that defines them.
@@ -79,25 +91,26 @@ To run a script in one workspace only, use a filter, e.g. `pnpm --filter web dev
 
 Vercel builds every pull request, `develop` and `main`, and deploys the web app and the Convex backend together.
 
-| Where          | Vercel environment | Convex deployment                                         |
-| -------------- | ------------------ | --------------------------------------------------------- |
-| `main`         | Production         | Production                                                |
-| `develop`      | Preview            | Development (hosted)                                      |
-| Feature branch | Preview            | Preview deployment per branch; temporary and starts empty |
-| Your machine   | none               | Local, see [Setup](#setup)                                |
+| Where          | Vercel environment | Convex deployment                                                     |
+| -------------- | ------------------ | --------------------------------------------------------------------- |
+| `main`         | Production         | Production                                                            |
+| `develop`      | Preview            | Development (hosted)                                                  |
+| Feature branch | Preview            | Preview deployment per branch; temporary, starts with the sample data |
+| Your machine   | none               | Local, see [Setup](#setup)                                            |
 
 ### Build command
 
 The build command is set in the Vercel dashboard (**Project Settings → Build & Development Settings**), not in the repository. The project's root directory is `apps/web`. If you change the command there, update it here too:
 
 ```bash
-pnpm -w exec turbo run lint check-types && pnpm --filter @repo/backend exec convex deploy --cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL --cmd 'pnpm -w run build --filter=web'
+pnpm -w exec turbo run lint check-types && pnpm --filter @repo/backend exec convex deploy --cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL --preview-run sampleData:refresh --cmd 'pnpm -w run build --filter=web'
 ```
 
 1. Lint and type-check run in all workspaces.
 2. `convex deploy` builds the web app with the URL of the target Convex deployment.
 3. If the build succeeds, it pushes the schema and functions to that deployment.
-4. Vercel publishes the web app.
+4. On a branch's first build, when its preview deployment is new, it adds the [sample data](#sample-data).
+5. Vercel publishes the web app.
 
 If a step fails, the following steps don't run and the `Vercel` check fails. The check is required for merging into `develop` and `main`.
 

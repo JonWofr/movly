@@ -1,0 +1,57 @@
+import { internalMutation, type MutationCtx } from './_generated/server';
+import { sampleSales, type SampleSale } from './model/sampleSales';
+
+const HOUR = 60 * 60 * 1000;
+const DAY = 24 * HOUR;
+/** Bali uses WITA (UTC+8) all year. */
+const BALI_UTC_OFFSET = 8 * HOUR;
+
+/**
+ * Creates or resets all sample garage sales and their items, starting their
+ * countdowns from now. Run it again once the sample sales have ended. Safe to
+ * run any number of times:
+ * `pnpm --filter @repo/backend run sample-data`.
+ */
+export const refresh = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const now = Date.now();
+    for (const sale of sampleSales) {
+      await upsertSampleSale(ctx, sale, now);
+    }
+  },
+});
+
+async function upsertSampleSale(ctx: MutationCtx, sale: SampleSale, now: number) {
+  const { sampleKey, endsInHours, moveOutDaysAfterEnd, items, ...fields } = sale;
+  const endsAt = now + endsInHours * HOUR;
+  const values = {
+    ...fields,
+    sampleKey,
+    endsAt,
+    moveOutDate: baliDate(endsAt + moveOutDaysAfterEnd * DAY),
+  };
+
+  const existing = await ctx.db
+    .query('garageSales')
+    .withIndex('by_sampleKey', (q) => q.eq('sampleKey', sampleKey))
+    .unique();
+  const garageSaleId = existing?._id ?? (await ctx.db.insert('garageSales', values));
+  if (existing) await ctx.db.replace('garageSales', existing._id, values);
+
+  const existingItems = await ctx.db
+    .query('items')
+    .withIndex('by_garageSale', (q) => q.eq('garageSaleId', garageSaleId))
+    .collect();
+  for (const doc of existingItems) {
+    await ctx.db.delete('items', doc._id);
+  }
+  for (const item of items) {
+    await ctx.db.insert('items', { ...item, garageSaleId });
+  }
+}
+
+/** The calendar date in Bali at the given time, as YYYY-MM-DD. */
+function baliDate(timestamp: number): string {
+  return new Date(timestamp + BALI_UTC_OFFSET).toISOString().slice(0, 10);
+}
