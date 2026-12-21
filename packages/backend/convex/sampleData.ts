@@ -8,7 +8,8 @@ const BALI_UTC_OFFSET = 8 * HOUR;
 
 /**
  * Creates or resets all sample garage sales and their items, starting their
- * countdowns from now. Safe to run any number of times:
+ * countdowns from now. Run it again once the sample sales have ended. Safe to
+ * run any number of times:
  * `pnpm --filter @repo/backend run sample-data`.
  */
 export const refresh = internalMutation({
@@ -17,25 +18,6 @@ export const refresh = internalMutation({
     const now = Date.now();
     for (const sale of sampleSales) {
       await upsertSampleSale(ctx, sale, now);
-    }
-  },
-});
-
-/** Starts ended sample sales again. Runs on a schedule, see `crons.ts`. */
-export const restartEnded = internalMutation({
-  args: {},
-  handler: async (ctx) => {
-    const now = Date.now();
-    // Documents without a sampleKey sort before every string, so this only
-    // returns sample sales.
-    const existing = await ctx.db
-      .query('garageSales')
-      .withIndex('by_sampleKey', (q) => q.gte('sampleKey', ''))
-      .collect();
-    for (const doc of existing) {
-      if (doc.endsAt > now) continue;
-      const sale = sampleSales.find((s) => s.sampleKey === doc.sampleKey);
-      if (sale) await upsertSampleSale(ctx, sale, now);
     }
   },
 });

@@ -1,13 +1,15 @@
 import type { Doc } from '../_generated/dataModel';
 
 /**
- * The garage sales shown on the landing page design (Main-v5), with all their
- * items. Item counts, sold counts and savings match the design; the Jimbaran
- * items come from the garage sale design (GarageSale-v5).
+ * The first eight sales are the ones on the landing page design (Main-v5),
+ * with all their items. Item counts, sold counts and savings match the design;
+ * the Jimbaran items come from the garage sale design (GarageSale-v5). The
+ * sales after them aren't in the design; they end later, so there are upcoming
+ * sales for about two weeks after seeding.
  *
- * Times are relative so that the data never goes stale: a sale ends
- * `endsInHours` after it's (re)started, and the seller moves out
- * `moveOutDaysAfterEnd` calendar days after that.
+ * Times are relative to seeding: a sale ends `endsInHours` after the sample
+ * data is (re)seeded, and the seller moves out `moveOutDaysAfterEnd` calendar
+ * days after that.
  */
 
 type Item = Doc<'items'>;
@@ -303,6 +305,139 @@ export const sampleSales: SampleSale[] = [
       ['Mini fridge, 90 L', 1_400_000, 'home_appliances', 'good', 'car', 'fridge'],
       ['Double mattress', 1_000_000, 'furniture', 'good', 'pickup_truck', 'bed', 'sold'],
       ['Yoga mat + blocks', 200_000, 'sports', 'good', 'scooter', 'yoga_mat', 'sold'],
+    ]),
+  },
+  // Not in the design: later sales so the sample data lasts about two weeks.
+  {
+    sampleKey: 'canggu-guesthouse',
+    title: 'Guesthouse room in Canggu',
+    area: 'Canggu',
+    placeType: 'guesthouse',
+    placeSize: '1 room',
+    moveType: 'leaving_bali',
+    wholeSalePrice: 2_900_000,
+    endsInHours: 230,
+    moveOutDaysAfterEnd: 2,
+    items: items([
+      ["7'0 funboard", 2_200_000, 'sports', 'good', 'scooter', 'surfboard'],
+      ['Single bed + mattress', 850_000, 'furniture', 'good', 'pickup_truck', 'bed'],
+      ['Standing fan', 200_000, 'home_appliances', 'good', 'scooter', 'fan'],
+      ['Clothes rack', 150_000, 'furniture', 'good', 'car', 'shelf'],
+      ['Kettle + mugs', 100_000, 'kitchen', 'good', 'scooter', 'cookware'],
+      ['Yoga mat', 100_000, 'sports', 'like_new', 'scooter', 'yoga_mat', 'sold'],
+    ]),
+  },
+  {
+    sampleKey: 'berawa-villa',
+    title: 'Berawa villa, two years of living',
+    area: 'Berawa',
+    placeType: 'villa',
+    placeSize: '2 bedrooms',
+    moveType: 'leaving_bali',
+    wholeSalePrice: 8_500_000,
+    endsInHours: 262,
+    moveOutDaysAfterEnd: 3,
+    items: items([
+      ['Teak daybed', 3_500_000, 'furniture', 'good', 'pickup_truck', 'sofa'],
+      ['Outdoor dining set', 2_800_000, 'furniture', 'good', 'pickup_truck', 'table'],
+      ['2-door fridge', 2_400_000, 'home_appliances', 'good', 'pickup_truck', 'fridge'],
+      ['43" smart TV', 1_700_000, 'electronics', 'good', 'car', 'tv'],
+      ['Cookware set', 400_000, 'kitchen', 'good', 'scooter', 'cookware'],
+      ['Floor lamp', 300_000, 'household', 'good', 'car', 'lamp'],
+      ['Potted palms ×2', 350_000, 'household', 'good', 'pickup_truck', 'plant'],
+      [
+        'Front-load washer, 8 kg',
+        2_600_000,
+        'home_appliances',
+        'good',
+        'pickup_truck',
+        'washer',
+        'reserved',
+      ],
+      ['Queen bed + mattress', 3_000_000, 'furniture', 'good', 'pickup_truck', 'bed', 'sold'],
+      ['Wi-Fi router', 250_000, 'electronics', 'good', 'scooter', 'router', 'sold'],
+    ]),
+  },
+  {
+    sampleKey: 'renon-house',
+    title: 'Renon house, moving to Ubud',
+    area: 'Renon',
+    placeType: 'house',
+    placeSize: '3 bedrooms',
+    moveType: 'moving_within_bali',
+    wholeSalePrice: 6_200_000,
+    endsInHours: 290,
+    moveOutDaysAfterEnd: 2,
+    items: items([
+      ['Sofa bed', 2_000_000, 'furniture', 'good', 'pickup_truck', 'sofa'],
+      ['Dining table + 4 chairs', 1_800_000, 'furniture', 'good', 'pickup_truck', 'table'],
+      ['Bunk bed', 1_600_000, 'furniture', 'good', 'pickup_truck', 'bed'],
+      ['Chest freezer', 1_200_000, 'home_appliances', 'fair', 'pickup_truck', 'fridge'],
+      ['Rice cooker', 200_000, 'kitchen', 'good', 'scooter', 'cookware'],
+      ['Desk fans ×2', 200_000, 'home_appliances', 'good', 'scooter', 'fan'],
+      ['Bicycle', 700_000, 'sports', 'fair', 'car', 'other'],
+      ['Bookshelf', 500_000, 'furniture', 'good', 'car', 'shelf', 'sold'],
+    ]),
+  },
+  {
+    sampleKey: 'pererenan-studio',
+    title: 'Pererenan studio, full work setup',
+    area: 'Pererenan',
+    placeType: 'apartment',
+    placeSize: 'Studio',
+    moveType: 'leaving_bali',
+    wholeSalePrice: 5_700_000,
+    endsInHours: 318,
+    moveOutDaysAfterEnd: 3,
+    items: items([
+      ['Electric standing desk', 2_800_000, 'furniture', 'like_new', 'car', 'desk'],
+      ['Ergonomic office chair', 1_500_000, 'furniture', 'like_new', 'car', 'chair'],
+      ['27" monitor', 2_000_000, 'electronics', 'like_new', 'scooter', 'monitor'],
+      ['Laptop stand + keyboard', 400_000, 'electronics', 'like_new', 'scooter', 'other'],
+      ['Blender', 250_000, 'kitchen', 'good', 'scooter', 'blender'],
+      ['Desk lamp', 150_000, 'household', 'like_new', 'scooter', 'lamp'],
+      ['Mini fridge', 900_000, 'home_appliances', 'good', 'car', 'fridge', 'sold'],
+    ]),
+  },
+  {
+    sampleKey: 'kerobokan-house',
+    title: 'Kerobokan family house',
+    area: 'Kerobokan',
+    placeType: 'house',
+    placeSize: '4 bedrooms',
+    moveType: 'leaving_bali',
+    wholeSalePrice: 14_000_000,
+    endsInHours: 350,
+    moveOutDaysAfterEnd: 4,
+    items: items([
+      ['Corner sofa', 4_500_000, 'furniture', 'good', 'pickup_truck', 'sofa'],
+      ['Teak dining table + 6 chairs', 4_800_000, 'furniture', 'good', 'pickup_truck', 'table'],
+      ['King bed + mattress', 3_800_000, 'furniture', 'good', 'pickup_truck', 'bed'],
+      ['Side-by-side fridge', 4_200_000, 'home_appliances', 'good', 'pickup_truck', 'fridge'],
+      ['Pedestal fans ×3', 300_000, 'home_appliances', 'good', 'car', 'fan'],
+      ['Cookware + dinner set', 600_000, 'kitchen', 'good', 'car', 'cookware'],
+      ['Monstera plants ×3', 600_000, 'household', 'good', 'car', 'plant'],
+      ['55" smart TV', 3_000_000, 'electronics', 'good', 'car', 'tv', 'reserved'],
+      ['Washer + dryer', 3_500_000, 'home_appliances', 'good', 'pickup_truck', 'washer', 'sold'],
+    ]),
+  },
+  {
+    sampleKey: 'penestanan-guesthouse',
+    title: 'Penestanan guesthouse room',
+    area: 'Penestanan',
+    placeType: 'guesthouse',
+    placeSize: '1 room',
+    moveType: 'moving_within_bali',
+    wholeSalePrice: 1_650_000,
+    endsInHours: 380,
+    moveOutDaysAfterEnd: 2,
+    items: items([
+      ['Writing desk', 700_000, 'furniture', 'good', 'car', 'desk'],
+      ['Rattan armchair', 600_000, 'furniture', 'good', 'car', 'chair'],
+      ['Standing fan', 200_000, 'home_appliances', 'good', 'scooter', 'fan'],
+      ['Yoga mats + blocks', 250_000, 'sports', 'good', 'scooter', 'yoga_mat'],
+      ['Plants ×4, with pots', 300_000, 'household', 'good', 'car', 'plant'],
+      ['Electric kettle', 100_000, 'kitchen', 'good', 'scooter', 'cookware', 'sold'],
     ]),
   },
 ];

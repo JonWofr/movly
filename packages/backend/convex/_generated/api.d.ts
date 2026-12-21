@@ -8,7 +8,6 @@
  * @module
  */
 
-import type * as crons from "../crons.js";
 import type * as model_garageSales from "../model/garageSales.js";
 import type * as model_sampleSales from "../model/sampleSales.js";
 import type * as sampleData from "../sampleData.js";
@@ -20,7 +19,6 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  crons: typeof crons;
   "model/garageSales": typeof model_garageSales;
   "model/sampleSales": typeof model_sampleSales;
   sampleData: typeof sampleData;
