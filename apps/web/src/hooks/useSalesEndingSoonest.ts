@@ -27,7 +27,11 @@ export function useSalesEndingSoonest(count: number) {
   const sales = result ?? lastResult;
 
   const current = sales?.filter((sale) => sale.endsAt > now);
-  if (sales && current && current.length < sales.length && since < now) {
+  // Refetch once a sale on screen ends. Only check the result for the current
+  // `since`: while the refetch loads, `sales` is still the old result that
+  // contains the ended sale, and moving `since` again every second would
+  // restart the query before it could finish.
+  if (result && current && current.length < result.length) {
     setSince(now);
   }
 
