@@ -108,6 +108,26 @@ function roundCoordinate(value: number): string {
 export type QueryParams = [name: string, value: string][];
 
 /**
+ * Writes where to search as query parameters. The radius is only written
+ * with a place, so all of Bali has no parameters. Used by every search.
+ */
+export function searchAreaToParams(
+  near: SearchNear | undefined,
+  radiusKm: SearchRadiusKm,
+): QueryParams {
+  if (!near) return [];
+  return [
+    [
+      'near',
+      near.kind === 'place'
+        ? near.placeId
+        : `${roundCoordinate(near.lat)},${roundCoordinate(near.lng)}`,
+    ],
+    ['radius', String(radiusKm)],
+  ];
+}
+
+/**
  * Writes a search as query parameters for a link. Filters left at their
  * default are omitted, so an empty search has no parameters.
  */
@@ -115,15 +135,7 @@ export function garageSaleSearchToParams(
   search: GarageSaleSearch,
 ): QueryParams {
   const params: QueryParams = search.needs.map((need) => ['need', need]);
-  if (search.near) {
-    params.push([
-      'near',
-      search.near.kind === 'place'
-        ? search.near.placeId
-        : `${roundCoordinate(search.near.lat)},${roundCoordinate(search.near.lng)}`,
-    ]);
-    params.push(['radius', String(search.radiusKm)]);
-  }
+  params.push(...searchAreaToParams(search.near, search.radiusKm));
   if (search.placeType) params.push(['placeType', search.placeType]);
   if (search.ends !== defaultSaleEnds) params.push(['ends', search.ends]);
   if (search.budget) params.push(['budget', String(search.budget)]);
