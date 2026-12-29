@@ -7,13 +7,13 @@ import {
   type Urgency,
 } from '@repo/domain/deadline';
 import { formatRupiah } from '@repo/domain/money';
+import type { api } from '@repo/backend/convex/_generated/api';
 import { cn } from '@repo/ui/lib/utils';
+import type { Preloaded } from 'convex/react';
 import { ArrowRight, Clock } from 'lucide-react';
 import Link from 'next/link';
 
-import { useSalesEndingSoonest } from '@/hooks/useSalesEndingSoonest';
-
-const BOARD_SIZE = 5;
+import { useEndingSoonest } from '@/hooks/useEndingSoonest';
 
 const timeColor: Record<Urgency, string> = {
   urgent: 'text-highlight',
@@ -21,8 +21,14 @@ const timeColor: Record<Urgency, string> = {
   calm: 'text-inverse-foreground',
 };
 
-export function DeparturesBoard({ className }: { className?: string }) {
-  const { sales: departures, now } = useSalesEndingSoonest(BOARD_SIZE);
+export function DeparturesBoard({
+  preloaded,
+  className,
+}: {
+  preloaded: Preloaded<typeof api.garageSales.endingSoonest>;
+  className?: string;
+}) {
+  const { rows: departures, now } = useEndingSoonest(preloaded);
 
   return (
     <section
@@ -45,22 +51,7 @@ export function DeparturesBoard({ className }: { className?: string }) {
         </div>
       </div>
 
-      {departures === undefined ? (
-        <ul aria-busy="true" aria-label="Loading departures">
-          {Array.from({ length: BOARD_SIZE }, (_, i) => (
-            <li
-              key={i}
-              className="flex items-center gap-4 border-b border-inverse-border px-1 py-3.5"
-            >
-              <div className="h-7 w-[72px] shrink-0 animate-pulse rounded-md bg-inverse-border sm:w-[92px]" />
-              <div className="flex flex-1 flex-col gap-2">
-                <div className="h-4 w-3/4 animate-pulse rounded bg-inverse-border" />
-                <div className="h-3 w-1/2 animate-pulse rounded bg-inverse-border" />
-              </div>
-            </li>
-          ))}
-        </ul>
-      ) : departures.length === 0 ? (
+      {departures.length === 0 ? (
         <p className="border-b border-inverse-border px-1 py-8 text-[15px] text-inverse-muted-foreground">
           No garage sales are ending soon. Check back later.
         </p>

@@ -1,84 +1,23 @@
 'use client';
 
 import type { api } from '@repo/backend/convex/_generated/api';
-import type { Doc } from '@repo/backend/convex/_generated/dataModel';
 import {
   describeTimeLeft,
   formatTimeLeftShort,
   urgencyOf,
-  type Urgency,
 } from '@repo/domain/deadline';
 import { formatCalendarDate, moveTypeLabels } from '@repo/domain/garageSale';
 import { placeTypeLabels } from '@repo/domain/placeTypes';
 import { formatRupiah } from '@repo/domain/money';
 import { cn } from '@repo/ui/lib/utils';
 import type { FunctionReturnType } from 'convex/server';
-import {
-  Armchair,
-  Bed,
-  Blender,
-  CookingPot,
-  Dumbbell,
-  Fan,
-  LampDesk,
-  LampFloor,
-  Monitor,
-  Package,
-  PlantPot,
-  Refrigerator,
-  Router,
-  ShelvingUnit,
-  Sofa,
-  Tv,
-  Utensils,
-  WashingMachine,
-  Waves,
-  type LucideIcon,
-} from 'lucide-react';
+
+import { badgeColor, categoryTint, itemIcon } from '@/components/itemPicture';
 
 /** A garage sale as returned by the ending-soonest query. */
 export type GarageSaleSummary = FunctionReturnType<
   typeof api.garageSales.endingSoonest
 >[number];
-
-const badgeColor: Record<Urgency, string> = {
-  urgent: 'bg-urgent text-urgent-foreground',
-  soon: 'bg-soon text-soon-foreground',
-  calm: 'bg-calm text-calm-foreground',
-};
-
-/** Placeholder pictures until items have photos. */
-const itemIcon: Record<Doc<'items'>['itemType'], LucideIcon> = {
-  desk: LampDesk,
-  chair: Armchair,
-  monitor: Monitor,
-  sofa: Sofa,
-  table: Utensils,
-  bed: Bed,
-  shelf: ShelvingUnit,
-  lamp: LampFloor,
-  plant: PlantPot,
-  fan: Fan,
-  fridge: Refrigerator,
-  washer: WashingMachine,
-  tv: Tv,
-  router: Router,
-  blender: Blender,
-  cookware: CookingPot,
-  surfboard: Waves,
-  yoga_mat: Dumbbell,
-  other: Package,
-};
-
-const categoryTint: Record<Doc<'items'>['category'], string> = {
-  furniture: 'bg-category-furniture',
-  electronics: 'bg-category-electronics',
-  home_appliances: 'bg-category-appliances',
-  kitchen: 'bg-category-kitchen',
-  household: 'bg-category-household',
-  sports: 'bg-category-sports',
-  other: 'bg-muted',
-};
 
 /**
  * A garage sale as a card. It isn't a link itself, so it can be used inside
@@ -179,21 +118,6 @@ export function GarageSaleCard({
             </div>
           )}
         </div>
-      </div>
-    </div>
-  );
-}
-
-/** Placeholder with the shape of a card while sales load. */
-export function GarageSaleCardSkeleton() {
-  return (
-    <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-      <div className="h-40 animate-pulse bg-muted" />
-      <div className="flex flex-col gap-3 p-4">
-        <div className="h-3 w-1/3 animate-pulse rounded bg-muted" />
-        <div className="h-5 w-3/4 animate-pulse rounded bg-muted" />
-        <div className="h-4 w-1/2 animate-pulse rounded bg-muted" />
-        <div className="h-10 animate-pulse rounded bg-muted" />
       </div>
     </div>
   );

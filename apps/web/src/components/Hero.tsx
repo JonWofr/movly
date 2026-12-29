@@ -1,3 +1,5 @@
+import type { api } from '@repo/backend/convex/_generated/api';
+import type { Preloaded } from 'convex/react';
 import { ArrowRight, Check } from 'lucide-react';
 import Link from 'next/link';
 
@@ -9,7 +11,11 @@ const reassurances = [
   'Search within any distance',
 ];
 
-export function Hero() {
+export function Hero({
+  departures,
+}: {
+  departures: Preloaded<typeof api.garageSales.endingSoonest>;
+}) {
   return (
     <section className="mx-auto flex w-full max-w-7xl flex-wrap items-stretch gap-10 px-6 pb-10 pt-14">
       <div className="flex min-w-0 flex-1 basis-lg flex-col justify-center gap-6">
@@ -52,7 +58,10 @@ export function Hero() {
           ))}
         </ul>
       </div>
-      <DeparturesBoard className="min-w-0 flex-1 basis-md" />
+      <DeparturesBoard
+        preloaded={departures}
+        className="min-w-0 flex-1 basis-md"
+      />
     </section>
   );
 }

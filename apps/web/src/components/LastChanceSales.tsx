@@ -1,17 +1,18 @@
 'use client';
 
+import type { api } from '@repo/backend/convex/_generated/api';
+import type { Preloaded } from 'convex/react';
 import Link from 'next/link';
 
-import {
-  GarageSaleCard,
-  GarageSaleCardSkeleton,
-} from '@/components/GarageSaleCard';
-import { useSalesEndingSoonest } from '@/hooks/useSalesEndingSoonest';
+import { GarageSaleCard } from '@/components/GarageSaleCard';
+import { useEndingSoonest } from '@/hooks/useEndingSoonest';
 
-const SECTION_SIZE = 8;
-
-export function LastChanceSales() {
-  const { sales, now } = useSalesEndingSoonest(SECTION_SIZE);
+export function LastChanceSales({
+  preloaded,
+}: {
+  preloaded: Preloaded<typeof api.garageSales.endingSoonest>;
+}) {
+  const { rows: sales, now } = useEndingSoonest(preloaded);
 
   return (
     <section
@@ -28,7 +29,7 @@ export function LastChanceSales() {
             Last chance — sales ending soon
           </h2>
           <p className="text-base text-muted-foreground">
-            {sales !== undefined && sales.length > 0 && (
+            {sales.length > 0 && (
               <>
                 {sales.length}{' '}
                 {sales.length === 1 ? 'garage sale' : 'garage sales'} ending
@@ -47,19 +48,7 @@ export function LastChanceSales() {
         </Link>
       </div>
 
-      {sales === undefined ? (
-        <ul
-          aria-busy="true"
-          aria-label="Loading garage sales"
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-        >
-          {Array.from({ length: 4 }, (_, i) => (
-            <li key={i}>
-              <GarageSaleCardSkeleton />
-            </li>
-          ))}
-        </ul>
-      ) : sales.length === 0 ? (
+      {sales.length === 0 ? (
         <p className="rounded-xl border border-dashed border-input bg-card p-10 text-center text-muted-foreground">
           No garage sales are ending soon. Check back later.
         </p>
