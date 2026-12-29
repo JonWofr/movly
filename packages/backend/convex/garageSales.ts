@@ -1,9 +1,15 @@
 import { v } from 'convex/values';
 
 import { query } from './_generated/server';
-import { itemCount } from './model/garageSales';
+import {
+  itemCount,
+  previewItems,
+  savingsPercent,
+  soldCount,
+} from './model/garageSales';
 
 const MAX_LIMIT = 20;
+const PREVIEW_SIZE = 4;
 
 /**
  * Garage sales that haven't ended at `now`, ending soonest first.
@@ -32,8 +38,20 @@ export const endingSoonest = query({
           title: sale.title,
           area: sale.area,
           endsAt: sale.endsAt,
+          placeType: sale.placeType,
+          placeSize: sale.placeSize,
+          moveType: sale.moveType,
+          moveOutDate: sale.moveOutDate,
           wholeSalePrice: sale.wholeSalePrice,
+          savingsPercent: savingsPercent(sale.wholeSalePrice, items),
           itemCount: itemCount(items),
+          soldCount: soldCount(items),
+          previewItems: previewItems(items, PREVIEW_SIZE).map((item) => ({
+            _id: item._id,
+            name: item.name,
+            category: item.category,
+            itemType: item.itemType,
+          })),
         };
       }),
     );

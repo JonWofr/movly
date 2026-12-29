@@ -1,6 +1,5 @@
 'use client';
 
-import { api } from '@repo/backend/convex/_generated/api';
 import {
   describeTimeLeft,
   formatTimeLeft,
@@ -9,12 +8,10 @@ import {
 } from '@repo/domain/deadline';
 import { formatRupiah } from '@repo/domain/money';
 import { cn } from '@repo/ui/lib/utils';
-import { useQuery } from 'convex/react';
 import { ArrowRight, Clock } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
 
-import { useNow } from '@/hooks/useNow';
+import { useSalesEndingSoonest } from '@/hooks/useSalesEndingSoonest';
 
 const BOARD_SIZE = 5;
 
@@ -25,26 +22,7 @@ const timeColor: Record<Urgency, string> = {
 };
 
 export function DeparturesBoard({ className }: { className?: string }) {
-  const now = useNow();
-  // Sent to the backend as "now". Only moves forward when a sale on the board
-  // ends, so the subscription isn't recreated every second.
-  const [since, setSince] = useState(now);
-  const result = useQuery(api.garageSales.endingSoonest, {
-    now: since,
-    // One spare, so the board stays full while it refills after a sale ends.
-    limit: BOARD_SIZE + 1,
-  });
-
-  // Keep showing the previous result while a new one loads.
-  const [lastResult, setLastResult] = useState(result);
-  if (result !== undefined && result !== lastResult) setLastResult(result);
-  const sales = result ?? lastResult;
-
-  const current = sales?.filter((sale) => sale.endsAt > now);
-  if (sales && current && current.length < sales.length && since < now) {
-    setSince(now);
-  }
-  const departures = current?.slice(0, BOARD_SIZE);
+  const { sales: departures, now } = useSalesEndingSoonest(BOARD_SIZE);
 
   return (
     <section
