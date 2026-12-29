@@ -8,7 +8,7 @@ export function SiteFooter() {
         delivery.
       </span>
       <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
-        <Link href="/how-it-works" className="text-muted-foreground underline">
+        <Link href="/#how-it-works" className="text-muted-foreground underline">
           How it works
         </Link>
       </nav>
