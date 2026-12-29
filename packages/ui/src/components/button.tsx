@@ -21,6 +21,7 @@ const buttonVariants = cva(
         sm: 'h-9 px-3',
         lg: 'h-12 px-6 text-base',
         icon: 'size-11',
+        'icon-xs': "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
       },
     },
     defaultVariants: {

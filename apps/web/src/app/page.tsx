@@ -5,6 +5,7 @@ import { FurnishByPlaceType } from '@/components/FurnishByPlaceType';
 import { Hero } from '@/components/Hero';
 import { HowItWorks } from '@/components/HowItWorks';
 import { LastChanceSales } from '@/components/LastChanceSales';
+import { SearchBox } from '@/components/SearchBox';
 import { SingleItems } from '@/components/SingleItems';
 import { preloadEndingSoonest } from '@/lib/endingSoonest';
 
@@ -29,6 +30,7 @@ export default async function Home() {
   return (
     <main className="flex-1">
       <Hero departures={departures} />
+      <SearchBox />
       <LastChanceSales preloaded={lastChanceSales} />
       <FurnishByPlaceType />
       <SingleItems preloaded={singleItems} />
