@@ -31,6 +31,15 @@ When in doubt, ask: _"Would the mobile app need this too?"_ If yes, put it in a 
 - Token values live in **one dedicated file of plain CSS variables** (hex colours, rem/px sizes; no web-only functions such as `color-mix()` or `calc()`), separate from component and global styles. The web app's styles import it.
 - How the mobile app consumes these tokens (for example via NativeWind, or a TypeScript file generated from the CSS) is decided when the mobile app is started.
 
+## Loading data in the web app
+
+Preload Convex queries on the server wherever possible, so a page's first HTML already contains its data and doesn't flash loading placeholders:
+
+- The page (a Server Component) fetches with `preloadQuery` from `convex/nextjs` and passes the result to client components, which read it with `usePreloadedQuery` and stay live from there. See [Convex: Next.js server rendering](https://docs.convex.dev/client/nextjs/app-router/server-rendering).
+- Call `await connection()` from `next/server` first, so the page is rendered per request instead of once at build time.
+- Queries whose arguments change on the client (e.g. a moving "now") can't use `usePreloadedQuery` directly; start from the preloaded result and arguments, as `useEndingSoonest` in `apps/web` does.
+- Use a plain `useQuery` with a loading state only where preloading isn't possible, e.g. data that depends on client-only state.
+
 ## Workspace map
 
 | Workspace                    | Purpose                                                         |
