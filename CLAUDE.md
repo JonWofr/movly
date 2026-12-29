@@ -25,7 +25,8 @@ The shared rules for everyone, humans and agents, are in `CONTRIBUTING.md` (prod
 
 - Use Tailwind's default utility classes. Round the design's sizes (spacing, font sizes, line heights, widths, radii, icon sizes) to the nearest step instead of copying them exactly: no arbitrary values such as `text-[19px]` or `max-w-[1240px]`.
 - The same applies to colours: use the variables in `packages/ui/src/styles/tokens.css`. If the design uses a colour that has no variable, use the variable with the closest value and deviate from the design (e.g. `#4A5058` → `muted-foreground`). No hex values in classes.
-- These roundings don't need a deviation note on the issue.
+- Use Lucide icons (`lucide-react`, the icon library set in `components.json`) instead of copying the design's SVGs. Pick the closest icon, size it with Tailwind's default steps (e.g. `size-4`, `size-5`) and keep Lucide's default stroke width. Brand artwork such as the logo stays an SVG asset.
+- These roundings and icon substitutions don't need a deviation note on the issue.
 
 ### Design screenshots
 
