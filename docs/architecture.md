@@ -38,6 +38,7 @@ When in doubt, ask: _"Would the mobile app need this too?"_ If yes, put it in a 
 | `apps/web`                   | Next.js web app                                                 |
 | `packages/backend`           | Convex backend (schema, queries, mutations), shared by all apps |
 | `packages/ui`                | Web UI components (shadcn/ui) and web styles                    |
+| `packages/domain`            | Domain logic and formatting shared by all apps (no UI)          |
 | `packages/eslint-config`     | Shared ESLint configuration                                     |
 | `packages/typescript-config` | Shared TypeScript configuration                                 |
 | `design/`                    | Exported design screens (not a workspace)                       |

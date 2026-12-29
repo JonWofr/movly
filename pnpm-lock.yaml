@@ -23,6 +23,9 @@ importers:
       '@repo/backend':
         specifier: workspace:*
         version: link:../../packages/backend
+      '@repo/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@repo/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -81,6 +84,21 @@ importers:
       convex:
         specifier: ^1.51.0
         version: 1.51.0(react@19.2.8)
+    devDependencies:
+      '@repo/eslint-config':
+        specifier: workspace:*
+        version: link:../eslint-config
+      '@repo/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      eslint:
+        specifier: 10.9.1
+        version: 10.9.1(jiti@2.7.0)(supports-color@7.2.0)
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+
+  packages/domain:
     devDependencies:
       '@repo/eslint-config':
         specifier: workspace:*

@@ -37,6 +37,11 @@
   --color-calm: var(--calm);
   --color-calm-foreground: var(--calm-foreground);
   --color-highlight: var(--highlight);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted-foreground: var(--inverse-muted-foreground);
+  --color-inverse-border: var(--inverse-border);
+  --color-soon-highlight: var(--soon-highlight);
 
   --color-category-furniture: var(--category-furniture);
   --color-category-electronics: var(--category-electronics);
