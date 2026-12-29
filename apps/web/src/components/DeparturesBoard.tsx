@@ -40,9 +40,9 @@ export function DeparturesBoard({ className }: { className?: string }) {
           <Clock aria-hidden="true" className="size-5 text-highlight" />
           Departures near you
         </h2>
-        <span className="shrink-0 text-[13px] text-inverse-muted-foreground">
+        <p className="shrink-0 text-[13px] text-inverse-muted-foreground">
           Across Bali
-        </span>
+        </p>
       </div>
 
       {departures === undefined ? (
@@ -52,11 +52,11 @@ export function DeparturesBoard({ className }: { className?: string }) {
               key={i}
               className="flex items-center gap-4 border-b border-inverse-border px-1 py-3.5"
             >
-              <span className="h-7 w-[72px] shrink-0 animate-pulse rounded-md bg-inverse-border sm:w-[92px]" />
-              <span className="flex flex-1 flex-col gap-2">
-                <span className="h-4 w-3/4 animate-pulse rounded bg-inverse-border" />
-                <span className="h-3 w-1/2 animate-pulse rounded bg-inverse-border" />
-              </span>
+              <div className="h-7 w-[72px] shrink-0 animate-pulse rounded-md bg-inverse-border sm:w-[92px]" />
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="h-4 w-3/4 animate-pulse rounded bg-inverse-border" />
+                <div className="h-3 w-1/2 animate-pulse rounded bg-inverse-border" />
+              </div>
             </li>
           ))}
         </ul>
@@ -72,7 +72,7 @@ export function DeparturesBoard({ className }: { className?: string }) {
                 href={`/garage-sales/${sale._id}`}
                 className="group grid grid-cols-[72px_minmax(0,1fr)] items-center gap-x-3 gap-y-1 border-b border-inverse-border px-1 py-3.5 text-inverse-foreground no-underline hover:text-inverse-foreground hover:no-underline focus-visible:outline-inverse-foreground sm:flex sm:gap-4"
               >
-                <span
+                <p
                   aria-hidden="true"
                   className={cn(
                     'row-span-2 shrink-0 font-heading text-xl font-semibold tabular-nums tracking-[-0.02em] sm:w-[92px] sm:text-2xl',
@@ -80,27 +80,25 @@ export function DeparturesBoard({ className }: { className?: string }) {
                   )}
                 >
                   {formatTimeLeft(sale.endsAt, now)}
-                </span>
-                <span className="sr-only">
-                  {describeTimeLeft(sale.endsAt, now)}:
-                </span>
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="line-clamp-2 text-[15px] font-semibold group-hover:underline sm:line-clamp-none sm:truncate">
+                </p>
+                <p className="sr-only">{describeTimeLeft(sale.endsAt, now)}:</p>
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <p className="line-clamp-2 text-[15px] font-semibold group-hover:underline sm:line-clamp-none sm:truncate">
                     {sale.title}
-                  </span>
-                  <span className="shrink-0 text-[13px] text-inverse-muted-foreground">
+                  </p>
+                  <p className="shrink-0 text-[13px] text-inverse-muted-foreground">
                     {sale.area} · {sale.itemCount}{' '}
                     {sale.itemCount === 1 ? 'item' : 'items'}
-                  </span>
-                </span>
-                <span className="col-start-2 flex shrink-0 items-baseline gap-1.5 sm:flex-col sm:items-end sm:gap-0 sm:text-right">
-                  <span className="text-xs text-inverse-muted-foreground">
+                  </p>
+                </div>
+                <div className="col-start-2 flex shrink-0 items-baseline gap-1.5 sm:flex-col sm:items-end sm:gap-0 sm:text-right">
+                  <p className="text-xs text-inverse-muted-foreground">
                     Whole sale
-                  </span>
-                  <span className="text-sm font-semibold tabular-nums">
+                  </p>
+                  <p className="text-sm font-semibold tabular-nums">
                     {formatRupiah(sale.wholeSalePrice)}
-                  </span>
-                </span>
+                  </p>
+                </div>
               </Link>
             </li>
           ))}

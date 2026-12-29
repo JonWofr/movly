@@ -38,7 +38,6 @@ import {
   Waves,
   type LucideIcon,
 } from 'lucide-react';
-import Link from 'next/link';
 
 /** A garage sale as returned by the ending-soonest query. */
 export type GarageSaleSummary = FunctionReturnType<
@@ -84,29 +83,37 @@ const categoryTint: Record<Doc<'items'>['category'], string> = {
   other: 'bg-muted',
 };
 
-/** A garage sale as a card that links to its page. */
+/**
+ * A garage sale as a card. It isn't a link itself, so it can be used inside
+ * other interactive elements too. To make the whole card clickable, wrap it
+ * in a link with the `group` class: the card then highlights on hover.
+ */
 export function GarageSaleCard({
   sale,
   now,
+  className,
 }: {
   sale: GarageSaleSummary;
   /** The current time, to show how long the sale has left. */
   now: number;
+  className?: string;
 }) {
   const soldShare = sale.itemCount
     ? Math.round((sale.soldCount / sale.itemCount) * 100)
     : 0;
 
   return (
-    <Link
-      href={`/garage-sales/${sale._id}`}
-      className="group flex w-full flex-col overflow-hidden rounded-xl border border-border bg-card text-foreground no-underline hover:border-input hover:text-foreground hover:no-underline"
+    <div
+      className={cn(
+        'flex flex-col overflow-hidden rounded-xl border border-border bg-card text-foreground group-hover:border-input',
+        className,
+      )}
     >
-      <span className="relative grid h-40 grid-cols-2 gap-1">
+      <div className="relative grid h-40 grid-cols-2 gap-1">
         {sale.previewItems.map((item) => {
           const Icon = itemIcon[item.itemType];
           return (
-            <span
+            <div
               key={item._id}
               aria-hidden="true"
               className={cn(
@@ -115,12 +122,12 @@ export function GarageSaleCard({
               )}
             >
               <Icon className="size-10 text-muted-foreground" />
-            </span>
+            </div>
           );
         })}
-        <span
+        <p
           className={cn(
-            'absolute left-3 top-3 inline-flex items-center rounded-full px-2.5 py-1 text-sm font-bold tabular-nums',
+            'absolute left-3 top-3 rounded-full px-2.5 py-1 text-sm font-bold tabular-nums',
             badgeColor[urgencyOf(sale.endsAt, now)],
           )}
         >
@@ -128,52 +135,50 @@ export function GarageSaleCard({
             Ends in {formatTimeLeftShort(sale.endsAt, now)}
           </span>
           <span className="sr-only">{describeTimeLeft(sale.endsAt, now)}</span>
-        </span>
-      </span>
-      <span className="flex flex-1 flex-col gap-2.5 px-4.5 pb-4.5 pt-4">
-        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        </p>
+      </div>
+      <div className="flex flex-1 flex-col gap-2.5 px-4.5 pb-4.5 pt-4">
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {moveTypeLabels[sale.moveType]}
-        </span>
-        <span className="text-lg font-semibold leading-snug group-hover:underline">
+        </p>
+        <h3 className="font-sans text-lg font-semibold leading-snug group-hover:underline">
           {sale.title}
-        </span>
-        <span className="text-sm text-muted-foreground">
+        </h3>
+        <p className="text-sm text-muted-foreground">
           {sale.area} · {placeTypeLabels[sale.placeType]} · {sale.placeSize}
-        </span>
-        <span className="mt-0.5 flex flex-col gap-1.5">
-          <span className="flex flex-wrap justify-between gap-x-3 text-sm text-muted-foreground">
-            <span>
+        </p>
+        <div className="mt-0.5 flex flex-col gap-1.5">
+          <div className="flex flex-wrap justify-between gap-x-3 text-sm text-muted-foreground">
+            <p>
               {sale.soldCount} of {sale.itemCount} items sold
-            </span>
-            <span>Move-out {formatCalendarDate(sale.moveOutDate)}</span>
-          </span>
-          <span
+            </p>
+            <p>Move-out {formatCalendarDate(sale.moveOutDate)}</p>
+          </div>
+          <div
             aria-hidden="true"
             className="h-1.5 overflow-hidden rounded-full bg-accent"
           >
-            <span
-              className="block h-full rounded-full bg-primary"
+            <div
+              className="h-full rounded-full bg-primary"
               style={{ width: `${soldShare}%` }}
             />
-          </span>
-        </span>
-        <span className="mt-auto flex items-center justify-between gap-2 border-t border-accent pt-3">
-          <span className="flex flex-col">
-            <span className="text-xs text-muted-foreground">
-              Take everything
-            </span>
-            <span className="text-lg font-bold tabular-nums">
+          </div>
+        </div>
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-accent pt-3">
+          <div>
+            <p className="text-xs text-muted-foreground">Take everything</p>
+            <p className="text-lg font-bold tabular-nums">
               {formatRupiah(sale.wholeSalePrice)}
-            </span>
-          </span>
+            </p>
+          </div>
           {sale.savingsPercent > 0 && (
-            <span className="rounded-full bg-calm px-2.5 py-1 text-sm font-semibold text-calm-foreground">
+            <p className="rounded-full bg-calm px-2.5 py-1 text-sm font-semibold text-calm-foreground">
               Save {sale.savingsPercent}%
-            </span>
+            </p>
           )}
-        </span>
-      </span>
-    </Link>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -181,13 +186,13 @@ export function GarageSaleCard({
 export function GarageSaleCardSkeleton() {
   return (
     <div className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-      <span className="h-40 animate-pulse bg-muted" />
-      <span className="flex flex-col gap-3 p-4">
-        <span className="h-3 w-1/3 animate-pulse rounded bg-muted" />
-        <span className="h-5 w-3/4 animate-pulse rounded bg-muted" />
-        <span className="h-4 w-1/2 animate-pulse rounded bg-muted" />
-        <span className="h-10 animate-pulse rounded bg-muted" />
-      </span>
+      <div className="h-40 animate-pulse bg-muted" />
+      <div className="flex flex-col gap-3 p-4">
+        <div className="h-3 w-1/3 animate-pulse rounded bg-muted" />
+        <div className="h-5 w-3/4 animate-pulse rounded bg-muted" />
+        <div className="h-4 w-1/2 animate-pulse rounded bg-muted" />
+        <div className="h-10 animate-pulse rounded bg-muted" />
+      </div>
     </div>
   );
 }
