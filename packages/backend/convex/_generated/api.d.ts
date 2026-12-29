@@ -9,6 +9,7 @@
  */
 
 import type * as garageSales from "../garageSales.js";
+import type * as items from "../items.js";
 import type * as model_garageSales from "../model/garageSales.js";
 import type * as model_sampleSales from "../model/sampleSales.js";
 import type * as sampleData from "../sampleData.js";
@@ -21,6 +22,7 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   garageSales: typeof garageSales;
+  items: typeof items;
   "model/garageSales": typeof model_garageSales;
   "model/sampleSales": typeof model_sampleSales;
   sampleData: typeof sampleData;
