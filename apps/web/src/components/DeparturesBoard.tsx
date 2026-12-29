@@ -1,6 +1,5 @@
 'use client';
 
-import { api } from '@repo/backend/convex/_generated/api';
 import {
   describeTimeLeft,
   formatTimeLeft,
@@ -9,12 +8,10 @@ import {
 } from '@repo/domain/deadline';
 import { formatRupiah } from '@repo/domain/money';
 import { cn } from '@repo/ui/lib/utils';
-import { useQuery } from 'convex/react';
 import { ArrowRight, Clock } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
 
-import { useNow } from '@/hooks/useNow';
+import { useSalesEndingSoonest } from '@/hooks/useSalesEndingSoonest';
 
 const BOARD_SIZE = 5;
 
@@ -25,26 +22,7 @@ const timeColor: Record<Urgency, string> = {
 };
 
 export function DeparturesBoard({ className }: { className?: string }) {
-  const now = useNow();
-  // Sent to the backend as "now". Only moves forward when a sale on the board
-  // ends, so the subscription isn't recreated every second.
-  const [since, setSince] = useState(now);
-  const result = useQuery(api.garageSales.endingSoonest, {
-    now: since,
-    // One spare, so the board stays full while it refills after a sale ends.
-    limit: BOARD_SIZE + 1,
-  });
-
-  // Keep showing the previous result while a new one loads.
-  const [lastResult, setLastResult] = useState(result);
-  if (result !== undefined && result !== lastResult) setLastResult(result);
-  const sales = result ?? lastResult;
-
-  const current = sales?.filter((sale) => sale.endsAt > now);
-  if (sales && current && current.length < sales.length && since < now) {
-    setSince(now);
-  }
-  const departures = current?.slice(0, BOARD_SIZE);
+  const { sales: departures, now } = useSalesEndingSoonest(BOARD_SIZE);
 
   return (
     <section
@@ -62,9 +40,9 @@ export function DeparturesBoard({ className }: { className?: string }) {
           <Clock aria-hidden="true" className="size-5 text-highlight" />
           Departures near you
         </h2>
-        <span className="shrink-0 text-[13px] text-inverse-muted-foreground">
+        <div className="shrink-0 text-[13px] text-inverse-muted-foreground">
           Across Bali
-        </span>
+        </div>
       </div>
 
       {departures === undefined ? (
@@ -74,11 +52,11 @@ export function DeparturesBoard({ className }: { className?: string }) {
               key={i}
               className="flex items-center gap-4 border-b border-inverse-border px-1 py-3.5"
             >
-              <span className="h-7 w-[72px] shrink-0 animate-pulse rounded-md bg-inverse-border sm:w-[92px]" />
-              <span className="flex flex-1 flex-col gap-2">
-                <span className="h-4 w-3/4 animate-pulse rounded bg-inverse-border" />
-                <span className="h-3 w-1/2 animate-pulse rounded bg-inverse-border" />
-              </span>
+              <div className="h-7 w-[72px] shrink-0 animate-pulse rounded-md bg-inverse-border sm:w-[92px]" />
+              <div className="flex flex-1 flex-col gap-2">
+                <div className="h-4 w-3/4 animate-pulse rounded bg-inverse-border" />
+                <div className="h-3 w-1/2 animate-pulse rounded bg-inverse-border" />
+              </div>
             </li>
           ))}
         </ul>
@@ -94,7 +72,7 @@ export function DeparturesBoard({ className }: { className?: string }) {
                 href={`/garage-sales/${sale._id}`}
                 className="group grid grid-cols-[72px_minmax(0,1fr)] items-center gap-x-3 gap-y-1 border-b border-inverse-border px-1 py-3.5 text-inverse-foreground no-underline hover:text-inverse-foreground hover:no-underline focus-visible:outline-inverse-foreground sm:flex sm:gap-4"
               >
-                <span
+                <div
                   aria-hidden="true"
                   className={cn(
                     'row-span-2 shrink-0 font-heading text-xl font-semibold tabular-nums tracking-[-0.02em] sm:w-[92px] sm:text-2xl',
@@ -102,27 +80,27 @@ export function DeparturesBoard({ className }: { className?: string }) {
                   )}
                 >
                   {formatTimeLeft(sale.endsAt, now)}
-                </span>
-                <span className="sr-only">
+                </div>
+                <div className="sr-only">
                   {describeTimeLeft(sale.endsAt, now)}:
-                </span>
-                <span className="flex min-w-0 flex-1 flex-col">
-                  <span className="line-clamp-2 text-[15px] font-semibold group-hover:underline sm:line-clamp-none sm:truncate">
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <h3 className="font-sans line-clamp-2 text-[15px] font-semibold group-hover:underline sm:line-clamp-none sm:truncate">
                     {sale.title}
-                  </span>
-                  <span className="shrink-0 text-[13px] text-inverse-muted-foreground">
+                  </h3>
+                  <div className="shrink-0 text-[13px] text-inverse-muted-foreground">
                     {sale.area} · {sale.itemCount}{' '}
                     {sale.itemCount === 1 ? 'item' : 'items'}
-                  </span>
-                </span>
-                <span className="col-start-2 flex shrink-0 items-baseline gap-1.5 sm:flex-col sm:items-end sm:gap-0 sm:text-right">
-                  <span className="text-xs text-inverse-muted-foreground">
+                  </div>
+                </div>
+                <div className="col-start-2 flex shrink-0 items-baseline gap-1.5 sm:flex-col sm:items-end sm:gap-0 sm:text-right">
+                  <div className="text-xs text-inverse-muted-foreground">
                     Whole sale
-                  </span>
-                  <span className="text-sm font-semibold tabular-nums">
+                  </div>
+                  <div className="text-sm font-semibold tabular-nums">
                     {formatRupiah(sale.wholeSalePrice)}
-                  </span>
-                </span>
+                  </div>
+                </div>
               </Link>
             </li>
           ))}
