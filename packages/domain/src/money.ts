@@ -1,10 +1,14 @@
+const rupiah = new Intl.NumberFormat('id-ID', {
+  style: 'currency',
+  currency: 'IDR',
+  // The Rupiah officially has two decimal places, but prices are whole Rupiah.
+  maximumFractionDigits: 0,
+});
+
 /**
  * Formats a whole-Rupiah amount the way Indonesians write it, e.g.
- * `Rp 13.650.000`. Doesn't rely on `Intl`, which isn't available on every
- * mobile JavaScript engine.
+ * `Rp 13.650.000` (with a non-breaking space after "Rp").
  */
 export function formatRupiah(amount: number): string {
-  const digits = String(Math.round(Math.abs(amount)));
-  const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  return `${amount < 0 ? '-' : ''}Rp ${grouped}`;
+  return rupiah.format(amount);
 }
