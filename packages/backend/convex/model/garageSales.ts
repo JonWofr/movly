@@ -7,7 +7,14 @@ import type { Doc } from '../_generated/dataModel';
  * exported so that apps can build filters and labels from the same source.
  */
 
-export const placeTypes = ['homestay', 'guesthouse', 'villa', 'apartment', 'house', 'kos'] as const;
+export const placeTypes = [
+  'homestay',
+  'guesthouse',
+  'villa',
+  'apartment',
+  'house',
+  'kos',
+] as const;
 
 export const moveTypes = ['leaving_bali', 'moving_within_bali'] as const;
 
@@ -111,7 +118,10 @@ export function soldCount(items: readonly ItemLike[]): number {
  * available item on its own, in whole percent. Reserved and sold items don't
  * count.
  */
-export function savingsPercent(wholeSalePrice: number, items: readonly ItemLike[]): number {
+export function savingsPercent(
+  wholeSalePrice: number,
+  items: readonly ItemLike[],
+): number {
   const separately = items
     .filter((item) => item.status === 'available')
     .reduce((sum, item) => sum + item.price, 0);
