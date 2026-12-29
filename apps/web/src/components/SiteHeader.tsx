@@ -5,7 +5,7 @@ import LogoMark from '@/assets/logo-mark.svg';
 const navLinks = [
   { href: '/garage-sales', label: 'Garage sales' },
   { href: '/items', label: 'Items' },
-  { href: '/how-it-works', label: 'How it works' },
+  { href: '/#how-it-works', label: 'How it works' },
 ];
 
 export function SiteHeader() {

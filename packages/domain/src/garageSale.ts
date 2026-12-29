@@ -1,21 +1,16 @@
 /**
  * Labels and formatting for garage sale details, so every app words them the
- * same way. The keys follow the values in the backend schema.
+ * same way. Place type labels are in `placeTypes.ts`.
  */
 
-export const placeTypeLabels = {
-  homestay: 'Homestay',
-  guesthouse: 'Guesthouse',
-  villa: 'Villa',
-  apartment: 'Apartment',
-  house: 'House',
-  kos: 'Kos',
-} as const;
+import type { moveTypes } from '@repo/backend/convex/model/garageSales';
 
-export const moveTypeLabels = {
+export type MoveType = (typeof moveTypes)[number];
+
+export const moveTypeLabels: Record<MoveType, string> = {
   leaving_bali: 'Leaving Bali',
   moving_within_bali: 'Moving within Bali',
-} as const;
+};
 
 const calendarDate = new Intl.DateTimeFormat('en-GB', {
   weekday: 'short',

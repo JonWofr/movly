@@ -8,11 +8,8 @@ import {
   urgencyOf,
   type Urgency,
 } from '@repo/domain/deadline';
-import {
-  formatCalendarDate,
-  moveTypeLabels,
-  placeTypeLabels,
-} from '@repo/domain/garageSale';
+import { formatCalendarDate, moveTypeLabels } from '@repo/domain/garageSale';
+import { placeTypeLabels } from '@repo/domain/placeTypes';
 import { formatRupiah } from '@repo/domain/money';
 import { cn } from '@repo/ui/lib/utils';
 import type { FunctionReturnType } from 'convex/server';
