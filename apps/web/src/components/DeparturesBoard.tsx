@@ -10,6 +10,7 @@ import {
 import { formatRupiah } from '@repo/domain/money';
 import { cn } from '@repo/ui/lib/utils';
 import { useQuery } from 'convex/react';
+import { ArrowRight, Clock } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 
@@ -58,7 +59,7 @@ export function DeparturesBoard({ className }: { className?: string }) {
           id="departures-heading"
           className="flex items-center gap-2.5 text-xl font-semibold tracking-[-0.01em]"
         >
-          <ClockIcon />
+          <Clock aria-hidden="true" className="size-5 text-highlight" />
           Departures near you
         </h2>
         <span className="shrink-0 text-[13px] text-inverse-muted-foreground">
@@ -133,46 +134,8 @@ export function DeparturesBoard({ className }: { className?: string }) {
         className="mt-2.5 inline-flex min-h-11 items-center gap-2 self-start text-[15px] font-semibold text-highlight hover:text-highlight focus-visible:outline-inverse-foreground"
       >
         See every sale ending this week
-        <ArrowIcon />
+        <ArrowRight aria-hidden="true" className="size-4" />
       </Link>
     </section>
-  );
-}
-
-function ClockIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="text-highlight"
-    >
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v5l3 2" />
-    </svg>
-  );
-}
-
-function ArrowIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
   );
 }
