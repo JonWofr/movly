@@ -1,9 +1,9 @@
-import { createRequire } from "node:module";
-import babelParser from "@babel/eslint-parser";
-import js from "@eslint/js";
-import eslintConfigPrettier from "eslint-config-prettier";
-import turboPlugin from "eslint-plugin-turbo";
-import onlyWarn from "eslint-plugin-only-warn";
+import { createRequire } from 'node:module';
+import babelParser from '@babel/eslint-parser';
+import js from '@eslint/js';
+import eslintConfigPrettier from 'eslint-config-prettier';
+import turboPlugin from 'eslint-plugin-turbo';
+import onlyWarn from 'eslint-plugin-only-warn';
 
 const require = createRequire(import.meta.url);
 
@@ -22,7 +22,7 @@ export const config = [
         requireConfigFile: false,
         babelOptions: {
           // Resolve from this package so a different hoisted Babel version is never picked up.
-          presets: [require.resolve("@babel/preset-typescript")],
+          presets: [require.resolve('@babel/preset-typescript')],
         },
       },
     },
@@ -30,7 +30,7 @@ export const config = [
       turbo: turboPlugin,
     },
     rules: {
-      "turbo/no-undeclared-env-vars": "warn",
+      'turbo/no-undeclared-env-vars': 'warn',
     },
   },
   {
@@ -39,6 +39,6 @@ export const config = [
     },
   },
   {
-    ignores: ["dist/**"],
+    ignores: ['dist/**'],
   },
 ];

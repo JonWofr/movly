@@ -78,15 +78,20 @@ The sample data has 14 garage sales with all their items, defined in `packages/b
 
 Run from the repository root; Turborepo runs them in every workspace that defines them.
 
-| Script             | What it does                                     |
-| ------------------ | ------------------------------------------------ |
-| `pnpm dev`         | Starts the Next.js dev server and `convex dev`   |
-| `pnpm build`       | Builds the web app                               |
-| `pnpm lint`        | Lints all workspaces (no warnings allowed)       |
-| `pnpm check-types` | Type-checks all workspaces                       |
-| `pnpm format`      | Formats `ts`, `tsx` and `md` files with Prettier |
+| Script              | What it does                                       |
+| ------------------- | -------------------------------------------------- |
+| `pnpm dev`          | Starts the Next.js dev server and `convex dev`     |
+| `pnpm build`        | Builds the web app                                 |
+| `pnpm lint`         | Lints all workspaces (no warnings allowed)         |
+| `pnpm check-types`  | Type-checks all workspaces                         |
+| `pnpm format`       | Formats all files with Prettier                    |
+| `pnpm format:check` | Lists files that aren't formatted, changes nothing |
 
 To run a script in one workspace only, use a filter, e.g. `pnpm --filter web dev`.
+
+### Formatting
+
+Prettier's settings live in `.prettierrc.json` (Prettier's defaults, with single quotes), so `pnpm format`, `prettier <file>` and format-on-save in your editor all give the same result without extra flags. Generated files, `design/` and build output are listed in `.prettierignore` and never reformatted. Run `pnpm format` before you commit; `pnpm format:check` shows what would change.
 
 ## Deployment
 

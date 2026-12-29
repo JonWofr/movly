@@ -1,6 +1,6 @@
 name: Task
 description: Technical enabler work (setup, tooling, infrastructure). May be technical. For maintenance, change the label to `chore`.
-labels: ["task"]
+labels: ['task']
 body:
   - type: markdown
     attributes:

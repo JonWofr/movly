@@ -1,6 +1,6 @@
 name: Story
 description: Something a user can see or do. Written in user terms; implementation is up to whoever builds it.
-labels: ["story"]
+labels: ['story']
 body:
   - type: markdown
     attributes:
@@ -32,6 +32,6 @@ body:
     attributes:
       label: Design
       description: Permalink to the design screen and screenshots of the relevant section. Note any deliberate deviations from the design.
-      placeholder: "[Main-v5](https://github.com/JonWofr/movly/blob/<sha>/design/Main-v5.dc.html)"
+      placeholder: '[Main-v5](https://github.com/JonWofr/movly/blob/<sha>/design/Main-v5.dc.html)'
     validations:
       required: true

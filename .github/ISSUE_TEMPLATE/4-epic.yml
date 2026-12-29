@@ -1,6 +1,6 @@
 name: Epic
 description: A large feature grouping several stories and tasks (as sub-issues).
-labels: ["epic"]
+labels: ['epic']
 body:
   - type: markdown
     attributes:

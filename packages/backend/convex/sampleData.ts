@@ -22,8 +22,13 @@ export const refresh = internalMutation({
   },
 });
 
-async function upsertSampleSale(ctx: MutationCtx, sale: SampleSale, now: number) {
-  const { sampleKey, endsInHours, moveOutDaysAfterEnd, items, ...fields } = sale;
+async function upsertSampleSale(
+  ctx: MutationCtx,
+  sale: SampleSale,
+  now: number,
+) {
+  const { sampleKey, endsInHours, moveOutDaysAfterEnd, items, ...fields } =
+    sale;
   const endsAt = now + endsInHours * HOUR;
   const values = {
     ...fields,
@@ -36,7 +41,8 @@ async function upsertSampleSale(ctx: MutationCtx, sale: SampleSale, now: number)
     .query('garageSales')
     .withIndex('by_sampleKey', (q) => q.eq('sampleKey', sampleKey))
     .unique();
-  const garageSaleId = existing?._id ?? (await ctx.db.insert('garageSales', values));
+  const garageSaleId =
+    existing?._id ?? (await ctx.db.insert('garageSales', values));
   if (existing) await ctx.db.replace('garageSales', existing._id, values);
 
   const existingItems = await ctx.db
