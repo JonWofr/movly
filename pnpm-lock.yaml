@@ -99,11 +99,10 @@ importers:
         version: 7.0.2
 
   packages/domain:
-    dependencies:
+    devDependencies:
       '@repo/backend':
         specifier: workspace:*
         version: link:../backend
-    devDependencies:
       '@repo/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
