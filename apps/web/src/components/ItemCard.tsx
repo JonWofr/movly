@@ -10,9 +10,13 @@ import { conditionLabels, transportLabels } from '@repo/domain/item';
 import { formatRupiah } from '@repo/domain/money';
 import { cn } from '@repo/ui/lib/utils';
 import type { FunctionReturnType } from 'convex/server';
-import { Truck } from 'lucide-react';
 
-import { badgeColor, categoryTint, itemIcon } from '@/components/itemPicture';
+import {
+  badgeColor,
+  categoryTint,
+  itemIcon,
+  transportIcon,
+} from '@/components/itemPicture';
 
 /** An item as returned by the available-ending-soonest query. */
 export type ItemSummary = FunctionReturnType<
@@ -35,6 +39,7 @@ export function ItemCard({
   className?: string;
 }) {
   const Icon = itemIcon[item.itemType];
+  const TransportIcon = transportIcon[item.transport];
 
   return (
     <div
@@ -72,7 +77,7 @@ export function ItemCard({
           {conditionLabels[item.condition]} · {item.area}
         </span>
         <span className="mt-1.5 inline-flex items-center gap-1.5 self-start rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">
-          <Truck aria-hidden="true" className="size-3.5" />
+          <TransportIcon aria-hidden="true" className="size-3.5" />
           {transportLabels[item.transport]}
         </span>
       </div>

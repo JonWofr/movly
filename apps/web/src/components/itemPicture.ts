@@ -4,18 +4,21 @@ import {
   Armchair,
   Bed,
   Blender,
+  Car,
   CookingPot,
   Dumbbell,
   Fan,
   LampDesk,
   LampFloor,
   Monitor,
+  Motorbike,
   Package,
   PlantPot,
   Refrigerator,
   Router,
   ShelvingUnit,
   Sofa,
+  Truck,
   Tv,
   Utensils,
   WashingMachine,
@@ -61,4 +64,14 @@ export const categoryTint: Record<Doc<'items'>['category'], string> = {
   household: 'bg-category-household',
   sports: 'bg-category-sports',
   other: 'bg-muted',
+};
+
+/**
+ * The vehicle an item needs. Lucide's scooter is a kick scooter, so the
+ * motorbike stands in for a motor scooter; it has no pickup truck either.
+ */
+export const transportIcon: Record<Doc<'items'>['transport'], LucideIcon> = {
+  scooter: Motorbike,
+  car: Car,
+  pickup_truck: Truck,
 };
