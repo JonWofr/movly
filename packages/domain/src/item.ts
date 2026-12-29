@@ -17,3 +17,13 @@ export const transportLabels: Record<Item['transport'], string> = {
   car: 'Needs a car',
   pickup_truck: 'Needs a pickup truck',
 };
+
+export const categoryLabels: Record<Item['category'], string> = {
+  furniture: 'Furniture',
+  electronics: 'Electronics & computers',
+  home_appliances: 'Home appliances',
+  kitchen: 'Kitchen',
+  household: 'Household & decor',
+  sports: 'Sports & outdoor',
+  other: 'Other',
+};
