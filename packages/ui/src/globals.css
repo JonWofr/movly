@@ -6,6 +6,9 @@
 @source './';
 
 @custom-variant dark (&:is(.dark *));
+/* Base UI marks orientation with data-orientation; the shadcn components use these short forms. */
+@custom-variant data-horizontal (&[data-orientation='horizontal']);
+@custom-variant data-vertical (&[data-orientation='vertical']);
 
 @theme inline {
   --font-sans: var(--font-sans);

@@ -1,12 +1,15 @@
-'use client';
-
-import { Tabs } from '@base-ui/react/tabs';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@repo/ui/components/tabs';
 import { House, Tag } from 'lucide-react';
 
 import { GarageSaleSearchForm } from '@/components/GarageSaleSearchForm';
 
-const tabClassName =
-  'flex min-h-14 flex-1 items-center justify-center gap-2 bg-card px-3 text-sm font-medium sm:text-base text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring data-active:font-bold data-active:text-foreground border-b-3 border-transparent data-active:border-foreground';
+const triggerClassName =
+  'min-h-14 gap-2 rounded-none text-base data-active:font-bold group-data-horizontal/tabs:after:bottom-0 group-data-horizontal/tabs:after:h-0.75 [&_svg:not([class*=size-])]:size-5';
 
 /** The search on the home page, for garage sales or single items. */
 export function SearchBox() {
@@ -16,36 +19,37 @@ export function SearchBox() {
       aria-label="Search"
       className="mx-auto w-full max-w-7xl scroll-mt-6 px-6"
     >
-      <Tabs.Root
+      <Tabs
         defaultValue="sales"
-        className="overflow-hidden rounded-2xl border border-border bg-card"
+        className="gap-0 overflow-hidden rounded-2xl border border-border bg-card"
       >
-        <Tabs.List
+        <TabsList
+          variant="line"
           aria-label="What are you looking for?"
-          className="flex border-b border-border"
+          className="w-full gap-0 border-b border-border p-0 group-data-horizontal/tabs:h-auto"
         >
-          <Tabs.Tab value="sales" className={tabClassName}>
-            <House aria-hidden="true" className="size-5" />
+          <TabsTrigger value="sales" className={triggerClassName}>
+            <House aria-hidden="true" />
             Garage sales
-          </Tabs.Tab>
-          <Tabs.Tab value="items" className={tabClassName}>
-            <Tag aria-hidden="true" className="size-5" />
+          </TabsTrigger>
+          <TabsTrigger value="items" className={triggerClassName}>
+            <Tag aria-hidden="true" />
             Single items
-          </Tabs.Tab>
-        </Tabs.List>
-        <Tabs.Panel
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent
           value="sales"
-          className="p-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          className="p-5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
         >
           <GarageSaleSearchForm />
-        </Tabs.Panel>
-        <Tabs.Panel
+        </TabsContent>
+        <TabsContent
           value="items"
-          className="p-5 text-base text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          className="p-5 text-base text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset"
         >
           Searching for single items is coming soon.
-        </Tabs.Panel>
-      </Tabs.Root>
+        </TabsContent>
+      </Tabs>
     </section>
   );
 }

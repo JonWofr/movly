@@ -60,6 +60,33 @@ export const emptyGarageSaleSearch: GarageSaleSearch = {
   ends: defaultSaleEnds,
 };
 
+/** Things people often need when moving in, suggested while typing. */
+export const commonNeeds = [
+  'Air conditioner',
+  'Bed',
+  'Bookshelf',
+  'Chair',
+  'Desk',
+  'Dining table',
+  'Fan',
+  'Fridge',
+  'Kitchenware',
+  'Lamp',
+  'Mattress',
+  'Microwave',
+  'Monitor',
+  'Office chair',
+  'Rice cooker',
+  'Scooter helmet',
+  'Sofa',
+  'Surfboard',
+  'TV',
+  'Wardrobe',
+  'Washing machine',
+  'Water dispenser',
+  'Yoga mat',
+] as const;
+
 /**
  * Adds `need` to `needs` unless it's blank or already there (ignoring case).
  */
