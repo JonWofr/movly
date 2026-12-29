@@ -1,18 +1,18 @@
 'use client';
 
-import { api } from '@repo/backend/convex/_generated/api';
+import type { api } from '@repo/backend/convex/_generated/api';
+import type { Preloaded } from 'convex/react';
 import Link from 'next/link';
 
-import { ItemCard, ItemCardSkeleton } from '@/components/ItemCard';
+import { ItemCard } from '@/components/ItemCard';
 import { useEndingSoonest } from '@/hooks/useEndingSoonest';
 
-const ITEM_COUNT = 10;
-
-export function SingleItems() {
-  const { rows: items, now } = useEndingSoonest(
-    api.items.availableEndingSoonest,
-    ITEM_COUNT,
-  );
+export function SingleItems({
+  preloaded,
+}: {
+  preloaded: Preloaded<typeof api.items.availableEndingSoonest>;
+}) {
+  const { rows: items, now } = useEndingSoonest(preloaded);
 
   return (
     <section
@@ -41,19 +41,7 @@ export function SingleItems() {
         </Link>
       </div>
 
-      {items === undefined ? (
-        <ul
-          aria-busy="true"
-          aria-label="Loading items"
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
-        >
-          {Array.from({ length: ITEM_COUNT }, (_, i) => (
-            <li key={i}>
-              <ItemCardSkeleton />
-            </li>
-          ))}
-        </ul>
-      ) : items.length === 0 ? (
+      {items.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-input bg-card p-10 text-center text-muted-foreground">
           No single items are for sale right now. Check back later.
         </p>
