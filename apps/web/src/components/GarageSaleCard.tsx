@@ -125,7 +125,7 @@ export function GarageSaleCard({
             </div>
           );
         })}
-        <p
+        <div
           className={cn(
             'absolute left-3 top-3 rounded-full px-2.5 py-1 text-sm font-bold tabular-nums',
             badgeColor[urgencyOf(sale.endsAt, now)],
@@ -135,24 +135,29 @@ export function GarageSaleCard({
             Ends in {formatTimeLeftShort(sale.endsAt, now)}
           </span>
           <span className="sr-only">{describeTimeLeft(sale.endsAt, now)}</span>
-        </p>
+        </div>
       </div>
       <div className="flex flex-1 flex-col gap-2.5 px-4.5 pb-4.5 pt-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+        <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           {moveTypeLabels[sale.moveType]}
-        </p>
+        </div>
         <h3 className="font-sans text-lg font-semibold leading-snug group-hover:underline">
           {sale.title}
         </h3>
-        <p className="text-sm text-muted-foreground">
+        <div className="text-sm text-muted-foreground">
           {sale.area} · {placeTypeLabels[sale.placeType]} · {sale.placeSize}
-        </p>
+        </div>
         <div className="mt-0.5 flex flex-col gap-1.5">
           <div className="flex flex-wrap justify-between gap-x-3 text-sm text-muted-foreground">
-            <p>
+            <div>
               {sale.soldCount} of {sale.itemCount} items sold
-            </p>
-            <p>Move-out {formatCalendarDate(sale.moveOutDate)}</p>
+            </div>
+            <div>
+              Move-out{' '}
+              <time dateTime={sale.moveOutDate}>
+                {formatCalendarDate(sale.moveOutDate)}
+              </time>
+            </div>
           </div>
           <div
             aria-hidden="true"
@@ -166,15 +171,15 @@ export function GarageSaleCard({
         </div>
         <div className="mt-auto flex items-center justify-between gap-2 border-t border-accent pt-3">
           <div>
-            <p className="text-xs text-muted-foreground">Take everything</p>
-            <p className="text-lg font-bold tabular-nums">
+            <div className="text-xs text-muted-foreground">Take everything</div>
+            <div className="text-lg font-bold tabular-nums">
               {formatRupiah(sale.wholeSalePrice)}
-            </p>
+            </div>
           </div>
           {sale.savingsPercent > 0 && (
-            <p className="rounded-full bg-calm px-2.5 py-1 text-sm font-semibold text-calm-foreground">
+            <div className="rounded-full bg-calm px-2.5 py-1 text-sm font-semibold text-calm-foreground">
               Save {sale.savingsPercent}%
-            </p>
+            </div>
           )}
         </div>
       </div>
