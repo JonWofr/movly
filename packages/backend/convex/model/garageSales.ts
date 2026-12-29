@@ -129,6 +129,25 @@ export function savingsPercent(
   return Math.round(((separately - wholeSalePrice) / separately) * 100);
 }
 
+/**
+ * Up to `count` items to preview a sale with, in listing order. Takes one item
+ * per category first, so the preview shows the range of the sale, then fills
+ * up with the remaining items.
+ */
+export function previewItems<T extends Pick<Doc<'items'>, 'category'>>(
+  items: readonly T[],
+  count: number,
+): T[] {
+  const seen = new Set<T['category']>();
+  const varied = items.filter((item) => {
+    if (seen.has(item.category)) return false;
+    seen.add(item.category);
+    return true;
+  });
+  const rest = items.filter((item) => !varied.includes(item));
+  return [...varied, ...rest].slice(0, count);
+}
+
 /** Milliseconds until the sale ends; 0 once it has ended. */
 export function timeLeft(endsAt: number, now: number): number {
   return Math.max(0, endsAt - now);

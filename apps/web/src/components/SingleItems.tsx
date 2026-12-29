@@ -1,92 +1,26 @@
 'use client';
 
 import { api } from '@repo/backend/convex/_generated/api';
-import type { Doc } from '@repo/backend/convex/_generated/dataModel';
 import {
   describeTimeLeft,
   formatTimeLeftShort,
   urgencyOf,
-  type Urgency,
 } from '@repo/domain/deadline';
 import { conditionLabels, transportLabels } from '@repo/domain/item';
 import { formatRupiah } from '@repo/domain/money';
 import { cn } from '@repo/ui/lib/utils';
-import {
-  Armchair,
-  Bed,
-  Blender,
-  CookingPot,
-  Fan,
-  Lamp,
-  LampDesk,
-  Monitor,
-  Package,
-  PersonStanding,
-  Refrigerator,
-  Router,
-  Sofa,
-  Sprout,
-  Truck,
-  Tv,
-  Utensils,
-  WashingMachine,
-  Waves,
-  type LucideIcon,
-} from 'lucide-react';
+import { Truck } from 'lucide-react';
 import Link from 'next/link';
 
+import { badgeColor, categoryTint, itemIcon } from '@/components/itemPicture';
 import { useEndingSoonest } from '@/hooks/useEndingSoonest';
-import { useNow } from '@/hooks/useNow';
 
 const ITEM_COUNT = 10;
 
-type Item = Doc<'items'>;
-
-/** Stands in for the item's photo until sellers can upload photos. */
-const itemIcons: Record<Item['itemType'], LucideIcon> = {
-  desk: LampDesk,
-  chair: Armchair,
-  monitor: Monitor,
-  sofa: Sofa,
-  table: Utensils,
-  bed: Bed,
-  shelf: Package,
-  lamp: Lamp,
-  plant: Sprout,
-  fan: Fan,
-  fridge: Refrigerator,
-  washer: WashingMachine,
-  tv: Tv,
-  router: Router,
-  blender: Blender,
-  cookware: CookingPot,
-  surfboard: Waves,
-  yoga_mat: PersonStanding,
-  other: Package,
-};
-
-const categoryTints: Record<Item['category'], string> = {
-  furniture: 'bg-category-furniture',
-  electronics: 'bg-category-electronics',
-  home_appliances: 'bg-category-appliances',
-  kitchen: 'bg-category-kitchen',
-  household: 'bg-category-household',
-  sports: 'bg-category-sports',
-  other: 'bg-muted',
-};
-
-const badgeColors: Record<Urgency, string> = {
-  urgent: 'bg-urgent text-urgent-foreground',
-  soon: 'bg-soon text-soon-foreground',
-  calm: 'bg-calm text-calm-foreground',
-};
-
 export function SingleItems() {
-  const now = useNow();
-  const items = useEndingSoonest(
+  const { rows: items, now } = useEndingSoonest(
     api.items.availableEndingSoonest,
     ITEM_COUNT,
-    now,
   );
 
   return (
@@ -143,7 +77,7 @@ export function SingleItems() {
       ) : (
         <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {items.map((item) => {
-            const Icon = itemIcons[item.itemType];
+            const Icon = itemIcon[item.itemType];
             return (
               <li key={item._id} className="flex">
                 <Link
@@ -153,7 +87,7 @@ export function SingleItems() {
                   <span
                     className={cn(
                       'relative flex h-36 items-center justify-center',
-                      categoryTints[item.category],
+                      categoryTint[item.category],
                     )}
                   >
                     <Icon
@@ -164,7 +98,7 @@ export function SingleItems() {
                       aria-hidden="true"
                       className={cn(
                         'absolute left-3 top-3 inline-flex items-center rounded-full px-2.5 py-1 text-sm font-bold tabular-nums',
-                        badgeColors[urgencyOf(item.endsAt, now)],
+                        badgeColor[urgencyOf(item.endsAt, now)],
                       )}
                     >
                       {formatTimeLeftShort(item.endsAt, now)}

@@ -53,11 +53,11 @@ export function describeTimeLeft(endsAt: number, now: number): string {
 }
 
 /**
- * Time left for a badge: days and hours while urgent (e.g. `2d 03h`), whole
- * days after that (e.g. `5 days`).
+ * Short time left for a sale badge: days and hours while urgent, e.g.
+ * `2d 03h`, otherwise rounded to days, e.g. `5 days`.
  */
 export function formatTimeLeftShort(endsAt: number, now: number): string {
   if (urgencyOf(endsAt, now) === 'urgent') return formatTimeLeft(endsAt, now);
   const days = Math.round(msLeft(endsAt, now) / DAY_MS);
-  return `${days} days`;
+  return `${days} ${days === 1 ? 'day' : 'days'}`;
 }
